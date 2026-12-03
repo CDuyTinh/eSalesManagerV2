@@ -18,13 +18,17 @@ import androidx.core.content.ContextCompat
 import com.tinhcd.myesalesmanager.MainActivity
 import com.tinhcd.myesalesmanager.domain.model.TraceFix
 import com.tinhcd.myesalesmanager.domain.repository.LocationTraceRepository
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 import java.time.OffsetDateTime
 import javax.inject.Inject
 
@@ -42,6 +46,7 @@ class TrackingService : Service() {
 
     @Inject lateinit var location: LocationProvider
     @Inject lateinit var trace: LocationTraceRepository
+    @Inject lateinit var strings: AppStrings
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var collecting: Job? = null
@@ -64,6 +69,12 @@ class TrackingService : Service() {
         )
         if (collecting == null) {
             collecting = scope.launch {
+                // The day this trace belongs to. The server keeps only the fixes
+                // between that day's clock-in and clock-out, and a day still open at
+                // midnight is closed overnight by the database
+                // (close_stale_work_days), so past midnight the trace would only
+                // spend battery on fixes that are thrown away.
+                val day = LocalDate.now()
                 val intervalMs = trace.intervalSeconds() * 1000L
                 trace.flush()
                 // A fresh fix now, so the trace starts at clock-in rather than one
@@ -78,10 +89,16 @@ class TrackingService : Service() {
                     )
                     trace.flush()
                 }
-                location.updates(intervalMs).collect { fix ->
-                    trace.record(fix.copy(batteryPct = batteryPct()))
-                    trace.flush()
-                }
+                location.updates(intervalMs)
+                    .takeWhile { LocalDate.now() == day }
+                    .collect { fix ->
+                        trace.record(fix.copy(batteryPct = batteryPct()))
+                        trace.flush()
+                    }
+                // Reached at the first fix past midnight, or when the updates end
+                // because location was taken away: either way nothing is left to
+                // record, and the notification should not go on saying otherwise.
+                stopTracking()
             }
         }
         return START_STICKY
@@ -110,8 +127,8 @@ class TrackingService : Service() {
 
     private fun notification() = NotificationCompat.Builder(this, ensureChannel())
         .setSmallIcon(android.R.drawable.ic_menu_mylocation)
-        .setContentTitle("Đang trong ngày làm việc")
-        .setContentText("Vị trí được ghi lại đến khi bạn chấm công ra")
+        .setContentTitle(strings(R.string.track_notif_title))
+        .setContentText(strings(R.string.track_notif_text))
         .setOngoing(true)
         .setContentIntent(
             PendingIntent.getActivity(
@@ -126,8 +143,8 @@ class TrackingService : Service() {
             val manager = getSystemService(NotificationManager::class.java)
             if (manager.getNotificationChannel(CHANNEL_ID) == null) {
                 manager.createNotificationChannel(
-                    NotificationChannel(CHANNEL_ID, "Theo dõi vị trí", NotificationManager.IMPORTANCE_LOW).apply {
-                        description = "Thông báo khi vị trí đang được ghi lại trong ngày làm việc"
+                    NotificationChannel(CHANNEL_ID, strings(R.string.track_channel), NotificationManager.IMPORTANCE_LOW).apply {
+                        description = strings(R.string.track_channel_desc)
                     },
                 )
             }
