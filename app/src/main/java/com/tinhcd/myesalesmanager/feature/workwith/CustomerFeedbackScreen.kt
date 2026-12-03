@@ -172,7 +172,7 @@ fun CustomerFeedbackScreen(onBack: () -> Unit, viewModel: CustomerFeedbackViewMo
             ) {
                 form.filed?.let {
                     Text(
-                        "Đã ghi phản hồi cho lượt này${if (it.photos > 0) " (${it.photos} ảnh)" else ""} — lưu lại sẽ thay thế.",
+                        if (it.photos > 0) stringResource(R.string.feedback_filed_photos, it.photos) else stringResource(R.string.feedback_filed),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -187,7 +187,7 @@ fun CustomerFeedbackScreen(onBack: () -> Unit, viewModel: CustomerFeedbackViewMo
                 }
                 OutlinedTextField(
                     state.note, viewModel::note,
-                    label = { Text("Nội dung phản hồi") },
+                    label = { Text(stringResource(R.string.feedback_content)) },
                     minLines = 3,
                     modifier = Modifier.fillMaxWidth(),
                 )

@@ -132,7 +132,7 @@ class EdacRepositoryImpl @Inject constructor(
      * supervisor's folder as `<id>/edac-<training>/<file>`.
      */
     override suspend fun finish(id: String, result: String, supervisorPhoto: String, salespersonPhoto: String) = call {
-        val me = session.current.value?.id ?: error("Chưa tải được thông tin người dùng")
+        val me = session.current.value?.id ?: throw ProfileNotLoaded()
         val folder = "edac-$id"
         val paths = listOf(supervisorPhoto, salespersonPhoto).map { local ->
             photos.compress(local)
@@ -162,7 +162,7 @@ class EdacRepositoryImpl @Inject constructor(
         EdacResult(
             training = d.toDomain(),
             lines = d.answers.map { EdacResultLine(it.step, it.customer, it.content.orEmpty(), it.answer, it.note) },
-            notes = d.notes.map { EdacResultLine(it.step, it.customer, "Làm mẫu", it.note, null) },
+            notes = d.notes.map { EdacResultLine(it.step, it.customer, "", it.note, null) },
         )
     }
 

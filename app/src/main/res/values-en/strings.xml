@@ -693,4 +693,145 @@
 
     <!-- Nhãn trong hàm (2) -->
     <string name="mgc_41">Date %1$s</string>
+
+    <!-- Strings that were hard-coded (review 2026-12-03) -->
+    <string name="core_loading">Loading</string>
+    <string name="push_channel">Notifications</string>
+    <string name="push_channel_desc">Your team\'s requests and sign-ups waiting for approval</string>
+    <string name="track_notif_title">Working day in progress</string>
+    <string name="track_notif_text">Your location is recorded until you clock out</string>
+    <string name="track_channel">Location tracking</string>
+    <string name="track_channel_desc">Shown while your location is recorded during the working day</string>
+    <string name="reward_percent_off">%1$s%% off the order</string>
+    <string name="reward_goods">%1$d %2$s free</string>
+    <string name="edac_kind_scale">Scale</string>
+    <string name="edac_kind_yes_no">Yes / No</string>
+    <string name="edac_kind_text">Text</string>
+    <string name="edac_none_today">No coaching sessions today. Tap \"Start coaching\" to pick a rep.</string>
+    <string name="err_current_password_wrong">The current password is incorrect</string>
+    <string name="err_password_change_failed">Couldn\'t change the password, try again</string>
+    <string name="notif_all_read">All read</string>
+    <string name="note_delete_confirm">Delete \"%1$s\"?</string>
+    <string name="note_pick_due">Pick a due date (optional)</string>
+    <string name="cust_field_name">Name</string>
+    <string name="cust_field_contact">Contact</string>
+    <string name="cust_field_phone">Phone</string>
+    <string name="cust_field_address">Address</string>
+    <string name="cust_field_class">Class</string>
+    <string name="cust_field_channel">Channel</string>
+    <string name="cust_field_shop_type">Shop type</string>
+    <string name="cust_field_lat">Latitude</string>
+    <string name="cust_field_lng">Longitude</string>
+    <string name="map_last_seen">%1$s — last seen</string>
+    <string name="clock_out_at">out %1$s</string>
+    <string name="battery_pct">battery %1$d%%</string>
+    <string name="route_title">Route</string>
+    <string name="route_rep">Rep: %1$s</string>
+    <string name="route_rep_code">Rep: %1$s (%2$s)</string>
+    <string name="route_unassigned">No rep assigned</string>
+    <string name="route_pending_handover">Goes to %1$s from %2$s</string>
+    <string name="route_outlet_last">Last visit: %1$s · Last order: %2$s</string>
+    <string name="report_empty_period">No data in this period</string>
+    <string name="report_empty_visits">No visits</string>
+    <string name="report_empty_work">No tasks ended in this period</string>
+    <string name="report_empty_training">No coaching plans in this period</string>
+    <string name="plan_self_made">Drawn up by the rep</string>
+    <string name="feedback_filed">Feedback already recorded for this call — saving again replaces it.</string>
+    <string name="feedback_filed_photos">Feedback already recorded for this call (%1$d photos) — saving again replaces it.</string>
+    <string name="feedback_content">Feedback</string>
+    <string name="market_survey_on_rep_app">Market survey (done in the rep app)</string>
+    <string name="option_me">%1$s (me)</string>
+    <string name="option_my_branch">My distributor</string>
+    <string name="option_rep_branch">The rep\'s distributor</string>
+    <string name="position_sr">Sales rep</string>
+    <string name="position_ss">Supervisor</string>
+    <string name="position_am">Area manager</string>
+    <string name="position_rm">Regional manager</string>
+    <string name="punch_clock_in">Clock-in</string>
+    <string name="punch_clock_out">Clock-out</string>
+    <string name="activity_order">Order</string>
+    <string name="activity_gps">GPS fix</string>
+    <string name="task_assign_new">Assign a task</string>
+    <string name="task_routes">Routes (MCP) &amp; assignment</string>
+    <string name="csv_yes">Yes</string>
+    <string name="csv_no">No</string>
+
+    <!-- CSV export headers -->
+    <string-array name="csv_activities">
+        <item>Rep</item>
+        <item>Customer code</item>
+        <item>Customer</item>
+        <item>On route</item>
+        <item>Status</item>
+        <item>In</item>
+        <item>Out</item>
+        <item>Minutes</item>
+        <item>Sales</item>
+    </string-array>
+    <string-array name="csv_sales">
+        <item>Rep code</item>
+        <item>Rep</item>
+        <item>Orders</item>
+        <item>Sales</item>
+        <item>Target</item>
+    </string-array>
+    <string-array name="csv_orders">
+        <item>Order no.</item>
+        <item>Date</item>
+        <item>Rep</item>
+        <item>Customer code</item>
+        <item>Customer</item>
+        <item>Status</item>
+        <item>Lines</item>
+        <item>Total</item>
+    </string-array>
+    <string-array name="csv_sku">
+        <item>Product code</item>
+        <item>Product</item>
+        <item>UoM</item>
+        <item>Qty confirmed</item>
+        <item>Qty pending</item>
+        <item>Total qty</item>
+        <item>Amount</item>
+    </string-array>
+    <string-array name="csv_trade">
+        <item>Kind</item>
+        <item>Rep</item>
+        <item>Registered on</item>
+        <item>Status</item>
+        <item>Lots</item>
+        <item>Customer code</item>
+        <item>Customer</item>
+        <item>Programme</item>
+        <item>Level</item>
+    </string-array>
+    <string-array name="csv_work">
+        <item>Rep</item>
+        <item>Content</item>
+        <item>Type</item>
+        <item>Status</item>
+        <item>From</item>
+        <item>To</item>
+        <item>Objects</item>
+        <item>Outcome</item>
+    </string-array>
+    <string-array name="csv_training">
+        <item>Rep code</item>
+        <item>Rep</item>
+        <item>Plans</item>
+        <item>Coached</item>
+        <item>Not yet</item>
+        <item>Score</item>
+    </string-array>
+    <string-array name="csv_tracking">
+        <item>Rep code</item>
+        <item>Rep</item>
+        <item>In</item>
+        <item>Out</item>
+        <item>Planned</item>
+        <item>Visited</item>
+        <item>Orders</item>
+        <item>Sales</item>
+        <item>Battery</item>
+    </string-array>
 </resources>

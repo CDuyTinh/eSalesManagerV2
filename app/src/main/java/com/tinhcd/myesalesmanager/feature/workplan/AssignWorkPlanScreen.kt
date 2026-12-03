@@ -3,6 +3,7 @@ package com.tinhcd.myesalesmanager.feature.workplan
 import androidx.compose.foundation.layout.Arrangement
 import com.tinhcd.myesalesmanager.feature.common.label
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
+import androidx.annotation.StringRes
 import com.tinhcd.myesalesmanager.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
@@ -90,7 +91,8 @@ import java.time.LocalTime
 import javax.inject.Inject
 
 /** Something a task can name, whatever its kind. */
-data class ObjectOption(val id: String, val title: String, val subtitle: String?)
+/** [titleRes], when set, words the option around [title] in the app's language. */
+data class ObjectOption(val id: String, val title: String, val subtitle: String?, @StringRes val titleRes: Int? = null)
 
 /** Optional nav argument: "1" writes the manager's own plan instead of assigning one. */
 const val ARG_ASSIGN_SELF = "self"
@@ -134,12 +136,12 @@ data class AssignState(
         get() = when (objectKind) {
             WorkObjectKind.CUSTOMER -> customers.map { ObjectOption(it.id, "${it.code} – ${it.name}", it.address) }
             WorkObjectKind.SALESPERSON -> buildList {
-                me?.let { add(ObjectOption(it.id, "${it.fullName} (tôi)", it.code)) }
+                me?.let { add(ObjectOption(it.id, it.fullName, it.code, R.string.option_me)) }
                 team.filter { it.id != salespersonId }
                     .forEach { add(ObjectOption(it.id, it.fullName, it.code)) }
             }
             WorkObjectKind.BRANCH -> (if (self) me?.branchId else rep?.branchId)?.let {
-                listOf(ObjectOption(it, if (self) "Nhà phân phối của tôi" else "Nhà phân phối của nhân viên", me?.branchName))
+                listOf(ObjectOption(it, "", me?.branchName, if (self) R.string.option_my_branch else R.string.option_rep_branch))
             }.orEmpty()
             null -> emptyList()
         }
@@ -450,7 +452,7 @@ fun AssignWorkPlanScreen(
                     ) {
                         Checkbox(checked = o.id in state.selected, onCheckedChange = null)
                         Column(Modifier.padding(start = 8.dp)) {
-                            Text(o.title, style = MaterialTheme.typography.bodyLarge)
+                            Text(o.titleRes?.let { stringResource(it, o.title) } ?: o.title, style = MaterialTheme.typography.bodyLarge)
                             o.subtitle?.let {
                                 Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }

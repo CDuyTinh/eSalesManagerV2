@@ -107,7 +107,7 @@ fun EdacTrainingScreen(
 
     val t = state.training
     SubScreen(
-        title = t?.let { "EDAC · ${it.rep.name}" } ?: "Huấn luyện EDAC",
+        title = t?.let { "EDAC · ${it.rep.name}" } ?: stringResource(R.string.mg_67),
         subtitle = t?.let { formatIsoDate(it.trainingDate) },
         onBack = onBack,
     ) { padding ->

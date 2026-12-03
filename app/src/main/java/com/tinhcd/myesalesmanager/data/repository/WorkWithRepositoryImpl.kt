@@ -114,7 +114,7 @@ class WorkWithRepositoryImpl @Inject constructor(
      * `<salesperson_id>/<visit_id>/<file>`, the supervisor's own id leading.
      */
     override suspend fun scoreDisplay(score: DisplayScore) = call {
-        val me = session.current.value?.id ?: error("Chưa tải được thông tin người dùng")
+        val me = session.current.value?.id ?: throw ProfileNotLoaded()
         val uploaded = score.photoPaths.map { local ->
             val size = photos.compress(local)
             AuditPhotoDto(uploader.upload(me, score.visitId, local), size)

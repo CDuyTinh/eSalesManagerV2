@@ -210,9 +210,17 @@ private fun StaffDto.toTeamMember() = TeamMember(
     },
 )
 
+/**
+ * A repository needed the signed-in manager's profile and it was not loaded.
+ * Surfaces as a session error, which the screens word in the app's language.
+ */
+internal class ProfileNotLoaded : IllegalStateException("profile not loaded")
+
 internal fun Exception.toAppError(): AppError {
     val text = message.orEmpty()
     return when {
+        this is ProfileNotLoaded -> AppError.Auth("profile_not_loaded")
+
         text.contains("Invalid login", ignoreCase = true) ||
             text.contains("invalid_credentials", ignoreCase = true) ->
             AppError.Auth("invalid_credentials")

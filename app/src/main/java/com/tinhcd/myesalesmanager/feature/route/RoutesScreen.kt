@@ -207,7 +207,7 @@ private fun RouteCard(route: SalesRoute, onClick: () -> Unit) {
                 Column(Modifier.weight(1f)) {
                     Text("${route.code} – ${route.name}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                     Text(
-                        route.rep?.let { "NV: ${it.name} (${it.code})" } ?: "Chưa giao nhân viên",
+                        route.rep?.let { stringResource(R.string.route_rep_code, it.name, it.code) } ?: stringResource(R.string.route_unassigned),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

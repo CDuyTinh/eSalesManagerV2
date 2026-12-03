@@ -83,7 +83,7 @@ fun StaffPhotosSheet(sheet: PhotoSheet, day: String, onClose: () -> Unit) {
                             item { Faded(stringResource(R.string.mg_245)) }
                         }
                         items(opening) { p ->
-                            PunchCard(p.label, time(p.at), p.url) { zoomed = it }
+                            PunchCard(p.label(), time(p.at), p.url) { zoomed = it }
                         }
                         items(visits) { v ->
                             PhotoCard(
@@ -103,7 +103,7 @@ fun StaffPhotosSheet(sheet: PhotoSheet, day: String, onClose: () -> Unit) {
                             }
                         }
                         items(closing) { p ->
-                            PunchCard(p.label, time(p.at), p.url) { zoomed = it }
+                            PunchCard(p.label(), time(p.at), p.url) { zoomed = it }
                         }
                     }
                 }

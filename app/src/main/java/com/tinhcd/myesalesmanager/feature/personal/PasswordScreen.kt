@@ -92,17 +92,17 @@ class PasswordViewModel @Inject constructor(
             when (val r = auth.changePassword(s.current, s.new)) {
                 // Cleared, so no password is left sitting in a field.
                 is DataResult.Success -> _state.value = PasswordState(changed = true)
-                is DataResult.Failure -> _state.update { it.copy(saving = false, error = r.error.passwordMessage()) }
+                is DataResult.Failure -> _state.update { it.copy(saving = false, error = r.error.passwordMessage(strings)) }
             }
         }
     }
 }
 
 /** A wrong current password is the one failure the manager can act on, so it is named. */
-private fun AppError.passwordMessage(): String = when (this) {
-    is AppError.Auth -> if (message == "invalid_credentials") "Mật khẩu hiện tại không đúng" else "Phiên đăng nhập đã hết hạn, đăng nhập lại"
-    is AppError.Network -> "Không có kết nối mạng"
-    else -> "Chưa đổi được mật khẩu, thử lại"
+private fun AppError.passwordMessage(strings: AppStrings): String = when (this) {
+    is AppError.Auth -> if (message == "invalid_credentials") strings(R.string.err_current_password_wrong) else strings(R.string.error_session_expired)
+    is AppError.Network -> strings(R.string.error_network)
+    else -> strings(R.string.err_password_change_failed)
 }
 
 /** Đổi mật khẩu: the current one first, so an unlocked phone cannot lock its owner out. */

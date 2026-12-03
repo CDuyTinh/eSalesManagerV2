@@ -13,6 +13,7 @@ import com.tinhcd.myesalesmanager.data.remote.service.ApprovalService
 import com.tinhcd.myesalesmanager.domain.AppError
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.ApprovalCounts
+import com.tinhcd.myesalesmanager.domain.model.DisplayReward
 import com.tinhcd.myesalesmanager.domain.model.ApprovalPage
 import com.tinhcd.myesalesmanager.domain.model.ApprovalPhoto
 import com.tinhcd.myesalesmanager.domain.model.ApprovalStatus
@@ -23,7 +24,6 @@ import com.tinhcd.myesalesmanager.domain.model.LeaveApproval
 import com.tinhcd.myesalesmanager.domain.model.RouteOption
 import com.tinhcd.myesalesmanager.domain.model.StaffBrief
 import com.tinhcd.myesalesmanager.domain.model.DisplayResult
-import com.tinhcd.myesalesmanager.core.ui.formatDong
 import com.tinhcd.myesalesmanager.domain.model.TradeApproval
 import com.tinhcd.myesalesmanager.domain.model.TradeKind
 import com.tinhcd.myesalesmanager.domain.repository.ApprovalRepository
@@ -191,9 +191,9 @@ private fun DisplayResultDto.toDomain() = DisplayResult(
     programTo = programTo,
     levelName = levelName,
     reward = when (rewardType) {
-        "percent" -> "giảm ${rewardPercent.toBigDecimal().stripTrailingZeros().toPlainString()}% trên đơn"
-        "goods" -> "tặng $rewardQty ${rewardProduct.orEmpty()}"
-        else -> formatDong(rewardAmount)
+        "percent" -> DisplayReward.Percent(rewardPercent)
+        "goods" -> DisplayReward.Goods(rewardQty, rewardProduct.orEmpty())
+        else -> DisplayReward.Amount(rewardAmount)
     },
     customerCode = customerCode,
     customerName = customerName,

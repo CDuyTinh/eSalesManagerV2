@@ -84,7 +84,7 @@ fun EdacResultScreen(onBack: () -> Unit, viewModel: EdacResultViewModel = hiltVi
     val state by viewModel.state.collectAsStateWithLifecycle()
     val r = state.result
     SubScreen(
-        title = r?.let { "EDAC · ${it.training.rep.name}" } ?: "Kết quả huấn luyện",
+        title = r?.let { "EDAC · ${it.training.rep.name}" } ?: stringResource(R.string.mg_61),
         subtitle = r?.let { formatIsoDate(it.training.trainingDate) },
         onBack = onBack,
     ) { padding ->
@@ -151,7 +151,12 @@ private fun AnswerGroup(customer: String?, lines: List<EdacResultLine>) {
             customer?.let { Text(it, fontWeight = FontWeight.SemiBold) }
             lines.forEachIndexed { i, line ->
                 if (i > 0) HorizontalDivider()
-                Text(line.content, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                // A demonstration note carries no question of its own; it is labelled by its step.
+                Text(
+                    line.content.ifEmpty { if (line.step == EdacStep.DEMONSTRATE.index) EdacStep.DEMONSTRATE.title() else "" },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 Text(line.answer ?: "—", style = MaterialTheme.typography.bodyLarge)
                 line.note?.let { Text(stringResource(R.string.mgt_18, it), style = MaterialTheme.typography.labelSmall) }
             }

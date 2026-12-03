@@ -2,6 +2,7 @@ package com.tinhcd.myesalesmanager.feature.report
 
 import com.tinhcd.myesalesmanager.domain.model.OrderRow
 import com.tinhcd.myesalesmanager.feature.common.title
+import androidx.annotation.StringRes
 import com.tinhcd.myesalesmanager.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.CircularProgressIndicator
@@ -231,10 +232,10 @@ private fun Faint(text: String) {
 
 private fun who(s: StaffBrief?) = s?.name.orEmpty()
 
-private fun LazyListScope.empty(text: String = "Không có dữ liệu trong kỳ này") {
+private fun LazyListScope.empty(@StringRes text: Int = R.string.report_empty_period) {
     item {
         Text(
-            text,
+            stringResource(text),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth().padding(top = 24.dp),
             textAlign = TextAlign.Center,
@@ -286,7 +287,7 @@ private fun LazyListScope.activities(d: ActivitiesReport, team: Boolean, onPhoto
             }
         } }
     }
-    if (d.rows.isEmpty()) empty("Không có lượt viếng thăm nào") else items(d.rows) { r ->
+    if (d.rows.isEmpty()) empty(R.string.report_empty_visits) else items(d.rows) { r ->
         Block(onClick = { onPhotos(r.salesperson, r.customerCode) }) {
             Row {
                 Text("${r.customerCode} – ${r.customerName}", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
@@ -450,7 +451,7 @@ private fun LazyListScope.work(d: WorkReport, team: Boolean) {
             }
         }
     }
-    if (d.items.isEmpty()) empty("Chưa có công việc nào kết thúc trong kỳ này") else items(d.items) { r ->
+    if (d.items.isEmpty()) empty(R.string.report_empty_work) else items(d.items) { r ->
         Block {
             Row {
                 Text(r.content, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
@@ -486,7 +487,7 @@ private fun LazyListScope.training(d: TrainingReport, team: Boolean, onOpen: (St
             }
         }
     }
-    if (d.items.isEmpty()) empty("Không có kế hoạch huấn luyện trong kỳ này") else items(d.items, key = { it.planId }) { r ->
+    if (d.items.isEmpty()) empty(R.string.report_empty_training) else items(d.items, key = { it.planId }) { r ->
         val open = r.trainingId
         Card(
             onClick = { if (open != null) onOpen(open, r.status == "completed") },
@@ -544,14 +545,14 @@ private fun LazyListScope.tracking(d: TrackingReport, team: Boolean, onPhotos: (
             Faint(
                 listOfNotNull(
                     m.clockIn?.let { stringResource(R.string.mgt_43, formatDateTime(it).takeLast(5)) },
-                    m.clockOut?.let { "ra ${formatDateTime(it).takeLast(5)}" },
+                    m.clockOut?.let { stringResource(R.string.clock_out_at, formatDateTime(it).takeLast(5)) },
                     stringResource(R.string.mgt_67, m.visited, m.planned),
                     stringResource(R.string.mgt_68, m.orders, compactMoney(m.revenue)),
-                    m.batteryPct?.let { "pin $it%" },
+                    m.batteryPct?.let { stringResource(R.string.battery_pct, it) },
                 ).joinToString(" · "),
             )
             m.last?.let { l ->
-                Faint(stringResource(R.string.mgt_69, l.label, formatDateTime(l.at).takeLast(5)) + (l.detail?.let { " · $it" } ?: ""))
+                Faint(stringResource(R.string.mgt_69, l.label(), formatDateTime(l.at).takeLast(5)) + (l.detail?.let { " · $it" } ?: ""))
             }
             if (m.clockIn != null || m.visited > 0) {
                 TextButton(onClick = { onPhotos(m.code) }, contentPadding = PaddingValues(0.dp)) {

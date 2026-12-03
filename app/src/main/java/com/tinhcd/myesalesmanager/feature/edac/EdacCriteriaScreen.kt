@@ -71,12 +71,14 @@ import javax.inject.Inject
 /** The steps that carry criteria; Làm mẫu takes a note and Hoàn tất a result. */
 private val criteriaSteps = EdacStep.entries.filter { it.index in setOf(0, 1, 2, 4, 5, 6) }
 
-private val EdacKind.label: String
-    get() = when (this) {
-        EdacKind.SCALE -> "Thang điểm"
-        EdacKind.YES_NO -> "Có / Không"
-        EdacKind.TEXT -> "Văn bản"
-    }
+@Composable
+private fun EdacKind.label(): String = stringResource(
+    when (this) {
+        EdacKind.SCALE -> R.string.edac_kind_scale
+        EdacKind.YES_NO -> R.string.edac_kind_yes_no
+        EdacKind.TEXT -> R.string.edac_kind_text
+    },
+)
 
 data class EdacCriteriaState(
     val book: EdacCriteriaBook? = null,
@@ -186,7 +188,7 @@ fun EdacCriteriaScreen(onBack: () -> Unit, viewModel: EdacCriteriaViewModel = hi
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(c.content, style = MaterialTheme.typography.bodyLarge)
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    StatusPill(c.kind.label, Kpi.Blue.first())
+                                    StatusPill(c.kind.label(), Kpi.Blue.first())
                                     if (c.required) StatusPill(stringResource(R.string.mg_50), Kpi.Orange.first())
                                     if (!c.active) StatusPill(stringResource(R.string.mg_51), Kpi.Slate.first())
                                     c.kpi?.let { StatusPill("KPI $it", Kpi.Violet.first()) }
@@ -228,7 +230,7 @@ private fun CriterionDialog(c: EdacCriterionAdmin, saving: Boolean, viewModel: E
                             selected = c.kind == k,
                             onClick = { viewModel.edit { it.copy(kind = k) } },
                             enabled = !c.answered || c.kind == k,
-                            label = { Text(k.label) },
+                            label = { Text(k.label()) },
                         )
                     }
                 }

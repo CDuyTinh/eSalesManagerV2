@@ -2,9 +2,21 @@ package com.tinhcd.myesalesmanager.domain.model
 
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
+import java.util.Locale
 
-/** Weekday numbers as the database keeps them: ISO, 1 = Monday … 7 = Sunday. */
-val WEEKDAY_LABELS = listOf("T2", "T3", "T4", "T5", "T6", "T7", "CN")
+/** The app's language is the default locale (LanguageSettings sets it). */
+private val english: Boolean get() = Locale.getDefault().language == "en"
+
+/**
+ * Weekday numbers as the database keeps them: ISO, 1 = Monday … 7 = Sunday,
+ * in the app's language.
+ */
+val WEEKDAY_LABELS: List<String>
+    get() = if (english) {
+        listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    } else {
+        listOf("T2", "T3", "T4", "T5", "T6", "T7", "CN")
+    }
 
 /**
  * Week 1..4 of the MCL cycle (legacy PPC_WeekofVisitMCL), counted in whole weeks
@@ -17,10 +29,12 @@ fun mclWeek(date: LocalDate): Int {
     return Math.floorMod(weeks, 4L).toInt() + 1
 }
 
-/** "T2, T4, T6" for {1,3,5}; "· Tuần 1, 3" appended when only some weeks. */
+/** "T2, T4, T6" for {1,3,5}; "· Tuần 1, 3" ("Week 1, 3") appended when only some weeks. */
 fun formatSchedule(weekdays: List<Int>, weeks: List<Int>): String {
-    val days = weekdays.sorted().mapNotNull { WEEKDAY_LABELS.getOrNull(it - 1) }.joinToString(", ")
-    return if (weeks.isEmpty()) days else "$days · Tuần ${weeks.sorted().joinToString(", ")}"
+    val labels = WEEKDAY_LABELS
+    val days = weekdays.sorted().mapNotNull { labels.getOrNull(it - 1) }.joinToString(", ")
+    val week = if (english) "Week" else "Tuần"
+    return if (weeks.isEmpty()) days else "$days · $week ${weeks.sorted().joinToString(", ")}"
 }
 
 /** A route in the team's list, with how many outlets it calls on each weekday. */

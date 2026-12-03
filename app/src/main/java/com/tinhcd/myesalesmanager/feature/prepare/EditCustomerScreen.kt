@@ -150,7 +150,7 @@ fun EditCustomerScreen(onBack: () -> Unit, viewModel: EditCustomerViewModel = hi
 
     val d = state.draft
     SubScreen(
-        title = d?.let { "${it.code} – ${it.name}" } ?: "Sửa khách hàng",
+        title = d?.let { "${it.code} – ${it.name}" } ?: stringResource(R.string.mg_166),
         onBack = onBack,
         snackbar = snackbar,
         bottomBar = {
@@ -218,8 +218,9 @@ private fun OptionGroup(label: String, options: List<NamedOption>, selected: Str
 }
 
 private val fieldLabels = mapOf(
-    "name" to "Tên", "contact_name" to "Người liên hệ", "phone" to "Điện thoại", "address" to "Địa chỉ",
-    "class_id" to "Hạng", "channel_id" to "Kênh", "shop_type_id" to "Loại cửa hàng", "lat" to "Vĩ độ", "lng" to "Kinh độ",
+    "name" to R.string.cust_field_name, "contact_name" to R.string.cust_field_contact, "phone" to R.string.cust_field_phone,
+    "address" to R.string.cust_field_address, "class_id" to R.string.cust_field_class, "channel_id" to R.string.cust_field_channel,
+    "shop_type_id" to R.string.cust_field_shop_type, "lat" to R.string.cust_field_lat, "lng" to R.string.cust_field_lng,
 )
 
 @Composable
@@ -230,7 +231,7 @@ private fun HistoryEntry(h: CustomerChange, d: CustomerEdit) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text("${formatDateTime(h.at)} · ${h.actor}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         h.fields.forEach { (field, change) ->
-            Text("${fieldLabels[field] ?: field}: ${show(change.first)} → ${show(change.second)}", style = MaterialTheme.typography.bodyLarge)
+            Text("${fieldLabels[field]?.let { stringResource(it) } ?: field}: ${show(change.first)} → ${show(change.second)}", style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

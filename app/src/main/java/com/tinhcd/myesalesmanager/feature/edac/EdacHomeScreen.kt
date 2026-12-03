@@ -160,7 +160,7 @@ fun EdacHomeScreen(
                 if (sessions.isEmpty()) {
                     item {
                         Text(
-                            "Chưa có buổi huấn luyện nào hôm nay. Bấm \"Bắt đầu huấn luyện\" để chọn nhân viên.",
+                            stringResource(R.string.edac_none_today),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }

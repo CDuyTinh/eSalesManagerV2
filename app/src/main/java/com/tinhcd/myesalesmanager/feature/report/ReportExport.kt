@@ -6,6 +6,7 @@ import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.feature.common.title
 import androidx.compose.ui.res.stringResource
 import android.content.Intent
+import android.content.res.Resources
 import androidx.core.content.FileProvider
 import com.tinhcd.myesalesmanager.core.ui.formatDateTime
 import com.tinhcd.myesalesmanager.domain.model.ActivitiesReport
@@ -26,41 +27,41 @@ import java.io.File
  * spreadsheet or sends up the line. Amounts stay plain numbers so the
  * spreadsheet can add them up.
  */
-fun ReportData.table(): List<List<String>> = when (this) {
+fun ReportData.table(res: Resources): List<List<String>> = when (this) {
     is ActivitiesReport -> listOf(
-        listOf("Nhân viên", "Mã KH", "Khách hàng", "Trong tuyến", "Trạng thái", "Vào", "Ra", "Phút", "Doanh số"),
+        res.getStringArray(R.array.csv_activities).toList(),
     ) + rows.map {
         listOf(
-            it.salesperson?.name.orEmpty(), it.customerCode, it.customerName, if (it.planned) "Có" else "Không",
+            it.salesperson?.name.orEmpty(), it.customerCode, it.customerName, res.getString(if (it.planned) R.string.csv_yes else R.string.csv_no),
             it.status, formatDateTime(it.checkInAt), formatDateTime(it.checkOutAt), it.minutes?.toString().orEmpty(),
             it.orderAmount.toString(),
         )
     }
-    is SalesReport -> listOf(listOf("Mã NV", "Nhân viên", "Số đơn", "Doanh số", "Chỉ tiêu")) +
+    is SalesReport -> listOf(res.getStringArray(R.array.csv_sales).toList()) +
         members.map { listOf(it.code, it.name, it.orders.toString(), it.revenue.toString(), it.target?.toString().orEmpty()) }
-    is OrdersReport -> listOf(listOf("Số đơn", "Ngày", "Nhân viên", "Mã KH", "Khách hàng", "Trạng thái", "Số dòng", "Tổng tiền")) +
+    is OrdersReport -> listOf(res.getStringArray(R.array.csv_orders).toList()) +
         items.map {
             listOf(it.orderNo, it.orderDate, it.salesperson?.name.orEmpty(), it.customerCode, it.customerName, it.status,
                 it.lineCount.toString(), it.totalAmount.toString())
         }
-    is SkuReport -> listOf(listOf("Mã SP", "Sản phẩm", "ĐVT", "SL đã xác nhận", "SL chờ", "Tổng SL", "Thành tiền")) +
+    is SkuReport -> listOf(res.getStringArray(R.array.csv_sku).toList()) +
         items.map {
             listOf(it.code, it.name, it.uom, it.qtyConfirmed.toString(), it.qtyPending.toString(), it.qtyTotal.toString(),
                 it.amountTotal.toString())
         }
-    is TradeReport -> listOf(listOf("Loại", "Nhân viên", "Ngày đăng ký", "Trạng thái", "Suất", "Mã KH", "Khách hàng", "Chương trình", "Mức")) +
+    is TradeReport -> listOf(res.getStringArray(R.array.csv_trade).toList()) +
         items.map {
             listOf(it.kind, it.salesperson?.name.orEmpty(), it.registeredAt, it.status, it.portion.toString(), it.customerCode,
                 it.customerName, "${it.programCode} – ${it.programName}", it.levelName.orEmpty())
         }
-    is WorkReport -> listOf(listOf("Nhân viên", "Nội dung", "Loại", "Trạng thái", "Từ", "Đến", "Đối tượng", "Kết quả")) +
+    is WorkReport -> listOf(res.getStringArray(R.array.csv_work).toList()) +
         items.map {
             listOf(it.salesperson?.name.orEmpty(), it.content, it.categoryName, it.status, formatDateTime(it.fromAt),
                 formatDateTime(it.toAt), it.objectCount.toString(), it.outcome.orEmpty())
         }
-    is TrainingReport -> listOf(listOf("Mã NV", "Nhân viên", "Kế hoạch", "Đã huấn luyện", "Chưa", "Điểm")) +
+    is TrainingReport -> listOf(res.getStringArray(R.array.csv_training).toList()) +
         members.map { listOf(it.code, it.name, it.plans.toString(), it.trained.toString(), it.untrained.toString(), it.score?.toString().orEmpty()) }
-    is TrackingReport -> listOf(listOf("Mã NV", "Nhân viên", "Vào", "Ra", "Kế hoạch", "Đã ghé", "Số đơn", "Doanh số", "Pin %")) +
+    is TrackingReport -> listOf(res.getStringArray(R.array.csv_tracking).toList()) +
         members.map {
             listOf(it.code, it.name, formatDateTime(it.clockIn), formatDateTime(it.clockOut), it.planned.toString(),
                 it.visited.toString(), it.orders.toString(), it.revenue.toString(), it.batteryPct?.toString().orEmpty())
@@ -79,7 +80,7 @@ fun shareReport(context: Context, kind: ReportKind, period: ReportPeriod, data: 
     val dir = File(context.cacheDir, "exports").apply { mkdirs() }
     val span = if (period.from == period.to) period.from else "${period.from}_${period.to}"
     val file = File(dir, "bao-cao-${kind.code}-$span.csv")
-    file.writeText("\uFEFF" + csv(data.table()), Charsets.UTF_8)
+    file.writeText("\uFEFF" + csv(data.table(context.resources)), Charsets.UTF_8)
 
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.photos", file)
     val send = Intent(Intent.ACTION_SEND)

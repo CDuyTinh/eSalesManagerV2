@@ -95,8 +95,9 @@ fun SkeletonCard(modifier: Modifier = Modifier, lines: Int = 2) {
 /** A list still loading: a few cards, enough to fill the first screen. */
 @Composable
 fun SkeletonList(modifier: Modifier = Modifier, count: Int = 6, lines: Int = 2) {
+    val loading = stringResource(R.string.core_loading)
     Column(
-        modifier.fillMaxWidth().padding(16.dp).semantics { contentDescription = "Đang tải" },
+        modifier.fillMaxWidth().padding(16.dp).semantics { contentDescription = loading },
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         repeat(count) { SkeletonCard(lines = lines) }
@@ -106,8 +107,9 @@ fun SkeletonList(modifier: Modifier = Modifier, count: Int = 6, lines: Int = 2) 
 /** Tổng quan still loading: the day's figures, the month's bars, the chart. */
 @Composable
 fun SkeletonDashboard(modifier: Modifier = Modifier) {
+    val loading = stringResource(R.string.core_loading)
     Column(
-        modifier.fillMaxSize().padding(16.dp).semantics { contentDescription = "Đang tải" },
+        modifier.fillMaxSize().padding(16.dp).semantics { contentDescription = loading },
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         // Trong ngày: the revenue, then three figures side by side.

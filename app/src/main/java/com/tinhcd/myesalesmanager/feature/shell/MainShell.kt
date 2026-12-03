@@ -75,7 +75,7 @@ import com.tinhcd.myesalesmanager.core.ui.SkeletonDashboard
 import com.tinhcd.myesalesmanager.core.ui.theme.brand
 import com.tinhcd.myesalesmanager.domain.model.Manager
 import com.tinhcd.myesalesmanager.domain.model.TeamMember
-import com.tinhcd.myesalesmanager.domain.model.title
+import com.tinhcd.myesalesmanager.feature.common.label
 import com.tinhcd.myesalesmanager.feature.approval.ApprovalMenu
 import com.tinhcd.myesalesmanager.feature.approval.ApprovalTarget
 import com.tinhcd.myesalesmanager.feature.dashboard.DashboardTab
@@ -226,7 +226,7 @@ private fun Header(manager: Manager?, unread: Int, rounded: Boolean, onBell: () 
             )
             if (manager != null) {
                 Text(
-                    "${manager.code} · ${manager.position.title} · ${manager.branchName}",
+                    "${manager.code} · ${manager.position.label()} · ${manager.branchName}",
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.brand.onHeader,
                 )

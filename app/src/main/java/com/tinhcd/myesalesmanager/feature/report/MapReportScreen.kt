@@ -204,7 +204,7 @@ private fun RepLegend(d: RepDay, colour: Color) {
             Text(
                 listOfNotNull(
                     d.clockIn?.let { stringResource(R.string.mgt_43, formatDateTime(it).takeLast(5)) },
-                    d.clockOut?.let { "ra ${formatDateTime(it).takeLast(5)}" },
+                    d.clockOut?.let { stringResource(R.string.clock_out_at, formatDateTime(it).takeLast(5)) },
                     stringResource(R.string.mgt_44, d.visits.size),
                     stringResource(R.string.mgt_45, d.path.size),
                     d.path.lastOrNull()?.let { stringResource(R.string.mgt_46, formatDateTime(it.at).takeLast(5)) },
@@ -248,8 +248,8 @@ private fun OsmMap(days: List<RepDay>, colours: Map<String, Color>) {
                     title = "${i + 1}. ${v.customerCode} – ${v.customerName}"
                     snippet = listOfNotNull(
                         d.rep.name,
-                        v.checkInAt?.let { "vào ${formatDateTime(it).takeLast(5)}" },
-                        v.checkOutAt?.let { "ra ${formatDateTime(it).takeLast(5)}" },
+                        v.checkInAt?.let { view.context.getString(R.string.mgt_43, formatDateTime(it).takeLast(5)) },
+                        v.checkOutAt?.let { view.context.getString(R.string.clock_out_at, formatDateTime(it).takeLast(5)) },
                     ).joinToString(" · ")
                 })
                 all += at
@@ -261,7 +261,7 @@ private fun OsmMap(days: List<RepDay>, colours: Map<String, Color>) {
                     icon = android.graphics.drawable.ShapeDrawable(android.graphics.drawable.shapes.OvalShape()).apply {
                         intrinsicWidth = 36; intrinsicHeight = 36; paint.color = colour
                     }
-                    title = "${d.rep.name} — vị trí cuối"
+                    title = view.context.getString(R.string.map_last_seen, d.rep.name)
                 })
             }
             all += d.path.map { GeoPoint(it.lat, it.lng) }

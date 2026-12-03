@@ -280,8 +280,8 @@ fun RouteDetailScreen(
 
     val route = state.route
     SubScreen(
-        title = route?.let { "${it.code} – ${it.name}" } ?: "Tuyến",
-        subtitle = route?.let { r -> r.rep?.let { "NV: ${it.name}" } ?: "Chưa giao nhân viên" },
+        title = route?.let { "${it.code} – ${it.name}" } ?: stringResource(R.string.route_title),
+        subtitle = route?.let { r -> r.rep?.let { stringResource(R.string.route_rep, it.name) } ?: stringResource(R.string.route_unassigned) },
         onBack = onBack,
         snackbar = snackbar,
     ) { padding ->
@@ -318,7 +318,7 @@ private fun RouteBody(route: RouteDetail, state: RouteDetailState, modifier: Mod
             item {
                 Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
                     Text(
-                        "Sẽ giao cho ${p.to?.name ?: "?"} từ ${formatIsoDate(p.effectiveDate)}" + (p.note?.let { " — $it" } ?: ""),
+                        stringResource(R.string.route_pending_handover, p.to?.name ?: "?", formatIsoDate(p.effectiveDate)) + (p.note?.let { " — $it" } ?: ""),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Kpi.Orange.first(),
                         modifier = Modifier.padding(12.dp),
@@ -462,7 +462,7 @@ private fun OutletCard(o: RouteOutlet, onEdit: () -> Unit, onRemove: () -> Unit)
                     color = MaterialTheme.colorScheme.primary,
                 )
                 Text(
-                    "Ghé gần nhất: ${o.lastVisit?.let(::formatIsoDate) ?: "—"} · Đơn gần nhất: ${o.lastOrder?.let(::formatIsoDate) ?: "—"}",
+                    stringResource(R.string.route_outlet_last, o.lastVisit?.let(::formatIsoDate) ?: "—", o.lastOrder?.let(::formatIsoDate) ?: "—"),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

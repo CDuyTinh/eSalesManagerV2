@@ -79,12 +79,3 @@ fun PlacePick?.branchIds(members: List<TeamMember>): List<String>? = this?.let {
         }
     }.map { it.id }.distinct()
 }
-
-/** How the header names the signed-in manager's level. */
-val Position.title: String
-    get() = when (this) {
-        Position.SR -> "Nhân viên"
-        Position.SS -> "Giám sát"
-        Position.AM -> "Quản lý khu vực"
-        Position.RM -> "Quản lý vùng"
-    }

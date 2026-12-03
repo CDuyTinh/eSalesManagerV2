@@ -1,6 +1,7 @@
 package com.tinhcd.myesalesmanager.feature.workplan
 
 import com.tinhcd.myesalesmanager.core.ui.GridEntry
+import androidx.annotation.StringRes
 import com.tinhcd.myesalesmanager.R
 import androidx.compose.ui.res.stringResource
 import com.tinhcd.myesalesmanager.core.ui.MenuGrid
@@ -47,8 +48,7 @@ import androidx.compose.ui.unit.dp
 enum class TaskTarget { TEAM_PLANS, MY_PLANS, ASSIGN, WORK_WITH, ROUTES, EDAC, NOTES, STOCK, SALES_FOCUS, EDIT_CUSTOMERS, TARGETS }
 
 private data class TaskEntry(
-    val title: String,
-    val subtitle: String,
+    @StringRes val title: Int,
     val icon: ImageVector,
     val target: TaskTarget?,
 )
@@ -58,23 +58,23 @@ private data class TaskEntry(
  * listed but disabled, so the supervisor sees where things will live.
  */
 private val entries = listOf(
-    TaskEntry("Công việc của nhóm", "Kế hoạch, việc đã giao, duyệt kế hoạch", Icons.AutoMirrored.Filled.Assignment, TaskTarget.TEAM_PLANS),
-    TaskEntry("Kế hoạch của tôi", "Lập kế hoạch, gửi cấp trên duyệt", Icons.AutoMirrored.Filled.EventNote, TaskTarget.MY_PLANS),
-    TaskEntry("Giao việc mới", "Giao công việc cho nhân viên", Icons.Default.AddTask, TaskTarget.ASSIGN),
-    TaskEntry("Đi tuyến cùng nhân viên", "Check-in cùng nhân viên, chấm trưng bày", Icons.AutoMirrored.Filled.DirectionsWalk, TaskTarget.WORK_WITH),
-    TaskEntry("Lập tuyến (MCP) & phân tuyến", "Điểm bán, lịch ghé, giao tuyến cho nhân viên", Icons.Default.Route, TaskTarget.ROUTES),
-    TaskEntry("Huấn luyện EDAC", "Kèm cặp nhân viên 8 bước tại điểm bán", Icons.Default.School, TaskTarget.EDAC),
-    TaskEntry("Ghi chú công việc", "Việc cần làm của tôi", Icons.AutoMirrored.Filled.StickyNote2, TaskTarget.NOTES),
-    TaskEntry("Trọng tâm bán hàng", "Sản phẩm trọng tâm, chương trình đang chạy", Icons.Default.Star, TaskTarget.SALES_FOCUS),
-    TaskEntry("Tồn kho", "Tồn kho tại kho nhà phân phối", Icons.Default.Warehouse, TaskTarget.STOCK),
-    TaskEntry("Sửa khách hàng", "Sửa thông tin điểm bán theo nhân viên", Icons.Default.Storefront, TaskTarget.EDIT_CUSTOMERS),
-    TaskEntry("Chỉ tiêu nhân viên", "Doanh số, đơn hàng, theo nhóm hàng và sản phẩm", Icons.Default.Flag, TaskTarget.TARGETS),
+    TaskEntry(R.string.mg_314, Icons.AutoMirrored.Filled.Assignment, TaskTarget.TEAM_PLANS),
+    TaskEntry(R.string.mg_316, Icons.AutoMirrored.Filled.EventNote, TaskTarget.MY_PLANS),
+    TaskEntry(R.string.task_assign_new, Icons.Default.AddTask, TaskTarget.ASSIGN),
+    TaskEntry(R.string.mg_320, Icons.AutoMirrored.Filled.DirectionsWalk, TaskTarget.WORK_WITH),
+    TaskEntry(R.string.task_routes, Icons.Default.Route, TaskTarget.ROUTES),
+    TaskEntry(R.string.mg_67, Icons.Default.School, TaskTarget.EDAC),
+    TaskEntry(R.string.personal_notes, Icons.AutoMirrored.Filled.StickyNote2, TaskTarget.NOTES),
+    TaskEntry(R.string.mg_155, Icons.Default.Star, TaskTarget.SALES_FOCUS),
+    TaskEntry(R.string.mg_162, Icons.Default.Warehouse, TaskTarget.STOCK),
+    TaskEntry(R.string.mg_166, Icons.Default.Storefront, TaskTarget.EDIT_CUSTOMERS),
+    TaskEntry(R.string.mg_284, Icons.Default.Flag, TaskTarget.TARGETS),
 )
 
 @Composable
 fun TasksMenu(onOpen: (TaskTarget) -> Unit) {
     MenuGrid(
-        entries = entries.map { GridEntry(it.title, it.icon, enabled = it.target != null) },
+        entries = entries.map { GridEntry(stringResource(it.title), it.icon, enabled = it.target != null) },
         onClick = { entries[it].target?.let(onOpen) },
     )
 }

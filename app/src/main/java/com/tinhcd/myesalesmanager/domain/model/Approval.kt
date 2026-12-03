@@ -137,6 +137,16 @@ data class Decision(
     val isValid: Boolean get() = approve || !note.isNullOrBlank()
 }
 
+/** What a display reward pays the outlet: money, a share of the order, or goods. */
+sealed interface DisplayReward {
+    data class Amount(val amount: Long) : DisplayReward
+
+    /** As the programme states it, e.g. 2.5 — not a fraction. */
+    data class Percent(val percent: Double) : DisplayReward
+
+    data class Goods(val qty: Int, val product: String) : DisplayReward
+}
+
 /**
  * Kết quả trưng bày: an approved display registration, what its audits showed,
  * and the reward confirming it would pay the outlet on its next orders.
@@ -147,8 +157,8 @@ data class DisplayResult(
     val programName: String,
     val programTo: String?,
     val levelName: String,
-    /** "700.000 đ", "2 %", "2 Thung Nước ngọt …": what the reward is. */
-    val reward: String,
+    /** What the reward is; the screen words it in the app's language. */
+    val reward: DisplayReward,
     val customerCode: String,
     val customerName: String,
     val salesperson: StaffBrief?,

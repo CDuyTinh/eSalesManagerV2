@@ -207,7 +207,7 @@ fun WorkNotesScreen(onBack: () -> Unit, viewModel: WorkNotesViewModel = hiltView
         AlertDialog(
             onDismissRequest = viewModel::dismiss,
             title = { Text(stringResource(R.string.mg_138)) },
-            text = { Text("Xoá \"${n.title}\"?") },
+            text = { Text(stringResource(R.string.note_delete_confirm, n.title)) },
             confirmButton = { TextButton(onClick = viewModel::delete, enabled = !state.saving) { Text(stringResource(R.string.mg_139)) } },
             dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !state.saving) { Text(stringResource(R.string.action_cancel)) } },
         )
@@ -247,7 +247,7 @@ private fun NoteDialog(d: NoteDraft, saving: Boolean, viewModel: WorkNotesViewMo
                 OutlinedTextField(d.title, { v -> viewModel.edit { it.copy(title = v) } }, label = { Text(stringResource(R.string.tab_tasks)) }, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(d.body, { v -> viewModel.edit { it.copy(body = v) } }, label = { Text(stringResource(R.string.mg_140)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
                 OutlinedButton(onClick = { picking = true }) {
-                    Text(d.dueOn?.let { stringResource(R.string.mgt_31, formatIsoDate(it.toString())) } ?: "Chọn hạn (không bắt buộc)")
+                    Text(d.dueOn?.let { stringResource(R.string.mgt_31, formatIsoDate(it.toString())) } ?: stringResource(R.string.note_pick_due))
                 }
             }
         },

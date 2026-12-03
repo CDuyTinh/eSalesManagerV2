@@ -126,7 +126,7 @@ class InStoreRepositoryImpl @Inject constructor(
      * policy lets them write and the check lets them cite.
      */
     override suspend fun checkPosm(check: PosmCheck) = call {
-        val me = session.current.value?.id ?: error("Chưa tải được thông tin người dùng")
+        val me = session.current.value?.id ?: throw ProfileNotLoaded()
         val uploaded = check.photoPaths.map { local ->
             val size = photos.compress(local)
             AuditPhotoDto(uploader.upload(me, check.visitId, local), size)
@@ -207,7 +207,7 @@ class InStoreRepositoryImpl @Inject constructor(
 
     /** Photos first, as for POSM: submit_feedback refuses a path not in storage yet. */
     override suspend fun submitFeedback(visitId: String, topicId: String?, note: String, photoPaths: List<String>) = call {
-        val me = session.current.value?.id ?: error("Chưa tải được thông tin người dùng")
+        val me = session.current.value?.id ?: throw ProfileNotLoaded()
         val uploaded = photoPaths.map { local ->
             val size = photos.compress(local)
             AuditPhotoDto(uploader.upload(me, visitId, local), size)

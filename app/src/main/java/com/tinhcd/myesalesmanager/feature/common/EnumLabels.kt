@@ -7,6 +7,7 @@ import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.domain.model.ChartRange
 import com.tinhcd.myesalesmanager.domain.model.EdacStep
 import com.tinhcd.myesalesmanager.domain.model.PosmCondition
+import com.tinhcd.myesalesmanager.domain.model.Position
 import com.tinhcd.myesalesmanager.domain.model.RepeatEvery
 import com.tinhcd.myesalesmanager.domain.model.ReportKind
 import com.tinhcd.myesalesmanager.domain.model.VisitStatus
@@ -150,5 +151,16 @@ fun InStoreStep.title(): String = stringResource(
         InStoreStep.POSM -> R.string.enum_in_store_step_posm_title
         InStoreStep.MARKET -> R.string.enum_in_store_step_market_title
         InStoreStep.FEEDBACK -> R.string.enum_in_store_step_feedback_title
+    },
+)
+
+/** How the header names the signed-in manager's level. */
+@Composable
+fun Position.label(): String = stringResource(
+    when (this) {
+        Position.SR -> R.string.position_sr
+        Position.SS -> R.string.position_ss
+        Position.AM -> R.string.position_am
+        Position.RM -> R.string.position_rm
     },
 )

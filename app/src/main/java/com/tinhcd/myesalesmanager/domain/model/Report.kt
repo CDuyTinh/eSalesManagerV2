@@ -201,18 +201,7 @@ data class TrainingReport(
 // --- Theo dõi bán hàng trong ngày ---------------------------------------------------
 
 /** A rep's most recent sign of life: a punch, a call, an order or a GPS fix. */
-data class LastActivity(val kind: String, val at: String, val detail: String?) {
-    val label: String
-        get() = when (kind) {
-            "clock_check_in" -> "Chấm công vào"
-            "clock_check_out" -> "Chấm công ra"
-            "check_in" -> "Check-in"
-            "check_out" -> "Check-out"
-            "order" -> "Đặt hàng"
-            "gps" -> "Vị trí GPS"
-            else -> kind
-        }
-}
+data class LastActivity(val kind: String, val at: String, val detail: String?)
 
 data class TrackingMember(
     val code: String,
@@ -244,9 +233,7 @@ data class TrackingReport(val members: List<TrackingMember>, val orders: List<Tr
 // --- Ảnh trong ngày của một nhân viên ----------------------------------------------
 
 /** A punch at the depot; [url] is signed for an hour, null when no photo was taken. */
-data class PunchPhoto(val type: String, val at: String, val url: String?) {
-    val label: String get() = if (type == "check_in") "Chấm công vào" else "Chấm công ra"
-}
+data class PunchPhoto(val type: String, val at: String, val url: String?)
 
 data class VisitPhotos(
     val customerCode: String,

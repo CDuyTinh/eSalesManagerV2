@@ -696,4 +696,145 @@
 
     <!-- Nhãn trong hàm (2) -->
     <string name="mgc_41">Ngày %1$s</string>
+
+    <!-- Chuá»i cÃ²n viáº¿t cá»©ng trong code (rÃ  soÃ¡t 2026-12-03) -->
+    <string name="core_loading">Đang tải</string>
+    <string name="push_channel">Thông báo</string>
+    <string name="push_channel_desc">Đơn và đăng ký của nhân viên chờ duyệt</string>
+    <string name="track_notif_title">Đang trong ngày làm việc</string>
+    <string name="track_notif_text">Vị trí được ghi lại đến khi bạn chấm công ra</string>
+    <string name="track_channel">Theo dõi vị trí</string>
+    <string name="track_channel_desc">Thông báo khi vị trí đang được ghi lại trong ngày làm việc</string>
+    <string name="reward_percent_off">giảm %1$s%% trên đơn</string>
+    <string name="reward_goods">tặng %1$d %2$s</string>
+    <string name="edac_kind_scale">Thang điểm</string>
+    <string name="edac_kind_yes_no">Có / Không</string>
+    <string name="edac_kind_text">Văn bản</string>
+    <string name="edac_none_today">Chưa có buổi huấn luyện nào hôm nay. Bấm \"Bắt đầu huấn luyện\" để chọn nhân viên.</string>
+    <string name="err_current_password_wrong">Mật khẩu hiện tại không đúng</string>
+    <string name="err_password_change_failed">Chưa đổi được mật khẩu, thử lại</string>
+    <string name="notif_all_read">Đã đọc hết</string>
+    <string name="note_delete_confirm">Xoá \"%1$s\"?</string>
+    <string name="note_pick_due">Chọn hạn (không bắt buộc)</string>
+    <string name="cust_field_name">Tên</string>
+    <string name="cust_field_contact">Người liên hệ</string>
+    <string name="cust_field_phone">Điện thoại</string>
+    <string name="cust_field_address">Địa chỉ</string>
+    <string name="cust_field_class">Hạng</string>
+    <string name="cust_field_channel">Kênh</string>
+    <string name="cust_field_shop_type">Loại cửa hàng</string>
+    <string name="cust_field_lat">Vĩ độ</string>
+    <string name="cust_field_lng">Kinh độ</string>
+    <string name="map_last_seen">%1$s — vị trí cuối</string>
+    <string name="clock_out_at">ra %1$s</string>
+    <string name="battery_pct">pin %1$d%%</string>
+    <string name="route_title">Tuyến</string>
+    <string name="route_rep">NV: %1$s</string>
+    <string name="route_rep_code">NV: %1$s (%2$s)</string>
+    <string name="route_unassigned">Chưa giao nhân viên</string>
+    <string name="route_pending_handover">Sẽ giao cho %1$s từ %2$s</string>
+    <string name="route_outlet_last">Ghé gần nhất: %1$s · Đơn gần nhất: %2$s</string>
+    <string name="report_empty_period">Không có dữ liệu trong kỳ này</string>
+    <string name="report_empty_visits">Không có lượt viếng thăm nào</string>
+    <string name="report_empty_work">Chưa có công việc nào kết thúc trong kỳ này</string>
+    <string name="report_empty_training">Không có kế hoạch huấn luyện trong kỳ này</string>
+    <string name="plan_self_made">Nhân viên tự lập</string>
+    <string name="feedback_filed">Đã ghi phản hồi cho lượt này — lưu lại sẽ thay thế.</string>
+    <string name="feedback_filed_photos">Đã ghi phản hồi cho lượt này (%1$d ảnh) — lưu lại sẽ thay thế.</string>
+    <string name="feedback_content">Nội dung phản hồi</string>
+    <string name="market_survey_on_rep_app">Khảo sát thị trường (làm trên app nhân viên)</string>
+    <string name="option_me">%1$s (tôi)</string>
+    <string name="option_my_branch">Nhà phân phối của tôi</string>
+    <string name="option_rep_branch">Nhà phân phối của nhân viên</string>
+    <string name="position_sr">Nhân viên</string>
+    <string name="position_ss">Giám sát</string>
+    <string name="position_am">Quản lý khu vực</string>
+    <string name="position_rm">Quản lý vùng</string>
+    <string name="punch_clock_in">Chấm công vào</string>
+    <string name="punch_clock_out">Chấm công ra</string>
+    <string name="activity_order">Đặt hàng</string>
+    <string name="activity_gps">Vị trí GPS</string>
+    <string name="task_assign_new">Giao việc mới</string>
+    <string name="task_routes">Lập tuyến (MCP) &amp; phân tuyến</string>
+    <string name="csv_yes">Có</string>
+    <string name="csv_no">Không</string>
+
+    <!-- CSV export headers -->
+    <string-array name="csv_activities">
+        <item>Nhân viên</item>
+        <item>Mã KH</item>
+        <item>Khách hàng</item>
+        <item>Trong tuyến</item>
+        <item>Trạng thái</item>
+        <item>Vào</item>
+        <item>Ra</item>
+        <item>Phút</item>
+        <item>Doanh số</item>
+    </string-array>
+    <string-array name="csv_sales">
+        <item>Mã NV</item>
+        <item>Nhân viên</item>
+        <item>Số đơn</item>
+        <item>Doanh số</item>
+        <item>Chỉ tiêu</item>
+    </string-array>
+    <string-array name="csv_orders">
+        <item>Số đơn</item>
+        <item>Ngày</item>
+        <item>Nhân viên</item>
+        <item>Mã KH</item>
+        <item>Khách hàng</item>
+        <item>Trạng thái</item>
+        <item>Số dòng</item>
+        <item>Tổng tiền</item>
+    </string-array>
+    <string-array name="csv_sku">
+        <item>Mã SP</item>
+        <item>Sản phẩm</item>
+        <item>ĐVT</item>
+        <item>SL đã xác nhận</item>
+        <item>SL chờ</item>
+        <item>Tổng SL</item>
+        <item>Thành tiền</item>
+    </string-array>
+    <string-array name="csv_trade">
+        <item>Loại</item>
+        <item>Nhân viên</item>
+        <item>Ngày đăng ký</item>
+        <item>Trạng thái</item>
+        <item>Suất</item>
+        <item>Mã KH</item>
+        <item>Khách hàng</item>
+        <item>Chương trình</item>
+        <item>Mức</item>
+    </string-array>
+    <string-array name="csv_work">
+        <item>Nhân viên</item>
+        <item>Nội dung</item>
+        <item>Loại</item>
+        <item>Trạng thái</item>
+        <item>Từ</item>
+        <item>Đến</item>
+        <item>Đối tượng</item>
+        <item>Kết quả</item>
+    </string-array>
+    <string-array name="csv_training">
+        <item>Mã NV</item>
+        <item>Nhân viên</item>
+        <item>Kế hoạch</item>
+        <item>Đã huấn luyện</item>
+        <item>Chưa</item>
+        <item>Điểm</item>
+    </string-array>
+    <string-array name="csv_tracking">
+        <item>Mã NV</item>
+        <item>Nhân viên</item>
+        <item>Vào</item>
+        <item>Ra</item>
+        <item>Kế hoạch</item>
+        <item>Đã ghé</item>
+        <item>Số đơn</item>
+        <item>Doanh số</item>
+        <item>Pin</item>
+    </string-array>
 </resources>
