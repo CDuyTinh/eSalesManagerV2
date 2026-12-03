@@ -31,13 +31,15 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
-import java.time.LocalDate
+import com.tinhcd.myesalesmanager.core.ui.todayVn
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TargetsViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
-    private val month = LocalDate.of(2026, 11, 1)
+    // The screen opens on the current month, so the fixture follows the clock
+    // rather than naming one that stops being current.
+    private val month = todayVn().withDayOfMonth(1)
 
     private val rep = TeamMember("rep-1", "nvbh01", "Tran Van Nam", Position.SR, phone = null, branchId = "b1")
 
@@ -146,7 +148,7 @@ class TargetsViewModelTest {
         vm.shiftMonth(-1)
         advanceUntilIdle()
 
-        coVerify { repository.sheet(LocalDate.of(2026, 10, 1), "rep-1") }
+        coVerify { repository.sheet(month.minusMonths(1), "rep-1") }
     }
 
     @Test
