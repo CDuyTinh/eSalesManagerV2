@@ -1,9 +1,84 @@
-# eSalesManagerV2
+# eSales Manager
 
 [![Android CI](https://github.com/CDuyTinh/eSalesManagerV2/actions/workflows/android.yml/badge.svg)](https://github.com/CDuyTinh/eSalesManagerV2/actions/workflows/android.yml)
 
-App quản lý / giám sát bán hàng (Android, Kotlin + Compose), viết lại từ HQSoft eSales Manager (Vifon).
+The supervisor's side of a field-sales system: see how the team's day and month are going, approve what reps send up, assign and plan work, ride a rep's route and coach them in the shop, and manage routes and targets. Reps use **[eSales SFA](https://github.com/CDuyTinh/eSalesSFAV2)**. Both apps share one Supabase (PostgreSQL) backend; its migrations and Edge Functions (the `mgr-*` ones are this app's) live in the SFA repository under [`supabase/`](https://github.com/CDuyTinh/eSalesSFAV2/tree/main/supabase).
 
-- Một module `:app`; các lớp là package trong `com.tinhcd.myesalesmanager` (`core`, `data`, `domain`, `feature`, `navigation`).
-- Dùng chung database Supabase với MyeSalesSFA. Migration và Edge Function (tiền tố `mgr-`) nằm ở repo SFA, thư mục `supabase/`.
-- `local.properties` (gitignored) cần: `supabase.url`, `supabase.publishableKey`, `maps.apiKey`.
+Kotlin · Jetpack Compose · Hilt · Coroutines/Flow · Paging 3 · Retrofit · Supabase · OpenStreetMap
+
+> All data is invented demo data (outlets, products, brands, people).
+
+## Who uses it, and for what
+
+The app follows a sales hierarchy: **supervisor** → **area manager** → **regional manager**. Each sees the reps under them (recursively), and area and regional managers can narrow every screen by region, area, distributor and supervisor.
+
+| Tab | What is there |
+|---|---|
+| **Overview** | The team's day and month against target, product-group targets, sales trend, rep ranking; tap a rep to filter |
+| **Tasks** | Team work plans (approve, reject, assign, edit, repeat daily or weekly) and a month calendar; **ride along with a rep** (check in together, score displays, count stock, order on the rep's behalf, POSM, market survey, customer feedback); **routes** (outlets, visit days and 4-week cycle, visit order, map, hand-over to another rep from a date); **EDAC coaching** in 8 steps; sales focus; distributor stock; editing outlets with a change history; rep targets |
+| **Reports** | Nine reports: daily activity, monthly sales, orders (Paging 3), SKU volume, programme sign-ups, work results, coaching results, today's sales tracking, and a staff location map. Each exports to CSV for Excel |
+| **Approvals** | Leave (with a calendar), new outlets (with photos, and a route to add them to), display / loyalty / POSM sign-ups, display results that confirm rewards, work plans; refusals take a reason, with common ones offered as chips |
+| **More** | The manager's own working day (clock in/out), leave, work notes, notifications, settings (appearance, language, password) |
+
+## Engineering highlights
+
+- **Permissions enforced by the database, not the app.** The team is a recursive query over the reporting line; every `mgr_*` function checks that the rep, outlet or route belongs to the caller's team, and a manager's approval writes the same tables the rep's app reads. A rep account is refused at sign-in.
+- **One definition of every figure.** Reports call the same database functions as the rep's app with a list of reps, so a supervisor's number for a rep is the rep's own number.
+- **Ride-along reuses the rep's visit model.** The supervisor's call is a visit of their own linked to the rep, so display scoring, stock counts and photos use the SFA's functions unchanged; an order taken on the rep's behalf is credited to the rep ([`WorkWithVisitScreen.kt`](app/src/main/java/com/tinhcd/myesalesmanager/feature/workwith/WorkWithVisitScreen.kt)).
+- **Maps without an API key:** OpenStreetMap via osmdroid for the staff map (each rep's path, visits and last position) and route maps ([`MapReportScreen.kt`](app/src/main/java/com/tinhcd/myesalesmanager/feature/report/MapReportScreen.kt)).
+- **CSV export** of any report, headers in the app's language, shared through the system sheet ([`ReportExport.kt`](app/src/main/java/com/tinhcd/myesalesmanager/feature/report/ReportExport.kt)).
+- **The supervisor's own location trace** during working hours, in a location-type foreground service that stops at midnight ([`TrackingService.kt`](app/src/main/java/com/tinhcd/myesalesmanager/core/location/TrackingService.kt)).
+- **FCM push** for requests waiting for a decision; a tap opens the right approval list.
+- Paging 3, skeleton screens, dark mode, Vietnamese/English inside the app, one runtime-permission flow, and an in-app "update available / update required" gate.
+
+## Architecture
+
+A single `:app` module, layered by package:
+
+```mermaid
+flowchart LR
+    feature["feature/*<br/>Compose screens + ViewModels"] --> domain["domain<br/>models, repository interfaces"]
+    data["data<br/>Retrofit services, repositories,<br/>session, Hilt modules"] --> domain
+    feature --> core["core<br/>design system, location,<br/>photo, permissions, paging"]
+    data -- "HTTPS + user's JWT" --> fn["Supabase Edge Functions<br/>mgr-*"]
+    fn --> pg[("PostgreSQL<br/>RLS + mgr_* functions")]
+```
+
+Splitting it into Gradle modules like the SFA app is on the roadmap.
+
+## Tech stack
+
+| Area | Libraries |
+|---|---|
+| Language & build | Kotlin 2.2, AGP 9.2, version catalog, KSP; compile/target SDK 37, min SDK 26 |
+| UI | Jetpack Compose (BOM 2026.02), Material 3, Navigation Compose, Coil 3, osmdroid |
+| DI & async | Hilt, Coroutines, Flow |
+| Data | Retrofit 3 + OkHttp 5 + kotlinx.serialization, Paging 3, supabase-kt (auth) |
+| Device | Camera (system capture into a FileProvider), Fused Location, foreground service, FCM |
+| Tests | JUnit, MockK, Turbine, Robolectric (Compose UI) |
+
+## Tests and CI
+
+- **45 JVM tests**: ViewModels with Turbine, the approval UI on Robolectric, paging, permission outcomes and domain rules.
+- **GitHub Actions** builds the debug APK, runs the unit tests and Android Lint on each push and pull request, and turns a failure's root cause into annotations readable without signing in ([`.github/workflows/android.yml`](.github/workflows/android.yml)).
+- The backend's SQL tests are in the SFA repository.
+
+## Build and run
+
+Requirements: Android Studio with JDK 21, and the backend from the [SFA repository](https://github.com/CDuyTinh/eSalesSFAV2#build-and-run) set up in a Supabase project of your own.
+
+1. Create `local.properties` (it is gitignored):
+   ```properties
+   supabase.url=https://<project-ref>.supabase.co
+   supabase.publishableKey=<publishable key>
+   maps.apiKey=
+   ```
+2. Add `app/google-services.json` from a Firebase project of your own (for FCM).
+3. Build: `./gradlew :app:assembleDebug`
+
+## Roadmap
+
+- Feature modules with convention plugins, as in the SFA app.
+- Realtime updates for the staff map and pending approvals (Supabase Realtime).
+- Tablet layout: list and detail side by side for approvals.
+- Screenshots and a short demo video in this README.
