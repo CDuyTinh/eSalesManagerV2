@@ -2,10 +2,10 @@ package com.tinhcd.myesalesmanager.data.repository
 
 import android.util.Log
 import com.tinhcd.myesalesmanager.data.di.ApplicationScope
+import com.tinhcd.myesalesmanager.data.push.PushTokens
 import com.tinhcd.myesalesmanager.data.remote.dto.StaffDto
 import com.tinhcd.myesalesmanager.data.remote.http.orThrow
 import com.tinhcd.myesalesmanager.data.remote.service.BootstrapService
-import com.tinhcd.myesalesmanager.data.push.PushTokens
 import com.tinhcd.myesalesmanager.data.session.SessionStore
 import com.tinhcd.myesalesmanager.data.util.SingleFlight
 import com.tinhcd.myesalesmanager.domain.AppError
@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * Same synthetic-address mapping as MyeSalesSFA: the shared auth project knows
@@ -113,6 +114,10 @@ class AuthRepositoryImpl @Inject constructor(
     private suspend fun fetchProfile(): DataResult<Manager> {
         val body = try {
             service.bootstrap().orThrow()
+        } catch (e: CancellationException) {
+            // The caller went away: not a failed bootstrap, and no reason to mark the
+            // session as having no profile.
+            throw e
         } catch (e: Exception) {
             Log.w("AuthRepository", "mgr-bootstrap failed: ${e.message}", e)
             publish(SessionState.SignedIn(null), emptyList())
@@ -216,7 +221,16 @@ private fun StaffDto.toTeamMember() = TeamMember(
  */
 internal class ProfileNotLoaded : IllegalStateException("profile not loaded")
 
+/**
+ * Where the repositories turn an exception into an [AppError].
+ *
+ * Cancellation is not an error. A coroutine is cancelled when its screen goes away,
+ * and catching that as `Exception` would hand back a failure, letting the cancelled
+ * caller carry on as if the request had failed. It is thrown on, so the coroutine
+ * stops as structured concurrency means it to.
+ */
 internal fun Exception.toAppError(): AppError {
+    if (this is CancellationException) throw this
     val text = message.orEmpty()
     return when {
         this is ProfileNotLoaded -> AppError.Auth("profile_not_loaded")
