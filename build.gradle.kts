@@ -7,18 +7,21 @@ plugins {
     alias(libs.plugins.hilt) apply false
     alias(libs.plugins.google.services) apply false
     alias(libs.plugins.detekt) apply false
+    alias(libs.plugins.kover) apply false
 }
 
 // Same pin as MyeSalesSFA: AGP 9.2.1 compiles with Kotlin 2.2.0, which cannot read
 // class metadata newer than 2.3.0. Left alone, transitive dependencies drag
 // kotlin-stdlib up to 2.4.0 and every file that touches `Unit` fails to compile.
+// Read once here: inside allprojects {} `libs` would be each subproject's own.
+val kotlinStdlib = libs.versions.kotlinStdlib.get()
 allprojects {
     configurations.configureEach {
         // Not detekt's own classpath: it runs its own, newer Kotlin compiler in a
         // separate worker, and never meets the app's code as compiled classes.
         if (!name.startsWith("detekt")) {
             resolutionStrategy {
-                force("org.jetbrains.kotlin:kotlin-stdlib:${libs.versions.kotlinStdlib.get()}")
+                force("org.jetbrains.kotlin:kotlin-stdlib:$kotlinStdlib")
             }
         }
     }
@@ -40,5 +43,37 @@ subprojects {
     dependencies {
         "detektPlugins"(rootProject.libs.detekt.ktlint.wrapper)
         "detektPlugins"(rootProject.libs.compose.rules.detekt)
+    }
+}
+
+// Test coverage with Kover, on the debug unit tests:
+//   ./gradlew :app:koverHtmlReportUnit     app/build/reports/kover/htmlUnit/index.html
+//   ./gradlew :app:koverLogUnit            the line coverage, printed
+// Generated code is left out, as in MyeSalesSFA.
+subprojects {
+    apply(plugin = "org.jetbrains.kotlinx.kover")
+    extensions.configure<kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension> {
+        currentProject {
+            createVariant("unit") { add("debug") }
+        }
+        reports {
+            filters {
+                excludes {
+                    classes(
+                        "*_Factory", "*_Factory\$*", "*_MembersInjector", "*_Provide*Factory*",
+                        "Hilt_*", "*_HiltModules*", "*_HiltComponents*", "Dagger*", "*_GeneratedInjector",
+                        "hilt_aggregated_deps.*", "dagger.hilt.internal.*",
+                        "*_Impl", "*_Impl\$*",
+                        "*.R", "*.R\$*", "*.BuildConfig",
+                        "*ComposableSingletons*", "*\$\$serializer",
+                    )
+                    annotatedBy("androidx.compose.ui.tooling.preview.Preview")
+                }
+            }
+            // A floor just under where coverage stands (2026-12): it can rise, not slip.
+            verify {
+                rule("Whole app") { minBound(4) }
+            }
+        }
     }
 }
