@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.ksp) apply false
     alias(libs.plugins.hilt) apply false
     alias(libs.plugins.google.services) apply false
+    alias(libs.plugins.detekt) apply false
 }
 
 // Same pin as MyeSalesSFA: AGP 9.2.1 compiles with Kotlin 2.2.0, which cannot read
@@ -13,8 +14,31 @@ plugins {
 // kotlin-stdlib up to 2.4.0 and every file that touches `Unit` fails to compile.
 allprojects {
     configurations.configureEach {
-        resolutionStrategy {
-            force("org.jetbrains.kotlin:kotlin-stdlib:${libs.versions.kotlinStdlib.get()}")
+        // Not detekt's own classpath: it runs its own, newer Kotlin compiler in a
+        // separate worker, and never meets the app's code as compiled classes.
+        if (!name.startsWith("detekt")) {
+            resolutionStrategy {
+                force("org.jetbrains.kotlin:kotlin-stdlib:${libs.versions.kotlinStdlib.get()}")
+            }
         }
+    }
+}
+
+// Static analysis: ./gradlew detekt (add --auto-correct to fix formatting).
+// Rules: detekt's defaults, ktlint's formatting rules and the Compose rules,
+// adjusted in config/detekt/detekt.yml, as in MyeSalesSFA. Findings that
+// predate the tool are listed in app/detekt-baseline.xml, so the build fails
+// on new ones only.
+subprojects {
+    apply(plugin = "dev.detekt")
+    extensions.configure<dev.detekt.gradle.extensions.DetektExtension> {
+        buildUponDefaultConfig.set(true)
+        config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+        baseline.set(file("detekt-baseline.xml"))
+        parallel.set(true)
+    }
+    dependencies {
+        "detektPlugins"(rootProject.libs.detekt.ktlint.wrapper)
+        "detektPlugins"(rootProject.libs.compose.rules.detekt)
     }
 }

@@ -1,0 +1,331 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComposableParamOrder:Components.kt:@Composable fun ErrorBox</ID>
+    <ID>ComposableParamOrder:EdacStepScreen.kt:@Composable private fun FormBody</ID>
+    <ID>ComposableParamOrder:RouteDetailScreen.kt:@Composable private fun RouteBody</ID>
+    <ID>CyclomaticComplexMethod:ApprovalUi.kt:@Composable fun DecisionDialog</ID>
+    <ID>CyclomaticComplexMethod:AssignWorkPlanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AssignWorkPlanScreen</ID>
+    <ID>CyclomaticComplexMethod:EdacCriteriaScreen.kt:@Composable fun EdacCriteriaScreen</ID>
+    <ID>CyclomaticComplexMethod:EdacResultScreen.kt:@Composable fun EdacResultScreen</ID>
+    <ID>CyclomaticComplexMethod:EdacStepScreen.kt:@Composable fun EdacStepScreen</ID>
+    <ID>CyclomaticComplexMethod:EditCustomerScreen.kt:@Composable fun EditCustomerScreen</ID>
+    <ID>CyclomaticComplexMethod:LoginViewModel.kt:private fun AppError.toMessage: String</ID>
+    <ID>CyclomaticComplexMethod:MainShell.kt:@Composable fun MainShell</ID>
+    <ID>CyclomaticComplexMethod:PermissionRequest.kt:@Composable fun rememberPermissionRequest: PermissionRequest</ID>
+    <ID>CyclomaticComplexMethod:PosmCheckScreen.kt:@Composable fun PosmCheckScreen</ID>
+    <ID>CyclomaticComplexMethod:ProductQtyScreen.kt:@Composable fun ProductQtyScreen</ID>
+    <ID>CyclomaticComplexMethod:ReportFilterScreen.kt:@Composable internal fun ReportFilterScreen</ID>
+    <ID>CyclomaticComplexMethod:ReportRepositoryImpl.kt:ReportRepositoryImpl$private suspend fun fetch: ReportData</ID>
+    <ID>CyclomaticComplexMethod:ReportScreen.kt:@Composable fun ReportScreen</ID>
+    <ID>CyclomaticComplexMethod:ReportScreen.kt:private fun LazyListScope.activities</ID>
+    <ID>CyclomaticComplexMethod:ReportScreen.kt:private fun LazyListScope.tracking</ID>
+    <ID>CyclomaticComplexMethod:ReportScreen.kt:private fun LazyListScope.training</ID>
+    <ID>CyclomaticComplexMethod:RouteDetailScreen.kt:@Composable fun RouteDetailScreen</ID>
+    <ID>CyclomaticComplexMethod:RouteDetailScreen.kt:@Composable private fun RouteBody</ID>
+    <ID>CyclomaticComplexMethod:TargetsScreen.kt:@Composable fun TargetsScreen</ID>
+    <ID>CyclomaticComplexMethod:TeamFilter.kt:@Composable fun TeamFilter</ID>
+    <ID>CyclomaticComplexMethod:TeamPlansScreen.kt:@Composable fun TeamPlansScreen</ID>
+    <ID>CyclomaticComplexMethod:WorkPlanDetailScreen.kt:@Composable fun WorkPlanDetailScreen</ID>
+    <ID>CyclomaticComplexMethod:WorkWithVisitScreen.kt:@Composable fun WorkWithVisitScreen</ID>
+    <ID>CyclomaticComplexMethod:WorkWithVisitScreen.kt:@Composable private fun InStoreSteps</ID>
+    <ID>Filename:ClockSkewRetry.kt:package</ID>
+    <ID>Filename:Session.kt:package</ID>
+    <ID>ForEachOnRange:MonthCalendar.kt:0 until 7</ID>
+    <ID>ForEachOnRange:ReportFilterScreen.kt:(1..12).chunked(4)</ID>
+    <ID>ForEachOnRange:RouteDetailScreen.kt:1..4</ID>
+    <ID>Kdoc:AssignWorkPlanScreen.kt:/**</ID>
+    <ID>Kdoc:Theme.kt:/**</ID>
+    <ID>LambdaParameterEventTrailing:EdacFinishScreen.kt:onShoot: () -&gt; Unit</ID>
+    <ID>LambdaParameterEventTrailing:EdacStepScreen.kt:onOpen: (EdacOutlet) -&gt; Unit</ID>
+    <ID>LambdaParameterEventTrailing:StaffPhotosSheet.kt:onOpen: (String) -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:AssignWorkPlanScreen.kt:onDone: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:CustomerApprovalDetailScreen.kt:onBack: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:CustomerFeedbackScreen.kt:onBack: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:EdacFinishScreen.kt:onDone: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:EdacHomeScreen.kt:onOpenTraining: (String) -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:EdacStepScreen.kt:onBack: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:FollowPushRoute.kt:destination: (String) -&gt; String?</ID>
+    <ID>LambdaParameterInRestartableEffect:LoginScreen.kt:onSignedIn: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:MainShell.kt:onSignedOut: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:MarketInfoScreen.kt:onBack: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:ProductQtyScreen.kt:onBack: () -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:RoutesScreen.kt:onOpen: (String) -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:WorkWithRouteScreen.kt:onOpenVisit: (String) -&gt; Unit</ID>
+    <ID>LambdaParameterInRestartableEffect:WorkWithVisitScreen.kt:onBack: () -&gt; Unit</ID>
+    <ID>LongMethod:ReportRepositoryImpl.kt:ReportRepositoryImpl$private suspend fun fetch: ReportData</ID>
+    <ID>LongMethod:ReportScreen.kt:private fun LazyListScope.tracking</ID>
+    <ID>LoopWithTooManyJumpStatements:LocationTraceRepositoryImpl.kt:LocationTraceRepositoryImpl$while</ID>
+    <ID>MagicNumber:ApprovalRepositoryImpl.kt:ApprovalRepositoryImpl$409</ID>
+    <ID>MagicNumber:AssignWorkPlanScreen.kt:AssignState$12</ID>
+    <ID>MagicNumber:AssignWorkPlanScreen.kt:AssignState$8</ID>
+    <ID>MagicNumber:AssignWorkPlanScreen.kt:AssignWorkPlanViewModel$300</ID>
+    <ID>MagicNumber:AssignWorkPlanScreen.kt:AssignWorkPlanViewModel$7</ID>
+    <ID>MagicNumber:ClockSkewRetry.kt:ClockSkewRetryInterceptor$400</ID>
+    <ID>MagicNumber:Dashboard.kt:100.0</ID>
+    <ID>MagicNumber:Edac.kt:EdacStep.APPLY$4</ID>
+    <ID>MagicNumber:Edac.kt:EdacStep.DEMONSTRATE$3</ID>
+    <ID>MagicNumber:Edac.kt:EdacStep.END_OF_DAY$6</ID>
+    <ID>MagicNumber:Edac.kt:EdacStep.EVALUATE$5</ID>
+    <ID>MagicNumber:Edac.kt:EdacStep.FINISH$7</ID>
+    <ID>MagicNumber:EdacCriteriaScreen.kt:EdacCriteriaViewModel$3</ID>
+    <ID>MagicNumber:EdacRepositoryImpl.kt:EdacRepositoryImpl$409</ID>
+    <ID>MagicNumber:InStoreRepositoryImpl.kt:InStoreRepositoryImpl$409</ID>
+    <ID>MagicNumber:Kpi.kt:1_000</ID>
+    <ID>MagicNumber:Kpi.kt:1_000.0</ID>
+    <ID>MagicNumber:Kpi.kt:1_000_000</ID>
+    <ID>MagicNumber:Kpi.kt:1_000_000.0</ID>
+    <ID>MagicNumber:Kpi.kt:1_000_000_000</ID>
+    <ID>MagicNumber:Kpi.kt:1_000_000_000.0</ID>
+    <ID>MagicNumber:LocationTraceRepositoryImpl.kt:LocationTraceRepositoryImpl$30</ID>
+    <ID>MagicNumber:LocationTraceRepositoryImpl.kt:LocationTraceRepositoryImpl$3600</ID>
+    <ID>MagicNumber:MapReportScreen.kt:10.98</ID>
+    <ID>MagicNumber:MapReportScreen.kt:106.65</ID>
+    <ID>MagicNumber:MapReportScreen.kt:13.0</ID>
+    <ID>MagicNumber:NetworkModule.kt:NetworkModule$20</ID>
+    <ID>MagicNumber:NetworkModule.kt:NetworkModule$30</ID>
+    <ID>MagicNumber:PasswordScreen.kt:PasswordRule.LENGTH$8</ID>
+    <ID>MagicNumber:PersonalRepositoryImpl.kt:PersonalRepositoryImpl$409</ID>
+    <ID>MagicNumber:PhotoStore.kt:PhotoStore$180f</ID>
+    <ID>MagicNumber:PhotoStore.kt:PhotoStore$270f</ID>
+    <ID>MagicNumber:PhotoStore.kt:PhotoStore$90f</ID>
+    <ID>MagicNumber:PrepareRepositoryImpl.kt:PrepareRepositoryImpl$409</ID>
+    <ID>MagicNumber:ProductQtyScreen.kt:ProductQtyViewModel$6</ID>
+    <ID>MagicNumber:ReportFilterScreen.kt:0.8f</ID>
+    <ID>MagicNumber:ReportScreen.kt:100f</ID>
+    <ID>MagicNumber:ReportScreen.kt:20</ID>
+    <ID>MagicNumber:ReportScreen.kt:5</ID>
+    <ID>MagicNumber:ReportViewModel.kt:RangePreset$29</ID>
+    <ID>MagicNumber:ReportViewModel.kt:RangePreset$6</ID>
+    <ID>MagicNumber:Route.kt:4L</ID>
+    <ID>MagicNumber:RouteDetailScreen.kt:RouteDetailViewModel$300</ID>
+    <ID>MagicNumber:RouteRepositoryImpl.kt:RouteRepositoryImpl$409</ID>
+    <ID>MagicNumber:Skeleton.kt:120f</ID>
+    <ID>MagicNumber:Skeleton.kt:400f</ID>
+    <ID>MagicNumber:StaffPhotosSheet.kt:5</ID>
+    <ID>MagicNumber:SubScreen.kt:10</ID>
+    <ID>MagicNumber:SubScreen.kt:3</ID>
+    <ID>MagicNumber:TargetRepositoryImpl.kt:TargetRepositoryImpl$409</ID>
+    <ID>MagicNumber:TargetsScreen.kt:TargetsViewModel$15</ID>
+    <ID>MagicNumber:TargetsScreen.kt:TargetsViewModel$6</ID>
+    <ID>MagicNumber:TargetsScreen.kt:ThousandsTransformation$3</ID>
+    <ID>MagicNumber:TeamCustomersScreen.kt:TeamCustomersViewModel$300</ID>
+    <ID>MagicNumber:TeamPlansScreen.kt:TeamPlansViewModel$30</ID>
+    <ID>MagicNumber:TrackingService.kt:TrackingService$100</ID>
+    <ID>MagicNumber:WorkPlanRepositoryImpl.kt:WorkPlanRepositoryImpl$409</ID>
+    <ID>MagicNumber:WorkWithRepositoryImpl.kt:WorkWithRepositoryImpl$409</ID>
+    <ID>MatchingDeclarationName:AppNavHost.kt:Routes</ID>
+    <ID>MatchingDeclarationName:AppearanceCard.kt:AppearanceViewModel : ViewModel</ID>
+    <ID>MatchingDeclarationName:CustomerApprovalScreen.kt:CustomerApprovalViewModel : ApprovalListViewModel</ID>
+    <ID>MatchingDeclarationName:DisplayResultApprovalScreen.kt:DisplayResultApprovalViewModel : ApprovalListViewModel</ID>
+    <ID>MatchingDeclarationName:LanguageCard.kt:LanguageViewModel : ViewModel</ID>
+    <ID>MatchingDeclarationName:LeaveApprovalScreen.kt:LeaveApprovalViewModel : ApprovalListViewModel</ID>
+    <ID>MatchingDeclarationName:MenuGrid.kt:GridEntry</ID>
+    <ID>MatchingDeclarationName:Session.kt:SessionState</ID>
+    <ID>MatchingDeclarationName:TasksMenu.kt:TaskTarget</ID>
+    <ID>MaxLineLength:ApprovalUi.kt:Card</ID>
+    <ID>MaxLineLength:AssignWorkPlanScreen.kt:SearchBox(query = state.query, onQueryChanged = viewModel::onQuery, placeholder = stringResource(R.string.mg_312))</ID>
+    <ID>MaxLineLength:CustomerApprovalDetailScreen.kt:Card</ID>
+    <ID>MaxLineLength:CustomerFeedbackScreen.kt:PrimaryButton(stringResource(R.string.mg_359), viewModel::save, Modifier.weight(1f), enabled = !state.saving, loading = state.saving, height = 48.dp)</ID>
+    <ID>MaxLineLength:CustomerFeedbackScreen.kt:if (it.photos &gt; 0) stringResource(R.string.feedback_filed_photos, it.photos) else stringResource(R.string.feedback_filed)</ID>
+    <ID>MaxLineLength:DashboardRepositoryImpl.kt:DashboardRepositoryImpl$override suspend</ID>
+    <ID>MaxLineLength:DashboardTab.kt:Card</ID>
+    <ID>MaxLineLength:DashboardTab.kt:DashboardViewModel$when</ID>
+    <ID>MaxLineLength:DashboardTab.kt:KpiLine(stringResource(R.string.mg_30), "${m.orderCount}", m.orderTarget?.toString(), percent(m.orderCount.toLong(), m.orderTarget?.toLong()), kpi)</ID>
+    <ID>MaxLineLength:DashboardTab.kt:KpiLine(stringResource(R.string.mg_33), compactMoney(m.revenue), m.revenueTarget?.let(::compactMoney), percent(m.revenue, m.revenueTarget), kpi)</ID>
+    <ID>MaxLineLength:DashboardTab.kt:KpiLine(stringResource(R.string.mg_34), "${m.visitDone}", "${m.visitPlanned}", percent(m.visitDone.toLong(), m.visitPlanned.toLong()), kpi)</ID>
+    <ID>MaxLineLength:DashboardTab.kt:Text("$rank. ${m.name}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:EdacCriteriaScreen.kt:Column</ID>
+    <ID>MaxLineLength:EdacCriteriaScreen.kt:Text("${step.index + 1}. ${step.title()}", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:EdacCriteriaScreen.kt:Text(if (c.id == null) stringResource(R.string.mgt_12, EdacStep.of(c.step).title()) else stringResource(R.string.mgt_13, c.code))</ID>
+    <ID>MaxLineLength:EdacCriteriaScreen.kt:{ v -&gt; viewModel.edit { e -&gt; e.copy(options = e.options.toMutableList().also { it[i] = o.copy(label = v) }) } }</ID>
+    <ID>MaxLineLength:EdacFinishScreen.kt:AsyncImage(model = File(path), contentDescription = label, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())</ID>
+    <ID>MaxLineLength:EdacHomeScreen.kt:Card</ID>
+    <ID>MaxLineLength:EdacHomeScreen.kt:SubScreen</ID>
+    <ID>MaxLineLength:EdacHomeScreen.kt:Text(formatWindow(s.fromAt, s.toAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:EdacHomeScreen.kt:Text(s.rep.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:EdacHomeScreen.kt:Text(stringResource(R.string.mgt_14, h.outlets), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:EdacHomeScreen.kt:sessions == null &amp;&amp; state.error != null -&gt; ErrorBox(state.error!!, onRetry = viewModel::refresh, modifier = Modifier.padding(padding))</ID>
+    <ID>MaxLineLength:EdacResultScreen.kt:Card</ID>
+    <ID>MaxLineLength:EdacResultScreen.kt:listOf(r.training.supervisorPhotoUrl to stringResource(R.string.mg_77), r.training.salespersonPhotoUrl to stringResource(R.string.lbl_staff))</ID>
+    <ID>MaxLineLength:EdacStepScreen.kt:Card</ID>
+    <ID>MaxLineLength:EdacStepScreen.kt:Text("${o.code} – ${o.name}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:EdacStepScreen.kt:}</ID>
+    <ID>MaxLineLength:EdacTrainingScreen.kt:Card</ID>
+    <ID>MaxLineLength:EdacTrainingScreen.kt:Text(stringResource(R.string.mg_28), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:EdacTrainingScreen.kt:Text(stringResource(R.string.mg_32), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:EdacTrainingScreen.kt:else -&gt; Icon(Icons.Default.Lock, contentDescription = stringResource(R.string.mg_91), tint = MaterialTheme.colorScheme.outline)</ID>
+    <ID>MaxLineLength:EditCustomerScreen.kt:Text("${fieldLabels[field]?.let { stringResource(it) } ?: field}: ${show(change.first)} → ${show(change.second)}", style = MaterialTheme.typography.bodyLarge)</ID>
+    <ID>MaxLineLength:EditCustomerScreen.kt:Text("${formatDateTime(h.at)} · ${h.actor}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:EditCustomerScreen.kt:if (d.lat != null &amp;&amp; d.lng != null) String.format(Locale.US, "%.6f, %.6f", d.lat, d.lng) else stringResource(R.string.mg_148)</ID>
+    <ID>MaxLineLength:LeaveApprovalScreen.kt:LabeledLine(stringResource(R.string.lbl_type), leave.typeName + stringResource(if (leave.isPaid) R.string.leave_paid else R.string.leave_unpaid))</ID>
+    <ID>MaxLineLength:LeaveCalendarScreen.kt:(if (l.toDate != l.fromDate) " – ${formatIsoDate(l.toDate)}" else "")</ID>
+    <ID>MaxLineLength:LeaveCalendarScreen.kt:Card</ID>
+    <ID>MaxLineLength:LeaveCalendarScreen.kt:Text(l.salesperson?.name.orEmpty(), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)</ID>
+    <ID>MaxLineLength:LeaveCalendarScreen.kt:leaves == null &amp;&amp; state.error != null -&gt; ErrorBox(state.error!!, onRetry = viewModel::refresh, modifier = Modifier.padding(padding))</ID>
+    <ID>MaxLineLength:LoginScreen.kt:contentDescription = if (showPassword) stringResource(R.string.login_hide_password) else stringResource(R.string.login_show_password)</ID>
+    <ID>MaxLineLength:MainShell.kt:Icon(Icons.Default.Notifications, contentDescription = stringResource(R.string.action_notifications), tint = MaterialTheme.brand.onHeader)</ID>
+    <ID>MaxLineLength:MarketInfoScreen.kt:Card</ID>
+    <ID>MaxLineLength:MarketInfoScreen.kt:Text(stringResource(R.string.mgt_95, p.competitorProduct, p.competitorName), style = MaterialTheme.typography.labelSmall)</ID>
+    <ID>MaxLineLength:MarketInfoScreen.kt:if (competitor) stringResource(R.string.mgt_93, s.itemCount) else stringResource(R.string.market_survey_on_rep_app)</ID>
+    <ID>MaxLineLength:MarketInfoScreen.kt:survey == null &amp;&amp; state.error != null -&gt; ErrorBox(state.error!!, onRetry = viewModel::load, modifier = Modifier.padding(padding))</ID>
+    <ID>MaxLineLength:MyLeaveScreen.kt:"${formatIsoDate(l.fromDate)} – ${formatIsoDate(l.toDate)} · ${if (l.isPaid) stringResource(R.string.mg_102) else stringResource(R.string.mg_103)}"</ID>
+    <ID>MaxLineLength:MyLeaveScreen.kt:Card</ID>
+    <ID>MaxLineLength:MyLeaveScreen.kt:Text(l.typeName, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:MyLeaveScreen.kt:board == null &amp;&amp; state.error != null -&gt; ErrorBox(state.error!!, onRetry = viewModel::refresh, modifier = Modifier.padding(padding))</ID>
+    <ID>MaxLineLength:NotificationsScreen.kt:Text(formatIsoDate(it), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:NotificationsScreen.kt:feed == null &amp;&amp; state.error != null -&gt; ErrorBox(state.error!!, onRetry = viewModel::refresh, modifier = Modifier.padding(padding))</ID>
+    <ID>MaxLineLength:NotificationsScreen.kt:}</ID>
+    <ID>MaxLineLength:PasswordScreen.kt:is AppError.Auth -&gt; if (message == "invalid_credentials") strings(R.string.err_current_password_wrong) else strings(R.string.error_session_expired)</ID>
+    <ID>MaxLineLength:PosmCheckScreen.kt:"${i.countedQty} · ${PosmCondition.entries.firstOrNull { it.code == i.condition }?.label() ?: i.condition}"</ID>
+    <ID>MaxLineLength:PosmCheckScreen.kt:PrimaryButton(stringResource(R.string.mg_57), viewModel::save, Modifier.weight(1f), enabled = !state.saving, loading = state.saving, height = 48.dp)</ID>
+    <ID>MaxLineLength:PosmCheckScreen.kt:Text(stringResource(R.string.mgt_97, draft.item.programCode, draft.item.placedQty, draft.item.unitName), style = MaterialTheme.typography.labelSmall)</ID>
+    <ID>MaxLineLength:PosmCheckScreen.kt:Text(stringResource(R.string.mgt_99, i.programCode, i.placedQty, i.unitName), style = MaterialTheme.typography.labelSmall)</ID>
+    <ID>MaxLineLength:PosmCheckScreen.kt:draft != null</ID>
+    <ID>MaxLineLength:PosmCheckScreen.kt:}</ID>
+    <ID>MaxLineLength:ProductQtyScreen.kt:(if (p.totalDiscount &gt; 0) stringResource(R.string.mgt_102, formatDong(p.totalDiscount)) else "")</ID>
+    <ID>MaxLineLength:ProductQtyScreen.kt:Card</ID>
+    <ID>MaxLineLength:ProductQtyScreen.kt:Column</ID>
+    <ID>MaxLineLength:ProductQtyScreen.kt:Text(stringResource(R.string.mg_383), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:ProductQtyScreen.kt:Text(stringResource(R.string.mgt_103, p.previousBaseQty, p.baseUom), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:ProductQtyScreen.kt:if (order) stringResource(R.string.mg_380) else stringResource(R.string.mg_381)</ID>
+    <ID>MaxLineLength:ReportExport.kt:it.salesperson?.name.orEmpty()</ID>
+    <ID>MaxLineLength:ReportRepositoryImpl.kt:ReportRepositoryImpl$override suspend</ID>
+    <ID>MaxLineLength:ReportScreen.kt:Faint(listOfNotNull(o.orderNo, formatDateTime(o.at).takeLast(5), if (team) who(o.salesperson) else null).joinToString(" · "))</ID>
+    <ID>MaxLineLength:ReportScreen.kt:Faint(listOfNotNull(r.categoryName, formatWindow(r.fromAt, r.toAt), if (team) who(r.salesperson) else null).joinToString(" · "))</ID>
+    <ID>MaxLineLength:ReportScreen.kt:Icon(Icons.Default.FilterList, contentDescription = stringResource(R.string.mg_204), tint = MaterialTheme.brand.onHeader)</ID>
+    <ID>MaxLineLength:ReportScreen.kt:StatTile(stringResource(R.string.mg_199), "${d.members.sumOf { it.visited }}/${d.members.sumOf { it.planned }}", Kpi.Blue, Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:ReportScreen.kt:Text("${r.customerCode} – ${r.customerName}", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:ReportScreen.kt:Text(m.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:ReportScreen.kt:Text(r.rep.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:ReportScreen.kt:Text(stringResource(R.string.mgt_52, compactMoney(d.target!!)), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:ReportScreen.kt:Text(stringResource(R.string.mgt_65, it) + (m.inVisitSince?.let { s -&gt; stringResource(R.string.mgt_66, formatDateTime(s).takeLast(5)) } ?: ""), style = MaterialTheme.typography.bodyLarge)</ID>
+    <ID>MaxLineLength:ReportScreen.kt:Text(stringResource(R.string.mgt_70, d.orders.size), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 16.dp))</ID>
+    <ID>MaxLineLength:ReportScreen.kt:data is ActivitiesReport -&gt; activities(data, team) { sp, customer -&gt; openPhotos(sp?.id ?: state.salespersonId, customer) }</ID>
+    <ID>MaxLineLength:RouteDetailScreen.kt:Card</ID>
+    <ID>MaxLineLength:RouteDetailScreen.kt:OutlinedButton</ID>
+    <ID>MaxLineLength:RouteDetailScreen.kt:Text(stringResource(R.string.mgt_76, formatDong(m.revenue), m.orders), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)</ID>
+    <ID>MaxLineLength:RouteDetailScreen.kt:route == null &amp;&amp; state.error != null -&gt; ErrorBox(state.error!!, onRetry = viewModel::refresh, modifier = Modifier.padding(padding))</ID>
+    <ID>MaxLineLength:RouteDetailScreen.kt:stringResource(R.string.route_outlet_last, o.lastVisit?.let(::formatIsoDate) ?: "—", o.lastOrder?.let(::formatIsoDate) ?: "—")</ID>
+    <ID>MaxLineLength:RoutesScreen.kt:Card</ID>
+    <ID>MaxLineLength:RoutesScreen.kt:routes == null &amp;&amp; state.error != null -&gt; ErrorBox(state.error!!, onRetry = viewModel::refresh, modifier = Modifier.padding(padding))</ID>
+    <ID>MaxLineLength:SalesFocusScreen.kt:Card</ID>
+    <ID>MaxLineLength:SalesFocusScreen.kt:StatusPill(if (p.kind == "display") stringResource(R.string.mg_160) else stringResource(R.string.mg_161), if (p.kind == "display") Kpi.Blue.first() else Kpi.Violet.first())</ID>
+    <ID>MaxLineLength:SalesFocusScreen.kt:Text("${p.productCode} – ${p.productName}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:SalesFocusScreen.kt:color = if (p.targetBaseQty != null &amp;&amp; r.soldBaseQty &lt; p.targetBaseQty) Kpi.Orange.first() else MaterialTheme.colorScheme.onSurface</ID>
+    <ID>MaxLineLength:SettingsScreen.kt:Text(stringResource(R.string.settings_appearance), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)</ID>
+    <ID>MaxLineLength:Skeleton.kt:Column</ID>
+    <ID>MaxLineLength:StaffPhotosSheet.kt:missing = if (v.checkOutAt == null) stringResource(R.string.mg_246) else stringResource(R.string.mg_247)</ID>
+    <ID>MaxLineLength:StockScreen.kt:SearchBox(state.query, viewModel::query, placeholder = stringResource(R.string.mg_164), modifier = Modifier.padding(horizontal = 16.dp))</ID>
+    <ID>MaxLineLength:TeamCustomersScreen.kt:SearchBox(state.query, viewModel::query, placeholder = stringResource(R.string.mg_168), modifier = Modifier.padding(horizontal = 16.dp))</ID>
+    <ID>MaxLineLength:TeamCustomersScreen.kt:}</ID>
+    <ID>MaxLineLength:TeamFilter.kt:all = if (supervisorId == null) stringResource(R.string.mgt_3, shownReps.size) else stringResource(R.string.mgt_4, shownReps.size)</ID>
+    <ID>MaxLineLength:TeamPlansScreen.kt:Row</ID>
+    <ID>MaxLineLength:TeamPlansScreen.kt:SubScreen</ID>
+    <ID>MaxLineLength:TeamPlansScreen.kt:TeamPlansViewModel$it.copy(deciding = false, pending = null, message = if (pending.approve) strings(R.string.status_approved) else strings(R.string.mgv_1))</ID>
+    <ID>MaxLineLength:WorkDayScreen.kt:Card</ID>
+    <ID>MaxLineLength:WorkDayScreen.kt:SubScreen</ID>
+    <ID>MaxLineLength:WorkDayScreen.kt:day == null &amp;&amp; state.error != null -&gt; ErrorBox(state.error!!, onRetry = viewModel::refresh, modifier = Modifier.padding(padding))</ID>
+    <ID>MaxLineLength:WorkDayScreen.kt:if (at != null) StatusPill(formatDateTime(at), Kpi.Green.first()) else StatusPill(stringResource(R.string.mg_129), Kpi.Slate.first())</ID>
+    <ID>MaxLineLength:WorkNotesScreen.kt:Card</ID>
+    <ID>MaxLineLength:WorkNotesScreen.kt:Text(stringResource(R.string.mgt_33, formatDateTime(it)), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:WorkNotesScreen.kt:notes == null &amp;&amp; state.error != null -&gt; ErrorBox(state.error!!, onRetry = viewModel::refresh, modifier = Modifier.padding(padding))</ID>
+    <ID>MaxLineLength:WorkPlanDetailScreen.kt:Button(onClick = { onEdit(plan.id) }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.mg_350)) }</ID>
+    <ID>MaxLineLength:WorkPlanDetailScreen.kt:Card</ID>
+    <ID>MaxLineLength:WorkPlanDetailScreen.kt:WorkPlanStatus.DRAFT</ID>
+    <ID>MaxLineLength:WorkPlanDetailScreen.kt:detail == null -&gt; ErrorBox(state.error ?: stringResource(R.string.mg_351), onRetry = viewModel::load, modifier = Modifier.padding(padding))</ID>
+    <ID>MaxLineLength:WorkPlanDetailScreen.kt:if (p.isAssigned) stringResource(R.string.mgt_88, p.author?.name ?: stringResource(R.string.mg_335)) else stringResource(R.string.plan_self_made)</ID>
+    <ID>MaxLineLength:WorkWithRouteScreen.kt:Card</ID>
+    <ID>MaxLineLength:WorkWithRouteScreen.kt:StatusPill("NV: ${rep?.label() ?: stringResource(R.string.mg_387)}", if (rep == null) Kpi.Slate.first() else Kpi.Blue.first())</ID>
+    <ID>MaxLineLength:WorkWithRouteScreen.kt:Text("${stop.code} – ${stop.name}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))</ID>
+    <ID>MaxLineLength:WorkWithVisitScreen.kt:Card</ID>
+    <ID>MaxLineLength:WorkWithVisitScreen.kt:StatusPill(if (v.isOpen) stringResource(R.string.mg_239) else stringResource(R.string.mg_395), if (v.isOpen) Kpi.Orange.first() else Kpi.Green.first())</ID>
+    <ID>MaxLineLength:WorkWithVisitScreen.kt:Text(done ?: stringResource(R.string.mg_410), style = MaterialTheme.typography.labelSmall, color = if (done != null) Kpi.Green.first() else MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:WorkWithVisitScreen.kt:Text(stringResource(R.string.mgt_111, visit.programs.size), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)</ID>
+    <ID>MaxLineLength:WorkWithVisitScreen.kt:Text(stringResource(R.string.mgt_114, draft.program.levelName, draft.program.requiredFaces), style = MaterialTheme.typography.bodyLarge)</ID>
+    <ID>MaxLineLength:WorkWithVisitScreen.kt:Text(stringResource(R.string.mgt_114, p.levelName, p.requiredFaces), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:WorkWithVisitScreen.kt:Text(stringResource(R.string.mgt_121, t.minMinutes), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
+    <ID>MaxLineLength:WorkWithVisitScreen.kt:val text = if (faces == null) stringResource(R.string.mgt_115, who) else stringResource(R.string.mgt_116, who, faces, if (achieved == true) stringResource(R.string.mg_401) else stringResource(R.string.mg_402))</ID>
+    <ID>MaxLineLength:WorkWithVisitScreen.kt:visit == null -&gt; ErrorBox(state.error ?: stringResource(R.string.mg_392), onRetry = viewModel::load, modifier = Modifier.padding(padding))</ID>
+    <ID>ModifierComposed:Skeleton.kt:fun Modifier.shimmer: Modifier</ID>
+    <ID>ModifierMissing:AppearanceCard.kt:@Composable fun AppearanceCard</ID>
+    <ID>ModifierMissing:ApprovalListScaffold.kt:@Composable fun &lt;T&gt; ApprovalListScaffold</ID>
+    <ID>ModifierMissing:ApprovalUi.kt:@Composable fun LabeledLine</ID>
+    <ID>ModifierMissing:ApprovalUi.kt:@Composable fun StatusBadge</ID>
+    <ID>ModifierMissing:AssignWorkPlanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AssignWorkPlanScreen</ID>
+    <ID>ModifierMissing:CustomerApprovalDetailScreen.kt:@Composable fun CustomerApprovalDetailScreen</ID>
+    <ID>ModifierMissing:CustomerApprovalScreen.kt:@Composable fun CustomerApprovalScreen</ID>
+    <ID>ModifierMissing:CustomerFeedbackScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun CustomerFeedbackScreen</ID>
+    <ID>ModifierMissing:DashboardTab.kt:@Composable fun DashboardTab</ID>
+    <ID>ModifierMissing:DisplayResultApprovalScreen.kt:@Composable fun DisplayResultApprovalScreen</ID>
+    <ID>ModifierMissing:EdacCriteriaScreen.kt:@Composable fun EdacCriteriaScreen</ID>
+    <ID>ModifierMissing:EdacFinishScreen.kt:@Composable fun EdacFinishScreen</ID>
+    <ID>ModifierMissing:EdacHomeScreen.kt:@Composable fun EdacHomeScreen</ID>
+    <ID>ModifierMissing:EdacResultScreen.kt:@Composable fun EdacResultScreen</ID>
+    <ID>ModifierMissing:EdacStepScreen.kt:@Composable fun EdacStepScreen</ID>
+    <ID>ModifierMissing:EdacTrainingScreen.kt:@Composable fun EdacTrainingScreen</ID>
+    <ID>ModifierMissing:EditCustomerScreen.kt:@Composable fun EditCustomerScreen</ID>
+    <ID>ModifierMissing:LanguageCard.kt:@Composable fun LanguageCard</ID>
+    <ID>ModifierMissing:LeaveApprovalScreen.kt:@Composable fun LeaveApprovalScreen</ID>
+    <ID>ModifierMissing:LeaveCalendarScreen.kt:@Composable fun LeaveCalendarScreen</ID>
+    <ID>ModifierMissing:LoginScreen.kt:@Composable fun LoginScreen</ID>
+    <ID>ModifierMissing:MainShell.kt:@Composable fun MainShell</ID>
+    <ID>ModifierMissing:MapReportScreen.kt:@Composable fun MapReportScreen</ID>
+    <ID>ModifierMissing:MarketInfoScreen.kt:@Composable fun CompetitorSurveyScreen</ID>
+    <ID>ModifierMissing:MarketInfoScreen.kt:@Composable fun MarketInfoScreen</ID>
+    <ID>ModifierMissing:MyLeaveScreen.kt:@Composable fun MyLeaveScreen</ID>
+    <ID>ModifierMissing:NotificationsScreen.kt:@Composable fun NotificationsScreen</ID>
+    <ID>ModifierMissing:PasswordScreen.kt:@Composable fun PasswordScreen</ID>
+    <ID>ModifierMissing:PosmCheckScreen.kt:@Composable fun PosmCheckScreen</ID>
+    <ID>ModifierMissing:ProductQtyScreen.kt:@Composable fun ProductQtyScreen</ID>
+    <ID>ModifierMissing:ReportScreen.kt:@Composable fun ReportScreen</ID>
+    <ID>ModifierMissing:RouteDetailScreen.kt:@Composable fun RouteDetailScreen</ID>
+    <ID>ModifierMissing:RouteMap.kt:@Composable fun RouteMap</ID>
+    <ID>ModifierMissing:RoutesScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun RoutesScreen</ID>
+    <ID>ModifierMissing:SalesFocusScreen.kt:@Composable fun SalesFocusScreen</ID>
+    <ID>ModifierMissing:SettingsScreen.kt:@Composable fun SettingsScreen</ID>
+    <ID>ModifierMissing:StockScreen.kt:@Composable fun StockScreen</ID>
+    <ID>ModifierMissing:SubScreen.kt:@Composable fun SubScreen</ID>
+    <ID>ModifierMissing:TargetsScreen.kt:@Composable fun TargetsScreen</ID>
+    <ID>ModifierMissing:TeamCustomersScreen.kt:@Composable fun TeamCustomersScreen</ID>
+    <ID>ModifierMissing:TeamPlansScreen.kt:@Composable fun PlanStatusBadge</ID>
+    <ID>ModifierMissing:TeamPlansScreen.kt:@Composable fun TeamPlansScreen</ID>
+    <ID>ModifierMissing:TradeApprovalScreen.kt:@Composable fun TradeApprovalScreen</ID>
+    <ID>ModifierMissing:WorkDayScreen.kt:@Composable fun WorkDayScreen</ID>
+    <ID>ModifierMissing:WorkNotesScreen.kt:@Composable fun WorkNotesScreen</ID>
+    <ID>ModifierMissing:WorkPlanDetailScreen.kt:@Composable fun WorkPlanDetailScreen</ID>
+    <ID>ModifierMissing:WorkWithRouteScreen.kt:@Composable fun WorkWithRouteScreen</ID>
+    <ID>ModifierMissing:WorkWithVisitScreen.kt:@Composable fun WorkWithVisitScreen</ID>
+    <ID>MultipleEmitters:ReportFilterScreen.kt:@Composable private fun DayFilter</ID>
+    <ID>MultipleEmitters:ReportFilterScreen.kt:@Composable private fun MonthFilter</ID>
+    <ID>MultipleEmitters:ReportFilterScreen.kt:@Composable private fun WindowFilter</ID>
+    <ID>ParameterNaming:Components.kt:onQueryChanged: (String) -&gt; Unit</ID>
+    <ID>ParameterNaming:PermissionRequest.kt:onDenied: () -&gt; Unit = {}</ID>
+    <ID>ParameterNaming:WorkWithVisitScreen.kt:onAchieved: (Boolean) -&gt; Unit</ID>
+    <ID>ReturnCount:ReportScreen.kt:private fun LazyListScope.orders</ID>
+    <ID>StringShouldBeRawString:PasswordScreen.kt:PasswordRule.SPECIAL$"[^\\p{L}\\p{N}\\s]"</ID>
+    <ID>TooManyFunctions:AppNavHost.kt:Routes</ID>
+    <ID>TooManyFunctions:AssignWorkPlanScreen.kt:AssignWorkPlanViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:EnumLabels.kt:com.tinhcd.myesalesmanager.feature.common.EnumLabels.kt</ID>
+    <ID>TooManyFunctions:NetworkModule.kt:NetworkModule</ID>
+    <ID>TooManyFunctions:PersonalRepository.kt:PersonalRepository</ID>
+    <ID>TooManyFunctions:PersonalRepositoryImpl.kt:PersonalRepositoryImpl : PersonalRepository</ID>
+    <ID>TooManyFunctions:RepositoryModule.kt:RepositoryModule</ID>
+    <ID>TooManyFunctions:RouteDetailScreen.kt:RouteDetailViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:WorkWithVisitScreen.kt:WorkWithVisitViewModel : ViewModel</ID>
+    <ID>ViewModelForwarding:CustomerApprovalScreen.kt:ApprovalListScaffold( title = stringResource(R.string.cust_approval_title), state = state, viewModel = viewModel, onBack = onBack, ) { list -&gt; items(list, key = { it.id }) { c -&gt; ApprovalCard( status = c.status, decisionNote = c.decisionNote, onApprove = { onOpen(c.id) }, onReject = { viewModel.ask(PendingDecision(c.id, false, "${c.name} (${c.code})")) }, onClick = { onOpen(c.id) }, ) { Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) { Text( c.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), ) StatusBadge(c.status) } LabeledLine(stringResource(R.string.lbl_code), c.code) LabeledLine(stringResource(R.string.lbl_address), c.address) LabeledLine(stringResource(R.string.lbl_phone), c.phone) LabeledLine(stringResource(R.string.lbl_staff), c.salesperson?.let { "${it.name} (${it.code})" }) LabeledLine(stringResource(R.string.lbl_registered), formatIsoDate(c.createdAt)) LabeledLine(stringResource(R.string.lbl_staff_note), c.note) if (c.photoCount &gt; 0) LabeledLine(stringResource(R.string.lbl_photo), stringResource(R.string.photo_count, c.photoCount)) } } }</ID>
+    <ID>ViewModelForwarding:DashboardTab.kt:DayBar(state, viewModel)</ID>
+    <ID>ViewModelForwarding:DisplayResultApprovalScreen.kt:ApprovalListScaffold( title = stringResource(R.string.dr_title), state = state, viewModel = viewModel, onBack = onBack, ) { list -&gt; items(list, key = { it.id }) { r -&gt; val title = "${r.customerName} · ${r.programCode}" ApprovalCard( status = r.status, decisionNote = r.decisionNote, onApprove = { viewModel.ask(PendingDecision(r.id, true, title)) }, onReject = { viewModel.ask(PendingDecision(r.id, false, title)) }, ) { Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) { Text( "${r.customerName} (${r.customerCode})", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), ) StatusBadge(r.status) } LabeledLine(stringResource(R.string.lbl_program), "${r.programCode} – ${r.programName}") LabeledLine(stringResource(R.string.lbl_level), r.levelName) LabeledLine(stringResource(R.string.lbl_audit_result), stringResource(R.string.dr_achieved, r.achieved, r.audits)) LabeledLine(stringResource(R.string.lbl_last_audit), r.lastAudit?.let(::formatIsoDate)) LabeledLine(stringResource(R.string.lbl_reward), r.reward.text()) LabeledLine(stringResource(R.string.lbl_program_end), r.programTo?.let(::formatIsoDate)) LabeledLine(stringResource(R.string.lbl_staff), r.salesperson?.let { "${it.name} (${it.code})" }) } } }</ID>
+    <ID>ViewModelForwarding:EdacCriteriaScreen.kt:CriterionDialog(it, state.saving, viewModel)</ID>
+    <ID>ViewModelForwarding:EdacStepScreen.kt:FormBody(state, form, Modifier.padding(padding), viewModel)</ID>
+    <ID>ViewModelForwarding:LeaveApprovalScreen.kt:ApprovalListScaffold( title = stringResource(R.string.leave_title), state = state, viewModel = viewModel, onBack = onBack, header = { item { TextButton(onClick = onOpenCalendar) { Text(stringResource(R.string.leave_calendar_link)) } } }, ) { list -&gt; items(list, key = { it.id }) { leave -&gt; val who = leave.salesperson?.let { "${it.name} (${it.code})" }.orEmpty() val period = if (leave.fromDate == leave.toDate) { formatIsoDate(leave.fromDate) } else { "${formatIsoDate(leave.fromDate)} – ${formatIsoDate(leave.toDate)}" } val decisionTitle = stringResource(R.string.leave_decision, who, period) ApprovalCard( status = leave.status, decisionNote = leave.decisionNote, onApprove = { viewModel.ask(PendingDecision(leave.id, true, decisionTitle)) }, onReject = { viewModel.ask(PendingDecision(leave.id, false, decisionTitle)) }, ) { Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) { Text( who, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), ) StatusBadge(leave.status) } LabeledLine(stringResource(R.string.lbl_type), leave.typeName + stringResource(if (leave.isPaid) R.string.leave_paid else R.string.leave_unpaid)) LabeledLine(stringResource(R.string.lbl_period), stringResource(R.string.leave_period_days, period, leave.days)) LabeledLine(stringResource(R.string.lbl_reason), leave.reason) } } }</ID>
+    <ID>ViewModelForwarding:MyLeaveScreen.kt:LeaveDialog(d, it, state.saving, viewModel)</ID>
+    <ID>ViewModelForwarding:RouteDetailScreen.kt:AssignDialog(route, team, state.busy, viewModel)</ID>
+    <ID>ViewModelForwarding:RouteDetailScreen.kt:CandidatesDialog(it, state.candidateQuery, viewModel)</ID>
+    <ID>ViewModelForwarding:RouteDetailScreen.kt:RouteBody(route, state, Modifier.padding(padding), viewModel)</ID>
+    <ID>ViewModelForwarding:RouteDetailScreen.kt:ScheduleDialog(it, state.busy, viewModel)</ID>
+    <ID>ViewModelForwarding:TradeApprovalScreen.kt:ApprovalListScaffold( title = stringResource(R.string.trade_title, kind.label()), state = state, viewModel = viewModel, onBack = onBack, ) { list -&gt; items(list, key = { it.id }) { reg -&gt; val title = "${reg.customerName} · ${reg.programCode}" ApprovalCard( status = reg.status, decisionNote = reg.decisionNote, onApprove = { viewModel.ask( PendingDecision( reg.id, true, title, maxQty = reg.qty.takeIf { kind == TradeKind.POSM }, ), ) }, onReject = { viewModel.ask(PendingDecision(reg.id, false, title)) }, ) { Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) { Text( "${reg.customerName} (${reg.customerCode})", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f), ) StatusBadge(reg.status) } LabeledLine(stringResource(R.string.lbl_address), reg.customerAddress) LabeledLine(stringResource(R.string.lbl_program), "${reg.programCode} – ${reg.programName}") LabeledLine(stringResource(if (kind == TradeKind.POSM) R.string.lbl_item else R.string.lbl_level), reg.detailName) if (kind == TradeKind.POSM) { LabeledLine( stringResource(R.string.lbl_qty), "${reg.qty}" + ( reg.approvedQty?.takeIf { reg.status == ApprovalStatus.APPROVED } ?.let { stringResource(R.string.trade_approved_qty, it) } ?: "" ), ) } else { LabeledLine(stringResource(R.string.lbl_lots), reg.qty.toString()) } LabeledLine(stringResource(R.string.lbl_reason), reg.reason) LabeledLine( stringResource(R.string.lbl_staff), reg.salesperson?.let { "${it.name} (${it.code})" }, ) LabeledLine(stringResource(R.string.lbl_registered), formatIsoDate(reg.registeredAt)) } } }</ID>
+    <ID>ViewModelForwarding:WorkNotesScreen.kt:NoteDialog(it, state.saving, viewModel)</ID>
+  </CurrentIssues>
+</SmellBaseline>

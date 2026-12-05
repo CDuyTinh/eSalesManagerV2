@@ -56,12 +56,13 @@ Splitting it into Gradle modules like the SFA app is on the roadmap.
 | DI & async | Hilt, Coroutines, Flow |
 | Data | Retrofit 3 + OkHttp 5 + kotlinx.serialization, Paging 3, supabase-kt (auth) |
 | Device | Camera (system capture into a FileProvider), Fused Location, foreground service, FCM |
-| Tests | JUnit, MockK, Turbine, Robolectric (Compose UI) |
+| Tests and quality | JUnit, MockK, Turbine, Robolectric (Compose UI); detekt with ktlint and Compose rules |
 
 ## Tests and CI
 
-- **45 JVM tests**: ViewModels with Turbine, the approval UI on Robolectric, paging, permission outcomes and domain rules.
-- **GitHub Actions** builds the debug APK, runs the unit tests and Android Lint on each push and pull request, and turns a failure's root cause into annotations readable without signing in ([`.github/workflows/android.yml`](.github/workflows/android.yml)).
+- **49 JVM tests**: ViewModels with Turbine, the approval UI on Robolectric, paging, permission outcomes, domain rules and error mapping.
+- **Static analysis**: detekt with ktlint's formatting rules and the [Compose rules](https://mrmans0n.github.io/compose-rules/) running inside it, configured as in the SFA app ([`config/detekt/detekt.yml`](config/detekt/detekt.yml)). The 325 findings that predate it, mostly long lines, are listed in `app/detekt-baseline.xml`; new code must be clean. The bug detekt found in the SFA app's repositories, a cancelled request reported as a failed one, was here too; the error mapping now rethrows cancellation ([`ErrorMappingTest`](app/src/test/java/com/tinhcd/myesalesmanager/data/repository/ErrorMappingTest.kt)).
+- **GitHub Actions** runs detekt, builds the debug APK, runs the unit tests and Android Lint on each push and pull request, and turns a failure's root cause into annotations readable without signing in ([`.github/workflows/android.yml`](.github/workflows/android.yml)).
 - The backend's SQL tests are in the SFA repository.
 
 ## Build and run

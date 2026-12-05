@@ -68,7 +68,13 @@ mockk = "1.14.7"
 robolectric = "4.14.1"
 androidxTestCore = "1.6.1"
 
+# Static analysis. compose-rules 0.6.10 is built against detekt 2.0.0-alpha.7.
+detekt = "2.0.0-alpha.7"
+composeRules = "0.6.10"
+
 [libraries]
+detekt-ktlint-wrapper = { group = "dev.detekt", name = "detekt-rules-ktlint-wrapper", version.ref = "detekt" }
+compose-rules-detekt = { group = "io.nlopez.compose.rules", name = "detekt", version.ref = "composeRules" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging" }
 # --- AndroidX / Compose ---
@@ -145,6 +151,9 @@ robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "
 androidx-test-core = { group = "androidx.test", name = "core-ktx", version.ref = "androidxTestCore" }
 
 [plugins]
+# Static analysis: detekt, with ktlint's formatting rules and the Compose rules
+# (io.nlopez.compose.rules) running inside it. ./gradlew detekt
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
