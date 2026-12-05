@@ -4,21 +4,16 @@ import com.tinhcd.myesalesmanager.data.remote.dto.StaffBriefDto
 import com.tinhcd.myesalesmanager.data.remote.http.PostgrestException
 import com.tinhcd.myesalesmanager.data.remote.http.orThrow
 import com.tinhcd.myesalesmanager.data.remote.service.ReportService
-import com.tinhcd.myesalesmanager.domain.model.LastActivity
-import com.tinhcd.myesalesmanager.domain.model.TrackingMember
-import com.tinhcd.myesalesmanager.domain.model.TrackingOrder
-import com.tinhcd.myesalesmanager.domain.model.TrackingReport
-import com.tinhcd.myesalesmanager.domain.model.TrainingMember
-import com.tinhcd.myesalesmanager.domain.model.TrainingReport
-import com.tinhcd.myesalesmanager.domain.model.TrainingRow
 import com.tinhcd.myesalesmanager.domain.AppError
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.ActivitiesReport
 import com.tinhcd.myesalesmanager.domain.model.ActivityMember
 import com.tinhcd.myesalesmanager.domain.model.ActivityRow
 import com.tinhcd.myesalesmanager.domain.model.ActivitySummary
+import com.tinhcd.myesalesmanager.domain.model.LastActivity
 import com.tinhcd.myesalesmanager.domain.model.OrderRow
 import com.tinhcd.myesalesmanager.domain.model.OrdersReport
+import com.tinhcd.myesalesmanager.domain.model.PunchPhoto
 import com.tinhcd.myesalesmanager.domain.model.ReportData
 import com.tinhcd.myesalesmanager.domain.model.ReportKind
 import com.tinhcd.myesalesmanager.domain.model.ReportPeriod
@@ -29,11 +24,16 @@ import com.tinhcd.myesalesmanager.domain.model.SalesReport
 import com.tinhcd.myesalesmanager.domain.model.SkuReport
 import com.tinhcd.myesalesmanager.domain.model.SkuRow
 import com.tinhcd.myesalesmanager.domain.model.StaffBrief
-import com.tinhcd.myesalesmanager.domain.model.PunchPhoto
 import com.tinhcd.myesalesmanager.domain.model.StaffDayPhotos
-import com.tinhcd.myesalesmanager.domain.model.VisitPhotos
+import com.tinhcd.myesalesmanager.domain.model.TrackingMember
+import com.tinhcd.myesalesmanager.domain.model.TrackingOrder
+import com.tinhcd.myesalesmanager.domain.model.TrackingReport
 import com.tinhcd.myesalesmanager.domain.model.TradeReport
 import com.tinhcd.myesalesmanager.domain.model.TradeRow
+import com.tinhcd.myesalesmanager.domain.model.TrainingMember
+import com.tinhcd.myesalesmanager.domain.model.TrainingReport
+import com.tinhcd.myesalesmanager.domain.model.TrainingRow
+import com.tinhcd.myesalesmanager.domain.model.VisitPhotos
 import com.tinhcd.myesalesmanager.domain.model.WorkReport
 import com.tinhcd.myesalesmanager.domain.model.WorkRow
 import com.tinhcd.myesalesmanager.domain.repository.ReportRepository
@@ -91,8 +91,10 @@ class ReportRepositoryImpl @Inject constructor(
                 totalAmount = d.totalAmount,
                 counts = d.counts,
                 items = d.items.map {
-                    OrderRow(it.orderNo, it.orderDate, it.salesperson?.toDomain(), it.customerCode,
-                        it.customerName, it.status, it.lineCount, it.totalAmount)
+                    OrderRow(
+                        it.orderNo, it.orderDate, it.salesperson?.toDomain(), it.customerCode,
+                        it.customerName, it.status, it.lineCount, it.totalAmount,
+                    )
                 },
             )
         }
@@ -140,8 +142,10 @@ class ReportRepositoryImpl @Inject constructor(
                 loyaltyCount = d.loyaltyCount,
                 customerCount = d.customerCount,
                 items = d.items.map {
-                    TradeRow(it.kind, it.salesperson?.toDomain(), it.registeredAt, it.status, it.portion,
-                        it.customerCode, it.customerName, it.programCode, it.programName, it.levelName)
+                    TradeRow(
+                        it.kind, it.salesperson?.toDomain(), it.registeredAt, it.status, it.portion,
+                        it.customerCode, it.customerName, it.programCode, it.programName, it.levelName,
+                    )
                 },
             )
         }
@@ -152,8 +156,10 @@ class ReportRepositoryImpl @Inject constructor(
                 cancelled = d.cancelled,
                 total = d.total,
                 items = d.items.map {
-                    WorkRow(it.salesperson?.toDomain(), it.content, it.categoryName, it.status,
-                        it.fromAt, it.toAt, it.objectCount, it.outcome)
+                    WorkRow(
+                        it.salesperson?.toDomain(), it.content, it.categoryName, it.status,
+                        it.fromAt, it.toAt, it.objectCount, it.outcome,
+                    )
                 },
             )
         }
@@ -167,8 +173,10 @@ class ReportRepositoryImpl @Inject constructor(
                 score = d.summary.score,
                 members = d.members.map { TrainingMember(it.code, it.name, it.plans, it.trained, it.untrained, it.score) },
                 items = d.items.map {
-                    TrainingRow(it.planId, it.trainingId, it.content, it.fromAt, it.toAt, it.rep.toDomain(),
-                        it.status, it.currentStep, it.result, it.outlets, it.score)
+                    TrainingRow(
+                        it.planId, it.trainingId, it.content, it.fromAt, it.toAt, it.rep.toDomain(),
+                        it.status, it.currentStep, it.result, it.outlets, it.score,
+                    )
                 },
             )
         }

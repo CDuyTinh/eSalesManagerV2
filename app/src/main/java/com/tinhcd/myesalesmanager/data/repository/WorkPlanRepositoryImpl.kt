@@ -139,7 +139,12 @@ class WorkPlanRepositoryImpl @Inject constructor(
 
     override suspend fun moveOwn(id: String, status: WorkPlanStatus, reason: String?) = call {
         service.act(
-            WorkPlanActionDto(action = "status", id = id, status = status.code, reason = reason?.trim()?.takeIf { it.isNotEmpty() }),
+            WorkPlanActionDto(
+                action = "status", id = id, status = status.code,
+                reason = reason?.trim()?.takeIf {
+                    it.isNotEmpty()
+                },
+            ),
         ).orThrow()
         Unit
     }

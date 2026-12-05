@@ -1,12 +1,12 @@
 package com.tinhcd.myesalesmanager.feature.shell
 
-import com.tinhcd.myesalesmanager.domain.model.AppUpdatePolicy
-import com.tinhcd.myesalesmanager.domain.model.AppUpdateNeed
-import com.tinhcd.myesalesmanager.BuildConfig
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.BuildConfig
 import com.tinhcd.myesalesmanager.core.ui.todayVn
 import com.tinhcd.myesalesmanager.domain.DataResult
+import com.tinhcd.myesalesmanager.domain.model.AppUpdateNeed
+import com.tinhcd.myesalesmanager.domain.model.AppUpdatePolicy
 import com.tinhcd.myesalesmanager.domain.model.Manager
 import com.tinhcd.myesalesmanager.domain.model.SessionState
 import com.tinhcd.myesalesmanager.domain.model.TeamMember
@@ -82,8 +82,11 @@ class ShellViewModel @Inject constructor(
             when (policy.check(BuildConfig.VERSION_CODE)) {
                 AppUpdateNeed.REQUIRED -> UpdateNotice(true, policy.latestCode, policy.note, policy.url)
                 AppUpdateNeed.OPTIONAL ->
-                    if (policy.latestCode == postponed) null
-                    else UpdateNotice(false, policy.latestCode, policy.note, policy.url)
+                    if (policy.latestCode == postponed) {
+                        null
+                    } else {
+                        UpdateNotice(false, policy.latestCode, policy.note, policy.url)
+                    }
                 AppUpdateNeed.NONE -> null
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

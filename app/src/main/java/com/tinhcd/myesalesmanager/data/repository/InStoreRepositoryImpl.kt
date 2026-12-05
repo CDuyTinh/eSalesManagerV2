@@ -80,7 +80,12 @@ class InStoreRepositoryImpl @Inject constructor(
 
     override suspend fun preview(visitId: String, lines: List<QtyLine>) = call {
         val d = service.preview(
-            InStoreActionDto(action = "preview", visitId = visitId, lines = lines.map { QtyLineDto(it.productId, it.uomCode, it.qty) }),
+            InStoreActionDto(
+                action = "preview", visitId = visitId,
+                lines = lines.map {
+                    QtyLineDto(it.productId, it.uomCode, it.qty)
+                },
+            ),
         ).orThrow()
         PromotionPreview(
             totalDiscount = d.totalDiscount,
@@ -206,7 +211,12 @@ class InStoreRepositoryImpl @Inject constructor(
     }
 
     /** Photos first, as for POSM: submit_feedback refuses a path not in storage yet. */
-    override suspend fun submitFeedback(visitId: String, topicId: String?, note: String, photoPaths: List<String>) = call {
+    override suspend fun submitFeedback(
+        visitId: String,
+        topicId: String?,
+        note: String,
+        photoPaths: List<String>,
+    ) = call {
         val me = session.current.value?.id ?: throw ProfileNotLoaded()
         val uploaded = photoPaths.map { local ->
             val size = photos.compress(local)

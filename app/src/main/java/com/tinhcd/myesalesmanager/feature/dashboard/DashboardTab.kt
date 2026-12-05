@@ -1,10 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.dashboard
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.feature.common.label
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -33,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -40,14 +37,16 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.tinhcd.myesalesmanager.core.ui.KpiThresholds
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.KpiBar
-import com.tinhcd.myesalesmanager.core.ui.SkeletonDashboard
-import com.tinhcd.myesalesmanager.core.ui.TeamFilter
+import com.tinhcd.myesalesmanager.core.ui.KpiThresholds
 import com.tinhcd.myesalesmanager.core.ui.PercentPill
+import com.tinhcd.myesalesmanager.core.ui.SkeletonDashboard
 import com.tinhcd.myesalesmanager.core.ui.StatTile
+import com.tinhcd.myesalesmanager.core.ui.TeamFilter
 import com.tinhcd.myesalesmanager.core.ui.compactMoney
 import com.tinhcd.myesalesmanager.core.ui.formatDay
 import com.tinhcd.myesalesmanager.core.ui.formatDong
@@ -55,14 +54,15 @@ import com.tinhcd.myesalesmanager.core.ui.todayVn
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.ChartRange
 import com.tinhcd.myesalesmanager.domain.model.MemberFigures
-import com.tinhcd.myesalesmanager.domain.model.TeamDashboard
 import com.tinhcd.myesalesmanager.domain.model.PlacePick
+import com.tinhcd.myesalesmanager.domain.model.TeamDashboard
 import com.tinhcd.myesalesmanager.domain.model.TeamMember
 import com.tinhcd.myesalesmanager.domain.model.branchIds
 import com.tinhcd.myesalesmanager.domain.model.percent
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.DashboardRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.label
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -378,4 +378,3 @@ private fun MemberRow(rank: Int, m: MemberFigures, kpi: KpiThresholds, onClick: 
 /** 2.2 → "2,2", 2.0 → "2": the decimal comma compactMoney already writes. */
 private fun oneDecimal(value: Double): String =
     "%.1f".format(java.util.Locale.US, value).replace('.', ',').removeSuffix(",0")
-

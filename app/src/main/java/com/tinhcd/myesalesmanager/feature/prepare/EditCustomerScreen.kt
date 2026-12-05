@@ -1,10 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.prepare
 
 import android.Manifest
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import androidx.compose.ui.res.stringResource
-import com.tinhcd.myesalesmanager.R
-import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +30,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -42,7 +39,10 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.location.LocationProvider
+import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
 import com.tinhcd.myesalesmanager.core.ui.PrimaryButton
@@ -88,7 +88,9 @@ class EditCustomerViewModel @Inject constructor(
     private val _state = MutableStateFlow(EditCustomerState())
     val state: StateFlow<EditCustomerState> = _state.asStateFlow()
 
-    init { load() }
+    init {
+        load()
+    }
 
     fun load() {
         viewModelScope.launch {
@@ -124,7 +126,9 @@ class EditCustomerViewModel @Inject constructor(
             _state.update { it.copy(saving = true) }
             when (val r = repository.updateCustomer(before, after)) {
                 is DataResult.Success -> {
-                    _state.update { it.copy(saving = false, message = if (r.data == 0) strings(R.string.mgv_32) else strings(R.string.mgv_33, r.data)) }
+                    _state.update {
+                        it.copy(saving = false, message = if (r.data == 0) strings(R.string.mgv_32) else strings(R.string.mgv_33, r.data))
+                    }
                     if (r.data > 0) load()
                 }
                 is DataResult.Failure -> _state.update { it.copy(saving = false, message = r.error.toMessage(strings)) }
@@ -146,7 +150,12 @@ fun EditCustomerScreen(onBack: () -> Unit, viewModel: EditCustomerViewModel = hi
         anyOf = true,
     )
     LaunchedEffect(Unit) { locationPermission.launch() }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
 
     val d = state.draft
     SubScreen(
@@ -173,18 +182,38 @@ fun EditCustomerScreen(onBack: () -> Unit, viewModel: EditCustomerViewModel = hi
                 Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                OutlinedTextField(d.name, { v -> viewModel.edit { it.copy(name = v) } }, label = { Text(stringResource(R.string.mg_144)) }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(d.contactName.orEmpty(), { v -> viewModel.edit { it.copy(contactName = v) } }, label = { Text(stringResource(R.string.lbl_contact)) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(d.name, { v ->
+                    viewModel.edit {
+                        it.copy(name = v)
+                    }
+                }, label = { Text(stringResource(R.string.mg_144)) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(d.contactName.orEmpty(), { v ->
+                    viewModel.edit {
+                        it.copy(contactName = v)
+                    }
+                }, label = { Text(stringResource(R.string.lbl_contact)) }, modifier = Modifier.fillMaxWidth())
                 OutlinedTextField(
                     d.phone.orEmpty(), { v -> viewModel.edit { it.copy(phone = v) } },
                     label = { Text(stringResource(R.string.lbl_phone)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                     modifier = Modifier.fillMaxWidth(),
                 )
-                OutlinedTextField(d.address.orEmpty(), { v -> viewModel.edit { it.copy(address = v) } }, label = { Text(stringResource(R.string.mg_145)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(d.address.orEmpty(), { v ->
+                    viewModel.edit {
+                        it.copy(address = v)
+                    }
+                }, label = { Text(stringResource(R.string.mg_145)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
                 OptionGroup(stringResource(R.string.mg_146), d.classes, d.classId) { id -> viewModel.edit { it.copy(classId = id) } }
-                OptionGroup(stringResource(R.string.lbl_channel), d.channels, d.channelId) { id -> viewModel.edit { it.copy(channelId = id) } }
-                OptionGroup(stringResource(R.string.lbl_shop_type), d.shopTypes, d.shopTypeId) { id -> viewModel.edit { it.copy(shopTypeId = id) } }
+                OptionGroup(stringResource(R.string.lbl_channel), d.channels, d.channelId) { id ->
+                    viewModel.edit {
+                        it.copy(channelId = id)
+                    }
+                }
+                OptionGroup(stringResource(R.string.lbl_shop_type), d.shopTypes, d.shopTypeId) { id ->
+                    viewModel.edit {
+                        it.copy(shopTypeId = id)
+                    }
+                }
 
                 Text(stringResource(R.string.mg_147), style = MaterialTheme.typography.labelSmall)
                 Text(

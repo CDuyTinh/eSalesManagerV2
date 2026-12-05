@@ -1,9 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.route
 
 import androidx.compose.foundation.clickable
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,6 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -57,6 +55,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.DatePickDialog
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
@@ -67,6 +67,7 @@ import com.tinhcd.myesalesmanager.core.ui.formatDateTime
 import com.tinhcd.myesalesmanager.core.ui.formatDay
 import com.tinhcd.myesalesmanager.core.ui.formatDong
 import com.tinhcd.myesalesmanager.core.ui.formatIsoDate
+import com.tinhcd.myesalesmanager.core.ui.todayVn
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.RouteCandidate
 import com.tinhcd.myesalesmanager.domain.model.RouteDetail
@@ -76,7 +77,6 @@ import com.tinhcd.myesalesmanager.domain.model.TeamMember
 import com.tinhcd.myesalesmanager.domain.model.WEEKDAY_LABELS
 import com.tinhcd.myesalesmanager.domain.model.formatSchedule
 import com.tinhcd.myesalesmanager.domain.model.mclWeek
-import com.tinhcd.myesalesmanager.core.ui.todayVn
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.RouteRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
@@ -138,7 +138,9 @@ class RouteDetailViewModel @Inject constructor(
 
     private var search: Job? = null
 
-    init { refresh() }
+    init {
+        refresh()
+    }
 
     fun refresh() {
         viewModelScope.launch {
@@ -275,13 +277,20 @@ fun RouteDetailScreen(
     val team by viewModel.team.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(state.message) {
-        state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() }
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
     }
 
     val route = state.route
     SubScreen(
         title = route?.let { "${it.code} – ${it.name}" } ?: stringResource(R.string.route_title),
-        subtitle = route?.let { r -> r.rep?.let { stringResource(R.string.route_rep, it.name) } ?: stringResource(R.string.route_unassigned) },
+        subtitle = route?.let { r ->
+            r.rep?.let {
+                stringResource(R.string.route_rep, it.name)
+            } ?: stringResource(R.string.route_unassigned)
+        },
         onBack = onBack,
         snackbar = snackbar,
     ) { padding ->
@@ -298,8 +307,12 @@ fun RouteDetailScreen(
             onDismissRequest = viewModel::dismiss,
             title = { Text(stringResource(R.string.mg_251)) },
             text = { Text(stringResource(R.string.mgt_73, o.code, o.name)) },
-            confirmButton = { TextButton(onClick = viewModel::remove, enabled = !state.busy) { Text(stringResource(R.string.mg_252)) } },
-            dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !state.busy) { Text(stringResource(R.string.action_cancel)) } },
+            confirmButton = {
+                TextButton(onClick = viewModel::remove, enabled = !state.busy) { Text(stringResource(R.string.mg_252)) }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismiss, enabled = !state.busy) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
     if (state.assigning && route != null) AssignDialog(route, team, state.busy, viewModel)
@@ -307,7 +320,12 @@ fun RouteDetailScreen(
 }
 
 @Composable
-private fun RouteBody(route: RouteDetail, state: RouteDetailState, modifier: Modifier, viewModel: RouteDetailViewModel) {
+private fun RouteBody(
+    route: RouteDetail,
+    state: RouteDetailState,
+    modifier: Modifier = Modifier,
+    viewModel: RouteDetailViewModel,
+) {
     val ordering = state.ordering
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -318,7 +336,11 @@ private fun RouteBody(route: RouteDetail, state: RouteDetailState, modifier: Mod
             item {
                 Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
                     Text(
-                        stringResource(R.string.route_pending_handover, p.to?.name ?: "?", formatIsoDate(p.effectiveDate)) + (p.note?.let { " — $it" } ?: ""),
+                        stringResource(R.string.route_pending_handover, p.to?.name ?: "?", formatIsoDate(p.effectiveDate)) + (
+                            p.note?.let {
+                                " — $it"
+                            } ?: ""
+                            ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Kpi.Orange.first(),
                         modifier = Modifier.padding(12.dp),
@@ -352,7 +374,9 @@ private fun RouteBody(route: RouteDetail, state: RouteDetailState, modifier: Mod
                 }
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    OutlinedButton(onClick = viewModel::cancelOrdering, enabled = !state.busy, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_cancel)) }
+                    OutlinedButton(onClick = viewModel::cancelOrdering, enabled = !state.busy, modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.action_cancel))
+                    }
                     OutlinedButton(onClick = viewModel::saveOrder, enabled = !state.busy, modifier = Modifier.weight(1f)) {
                         Text(if (state.busy) stringResource(R.string.action_saving) else stringResource(R.string.mg_258))
                     }
@@ -455,7 +479,9 @@ private fun OutletCard(o: RouteOutlet, onEdit: () -> Unit, onRemove: () -> Unit)
         Row(Modifier.padding(start = 14.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("${o.code} – ${o.name}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
-                o.address?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                o.address?.let {
+                    Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 Text(
                     formatSchedule(o.weekdays, o.weeks),
                     style = MaterialTheme.typography.bodyLarge,
@@ -494,7 +520,9 @@ private fun ScheduleDialog(edit: ScheduleEdit, busy: Boolean, viewModel: RouteDe
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     (1..4).forEach { w ->
-                        FilterChip(selected = w in edit.weeks, onClick = { viewModel.toggleWeek(w) }, label = { Text(stringResource(R.string.mgt_78, w)) })
+                        FilterChip(selected = w in edit.weeks, onClick = {
+                            viewModel.toggleWeek(w)
+                        }, label = { Text(stringResource(R.string.mgt_78, w)) })
                     }
                 }
             }
@@ -504,7 +532,9 @@ private fun ScheduleDialog(edit: ScheduleEdit, busy: Boolean, viewModel: RouteDe
                 Text(if (busy) stringResource(R.string.action_saving) else stringResource(R.string.mg_57))
             }
         },
-        dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !busy) { Text(stringResource(R.string.action_cancel)) } },
+        dismissButton = {
+            TextButton(onClick = viewModel::dismiss, enabled = !busy) { Text(stringResource(R.string.action_cancel)) }
+        },
     )
 }
 
@@ -515,7 +545,10 @@ private fun AssignDialog(route: RouteDetail, team: List<TeamMember>, busy: Boole
     var from by remember { mutableStateOf(todayVn()) }
     var pickingDate by remember { mutableStateOf(false) }
     if (pickingDate) {
-        DatePickDialog(initial = from, onPick = { d -> from = maxOf(d, todayVn()); pickingDate = false }, onDismiss = { pickingDate = false })
+        DatePickDialog(initial = from, onPick = { d ->
+            from = maxOf(d, todayVn())
+            pickingDate = false
+        }, onDismiss = { pickingDate = false })
     }
     AlertDialog(
         onDismissRequest = viewModel::dismiss,
@@ -549,7 +582,9 @@ private fun AssignDialog(route: RouteDetail, team: List<TeamMember>, busy: Boole
                 enabled = !busy && picked != null && (picked != route.rep?.id || from != todayVn()),
             ) { Text(if (busy) stringResource(R.string.action_saving) else "Giao") }
         },
-        dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !busy) { Text(stringResource(R.string.action_cancel)) } },
+        dismissButton = {
+            TextButton(onClick = viewModel::dismiss, enabled = !busy) { Text(stringResource(R.string.action_cancel)) }
+        },
     )
 }
 

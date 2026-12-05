@@ -1,16 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.report
 
-import com.tinhcd.myesalesmanager.domain.model.OrderRow
-import com.tinhcd.myesalesmanager.feature.common.title
 import androidx.annotation.StringRes
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.foundation.layout.size
-import androidx.paging.compose.itemKey
-import androidx.paging.compose.collectAsLazyPagingItems
-import androidx.paging.compose.LazyPagingItems
-import androidx.paging.LoadState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -23,15 +13,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FilterList
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -45,11 +37,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.paging.LoadState
+import androidx.paging.compose.LazyPagingItems
+import androidx.paging.compose.collectAsLazyPagingItems
+import androidx.paging.compose.itemKey
+import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.KpiBar
@@ -67,16 +65,18 @@ import com.tinhcd.myesalesmanager.core.ui.formatIsoDate
 import com.tinhcd.myesalesmanager.core.ui.formatWindow
 import com.tinhcd.myesalesmanager.core.ui.theme.brand
 import com.tinhcd.myesalesmanager.domain.model.ActivitiesReport
+import com.tinhcd.myesalesmanager.domain.model.OrderRow
 import com.tinhcd.myesalesmanager.domain.model.OrdersReport
 import com.tinhcd.myesalesmanager.domain.model.PeriodKind
 import com.tinhcd.myesalesmanager.domain.model.SalesReport
 import com.tinhcd.myesalesmanager.domain.model.SkuReport
 import com.tinhcd.myesalesmanager.domain.model.StaffBrief
-import com.tinhcd.myesalesmanager.domain.model.TradeReport
 import com.tinhcd.myesalesmanager.domain.model.TrackingReport
+import com.tinhcd.myesalesmanager.domain.model.TradeReport
 import com.tinhcd.myesalesmanager.domain.model.TrainingReport
 import com.tinhcd.myesalesmanager.domain.model.WorkReport
 import com.tinhcd.myesalesmanager.domain.model.percent
+import com.tinhcd.myesalesmanager.feature.common.title
 
 /**
  * @param onOpenTraining a coaching day picked from Kết quả huấn luyện: its id and
@@ -158,7 +158,14 @@ fun ReportScreen(
                     data is TradeReport -> trade(data, team)
                     data is WorkReport -> work(data, team)
                     data is TrainingReport -> training(data, team, onOpenTraining)
-                    data is TrackingReport -> tracking(data, team) { code -> openPhotos(state.team.firstOrNull { it.code == code }?.id, null) }
+                    data is TrackingReport -> tracking(data, team) { code ->
+                        openPhotos(
+                            state.team.firstOrNull {
+                                it.code == code
+                            }?.id,
+                            null,
+                        )
+                    }
                 }
             }
         }
@@ -276,31 +283,48 @@ private fun LazyListScope.activities(d: ActivitiesReport, team: Boolean, onPhoto
         }
     }
     if (team && d.members.isNotEmpty()) {
-        item { Block { Title(stringResource(R.string.mg_224))
-            d.members.forEach { m ->
-                Line(m.name, stringResource(R.string.mgt_50, m.visited, m.planned, m.strike, compactMoney(m.orderAmount)))
+        item {
+            Block {
+                Title(stringResource(R.string.mg_224))
+                d.members.forEach { m ->
+                    Line(m.name, stringResource(R.string.mgt_50, m.visited, m.planned, m.strike, compactMoney(m.orderAmount)))
+                    Faint(
+                        if (m.firstCheckIn == null) {
+                            stringResource(R.string.mg_225)
+                        } else {
+                            stringResource(R.string.mgt_16, formatDateTime(m.firstCheckIn).takeLast(5)) +
+                                (m.lastCheckOut?.let { stringResource(R.string.mgt_17, formatDateTime(it).takeLast(5)) } ?: "")
+                        },
+                    )
+                }
+            }
+        }
+    }
+    if (d.rows.isEmpty()) {
+        empty(R.string.report_empty_visits)
+    } else {
+        items(d.rows) { r ->
+            Block(onClick = { onPhotos(r.salesperson, r.customerCode) }) {
+                Row {
+                    Text("${r.customerCode} – ${r.customerName}", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    if (!r.planned) StatusPill(stringResource(R.string.mg_223), Kpi.Orange.first())
+                }
                 Faint(
-                    if (m.firstCheckIn == null) stringResource(R.string.mg_225)
-                    else stringResource(R.string.mgt_16, formatDateTime(m.firstCheckIn).takeLast(5)) +
-                        (m.lastCheckOut?.let { stringResource(R.string.mgt_17, formatDateTime(it).takeLast(5)) } ?: ""),
+                    listOfNotNull(
+                        if (team) who(r.salesperson) else null,
+                        r.checkInAt?.let { formatDateTime(it).takeLast(5) },
+                        r.minutes?.let { stringResource(R.string.mgt_51, it) },
+                        if (r.orderAmount > 0) {
+                            formatDong(r.orderAmount)
+                        } else {
+                            when (r.status) {
+                                "closed" -> stringResource(R.string.mg_227)
+                                else -> stringResource(R.string.mg_228)
+                            }
+                        },
+                    ).joinToString(" · "),
                 )
             }
-        } }
-    }
-    if (d.rows.isEmpty()) empty(R.string.report_empty_visits) else items(d.rows) { r ->
-        Block(onClick = { onPhotos(r.salesperson, r.customerCode) }) {
-            Row {
-                Text("${r.customerCode} – ${r.customerName}", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                if (!r.planned) StatusPill(stringResource(R.string.mg_223), Kpi.Orange.first())
-            }
-            Faint(
-                listOfNotNull(
-                    if (team) who(r.salesperson) else null,
-                    r.checkInAt?.let { formatDateTime(it).takeLast(5) },
-                    r.minutes?.let { stringResource(R.string.mgt_51, it) },
-                    if (r.orderAmount > 0) formatDong(r.orderAmount) else when (r.status) { "closed" -> stringResource(R.string.mg_227); else -> stringResource(R.string.mg_228) },
-                ).joinToString(" · "),
-            )
         }
     }
 }
@@ -319,29 +343,46 @@ private fun LazyListScope.sales(d: SalesReport, team: Boolean) {
                     PercentPill(pct, Kpi.Violet.first())
                 }
                 KpiBar(pct / 100f, Kpi.Violet)
-            } else Faint(stringResource(R.string.mg_39))
+            } else {
+                Faint(stringResource(R.string.mg_39))
+            }
         }
     }
     if (team && d.members.isNotEmpty()) {
-        item { Block { Title(stringResource(R.string.mg_224))
-            d.members.forEach { m ->
-                Line(m.name, compactMoney(m.revenue) + (percent(m.revenue, m.target)?.let { " · $it%" } ?: ""))
-                Faint(stringResource(R.string.mgt_53, m.orders) + (m.target?.let { stringResource(R.string.mgt_54, compactMoney(it)) } ?: ""))
+        item {
+            Block {
+                Title(stringResource(R.string.mg_224))
+                d.members.forEach { m ->
+                    Line(m.name, compactMoney(m.revenue) + (percent(m.revenue, m.target)?.let { " · $it%" } ?: ""))
+                    Faint(
+                        stringResource(R.string.mgt_53, m.orders) + (
+                            m.target?.let {
+                                stringResource(R.string.mgt_54, compactMoney(it))
+                            } ?: ""
+                            ),
+                    )
+                }
             }
-        } }
-    }
-    item { Block { Title(stringResource(R.string.mgt_55, d.customers.size))
-        if (d.customers.isEmpty()) Faint(stringResource(R.string.mg_229))
-        d.customers.take(20).forEach { c -> Line("${c.code} – ${c.name}", compactMoney(c.revenue)) }
-        if (d.customers.size > 20) Faint(stringResource(R.string.mgt_56, d.customers.size - 20))
-    } }
-    item { Block { Title(stringResource(R.string.mgt_57, d.products.size))
-        if (d.products.isEmpty()) Faint(stringResource(R.string.mg_229))
-        d.products.forEach { p ->
-            Line(p.name, compactMoney(p.revenue))
-            Faint("${p.code} · ${p.baseQty} ${p.baseUom}")
         }
-    } }
+    }
+    item {
+        Block {
+            Title(stringResource(R.string.mgt_55, d.customers.size))
+            if (d.customers.isEmpty()) Faint(stringResource(R.string.mg_229))
+            d.customers.take(20).forEach { c -> Line("${c.code} – ${c.name}", compactMoney(c.revenue)) }
+            if (d.customers.size > 20) Faint(stringResource(R.string.mgt_56, d.customers.size - 20))
+        }
+    }
+    item {
+        Block {
+            Title(stringResource(R.string.mgt_57, d.products.size))
+            if (d.products.isEmpty()) Faint(stringResource(R.string.mg_229))
+            d.products.forEach { p ->
+                Line(p.name, compactMoney(p.revenue))
+                Faint("${p.code} · ${p.baseQty} ${p.baseUom}")
+            }
+        }
+    }
 }
 
 // --- Đơn hàng -----------------------------------------------------------------------
@@ -367,8 +408,10 @@ private fun LazyListScope.orders(d: OrdersReport, team: Boolean, rows: LazyPagin
                 Text(formatDong(o.totalAmount), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
             }
             Faint(
-                listOfNotNull(o.orderNo, formatIsoDate(o.orderDate), if (team) who(o.salesperson) else null,
-                    stringResource(R.string.mgt_58, o.lineCount), orderStatusLabel(o.status)).joinToString(" · "),
+                listOfNotNull(
+                    o.orderNo, formatIsoDate(o.orderDate), if (team) who(o.salesperson) else null,
+                    stringResource(R.string.mgt_58, o.lineCount), orderStatusLabel(o.status),
+                ).joinToString(" · "),
             )
         }
     }
@@ -400,10 +443,14 @@ private fun LazyListScope.sku(d: SkuReport) {
             Line(stringResource(R.string.mg_33), formatDong(d.items.sumOf { it.amountTotal }))
         }
     }
-    if (d.items.isEmpty()) empty() else items(d.items, key = { it.code }) { r ->
-        Block {
-            Line(r.name, "${r.qtyTotal} ${r.uom}")
-            Faint(stringResource(R.string.mgt_59, r.code, r.qtyConfirmed, r.qtyPending, compactMoney(r.amountTotal)))
+    if (d.items.isEmpty()) {
+        empty()
+    } else {
+        items(d.items, key = { it.code }) { r ->
+            Block {
+                Line(r.name, "${r.qtyTotal} ${r.uom}")
+                Faint(stringResource(R.string.mgt_59, r.code, r.qtyConfirmed, r.qtyPending, compactMoney(r.amountTotal)))
+            }
         }
     }
 }
@@ -420,21 +467,34 @@ private fun LazyListScope.trade(d: TradeReport, team: Boolean) {
             }
         }
     }
-    if (d.items.isEmpty()) empty() else items(d.items) { r ->
-        Block {
-            Row {
-                Text(r.customerName, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                StatusPill(approvalLabel(r.status), if (r.status == "approved") Kpi.Green.first() else if (r.status == "rejected") Kpi.Orange.first() else Kpi.Slate.first())
+    if (d.items.isEmpty()) {
+        empty()
+    } else {
+        items(d.items) { r ->
+            Block {
+                Row {
+                    Text(r.customerName, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    StatusPill(
+                        approvalLabel(r.status),
+                        if (r.status == "approved") {
+                            Kpi.Green.first()
+                        } else if (r.status == "rejected") {
+                            Kpi.Orange.first()
+                        } else {
+                            Kpi.Slate.first()
+                        },
+                    )
+                }
+                Faint(
+                    listOfNotNull(
+                        if (r.kind == "display") stringResource(R.string.mg_160) else stringResource(R.string.mg_161),
+                        "${r.programCode} ${r.levelName.orEmpty()}".trim(),
+                        stringResource(R.string.mgt_60, r.portion),
+                        formatIsoDate(r.registeredAt),
+                        if (team) who(r.salesperson) else null,
+                    ).joinToString(" · "),
+                )
             }
-            Faint(
-                listOfNotNull(
-                    if (r.kind == "display") stringResource(R.string.mg_160) else stringResource(R.string.mg_161),
-                    "${r.programCode} ${r.levelName.orEmpty()}".trim(),
-                    stringResource(R.string.mgt_60, r.portion),
-                    formatIsoDate(r.registeredAt),
-                    if (team) who(r.salesperson) else null,
-                ).joinToString(" · "),
-            )
         }
     }
 }
@@ -451,15 +511,21 @@ private fun LazyListScope.work(d: WorkReport, team: Boolean) {
             }
         }
     }
-    if (d.items.isEmpty()) empty(R.string.report_empty_work) else items(d.items) { r ->
-        Block {
-            Row {
-                Text(r.content, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                StatusPill(if (r.status == "completed") stringResource(R.string.mg_137) else stringResource(R.string.mg_220),
-                    if (r.status == "completed") Kpi.Green.first() else Kpi.Orange.first())
+    if (d.items.isEmpty()) {
+        empty(R.string.report_empty_work)
+    } else {
+        items(d.items) { r ->
+            Block {
+                Row {
+                    Text(r.content, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    StatusPill(
+                        if (r.status == "completed") stringResource(R.string.mg_137) else stringResource(R.string.mg_220),
+                        if (r.status == "completed") Kpi.Green.first() else Kpi.Orange.first(),
+                    )
+                }
+                Faint(listOfNotNull(r.categoryName, formatWindow(r.fromAt, r.toAt), if (team) who(r.salesperson) else null).joinToString(" · "))
+                r.outcome?.let { Text(stringResource(R.string.mgt_32, it), style = MaterialTheme.typography.bodyLarge) }
             }
-            Faint(listOfNotNull(r.categoryName, formatWindow(r.fromAt, r.toAt), if (team) who(r.salesperson) else null).joinToString(" · "))
-            r.outcome?.let { Text(stringResource(R.string.mgt_32, it), style = MaterialTheme.typography.bodyLarge) }
         }
     }
 }
@@ -487,32 +553,36 @@ private fun LazyListScope.training(d: TrainingReport, team: Boolean, onOpen: (St
             }
         }
     }
-    if (d.items.isEmpty()) empty(R.string.report_empty_training) else items(d.items, key = { it.planId }) { r ->
-        val open = r.trainingId
-        Card(
-            onClick = { if (open != null) onOpen(open, r.status == "completed") },
-            enabled = open != null,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        ) {
-            Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Row {
-                    Text(r.rep.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                    when (r.status) {
-                        "completed" -> StatusPill(stringResource(R.string.mg_196), Kpi.Green.first())
-                        "in_progress" -> StatusPill(stringResource(R.string.mgt_63, (r.currentStep ?: 0) + 1), Kpi.Orange.first())
-                        else -> StatusPill(stringResource(R.string.mg_238), Kpi.Slate.first())
+    if (d.items.isEmpty()) {
+        empty(R.string.report_empty_training)
+    } else {
+        items(d.items, key = { it.planId }) { r ->
+            val open = r.trainingId
+            Card(
+                onClick = { if (open != null) onOpen(open, r.status == "completed") },
+                enabled = open != null,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            ) {
+                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row {
+                        Text(r.rep.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                        when (r.status) {
+                            "completed" -> StatusPill(stringResource(R.string.mg_196), Kpi.Green.first())
+                            "in_progress" -> StatusPill(stringResource(R.string.mgt_63, (r.currentStep ?: 0) + 1), Kpi.Orange.first())
+                            else -> StatusPill(stringResource(R.string.mg_238), Kpi.Slate.first())
+                        }
                     }
+                    Faint(
+                        listOfNotNull(
+                            formatWindow(r.fromAt, r.toAt),
+                            if (r.outlets > 0) stringResource(R.string.mgt_14, r.outlets) else null,
+                            r.score?.let { stringResource(R.string.mgt_64, it) },
+                        ).joinToString(" · "),
+                    )
+                    r.result?.let { Text(stringResource(R.string.mgt_32, it), style = MaterialTheme.typography.bodyLarge) }
                 }
-                Faint(
-                    listOfNotNull(
-                        formatWindow(r.fromAt, r.toAt),
-                        if (r.outlets > 0) stringResource(R.string.mgt_14, r.outlets) else null,
-                        r.score?.let { stringResource(R.string.mgt_64, it) },
-                    ).joinToString(" · "),
-                )
-                r.result?.let { Text(stringResource(R.string.mgt_32, it), style = MaterialTheme.typography.bodyLarge) }
             }
         }
     }
@@ -530,40 +600,48 @@ private fun LazyListScope.tracking(d: TrackingReport, team: Boolean, onPhotos: (
             }
         }
     }
-    if (d.members.isEmpty()) empty() else items(d.members, key = { it.code }) { m ->
-        Block {
-            Row {
-                Text(m.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                when {
-                    m.inVisit != null -> StatusPill(stringResource(R.string.mg_239), Kpi.Orange.first())
-                    m.clockOut != null -> StatusPill(stringResource(R.string.mg_240), Kpi.Slate.first())
-                    m.clockIn != null -> StatusPill(stringResource(R.string.mg_241), Kpi.Green.first())
-                    else -> StatusPill(stringResource(R.string.mg_242), Kpi.Slate.first())
+    if (d.members.isEmpty()) {
+        empty()
+    } else {
+        items(d.members, key = { it.code }) { m ->
+            Block {
+                Row {
+                    Text(m.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                    when {
+                        m.inVisit != null -> StatusPill(stringResource(R.string.mg_239), Kpi.Orange.first())
+                        m.clockOut != null -> StatusPill(stringResource(R.string.mg_240), Kpi.Slate.first())
+                        m.clockIn != null -> StatusPill(stringResource(R.string.mg_241), Kpi.Green.first())
+                        else -> StatusPill(stringResource(R.string.mg_242), Kpi.Slate.first())
+                    }
                 }
-            }
-            m.inVisit?.let { Text(stringResource(R.string.mgt_65, it) + (m.inVisitSince?.let { s -> stringResource(R.string.mgt_66, formatDateTime(s).takeLast(5)) } ?: ""), style = MaterialTheme.typography.bodyLarge) }
-            Faint(
-                listOfNotNull(
-                    m.clockIn?.let { stringResource(R.string.mgt_43, formatDateTime(it).takeLast(5)) },
-                    m.clockOut?.let { stringResource(R.string.clock_out_at, formatDateTime(it).takeLast(5)) },
-                    stringResource(R.string.mgt_67, m.visited, m.planned),
-                    stringResource(R.string.mgt_68, m.orders, compactMoney(m.revenue)),
-                    m.batteryPct?.let { stringResource(R.string.battery_pct, it) },
-                ).joinToString(" · "),
-            )
-            m.last?.let { l ->
-                Faint(stringResource(R.string.mgt_69, l.label(), formatDateTime(l.at).takeLast(5)) + (l.detail?.let { " · $it" } ?: ""))
-            }
-            if (m.clockIn != null || m.visited > 0) {
-                TextButton(onClick = { onPhotos(m.code) }, contentPadding = PaddingValues(0.dp)) {
-                    Icon(Icons.Default.PhotoLibrary, contentDescription = null)
-                    Text(stringResource(R.string.mg_243))
+                m.inVisit?.let {
+                    Text(stringResource(R.string.mgt_65, it) + (m.inVisitSince?.let { s -> stringResource(R.string.mgt_66, formatDateTime(s).takeLast(5)) } ?: ""), style = MaterialTheme.typography.bodyLarge)
+                }
+                Faint(
+                    listOfNotNull(
+                        m.clockIn?.let { stringResource(R.string.mgt_43, formatDateTime(it).takeLast(5)) },
+                        m.clockOut?.let { stringResource(R.string.clock_out_at, formatDateTime(it).takeLast(5)) },
+                        stringResource(R.string.mgt_67, m.visited, m.planned),
+                        stringResource(R.string.mgt_68, m.orders, compactMoney(m.revenue)),
+                        m.batteryPct?.let { stringResource(R.string.battery_pct, it) },
+                    ).joinToString(" · "),
+                )
+                m.last?.let { l ->
+                    Faint(stringResource(R.string.mgt_69, l.label(), formatDateTime(l.at).takeLast(5)) + (l.detail?.let { " · $it" } ?: ""))
+                }
+                if (m.clockIn != null || m.visited > 0) {
+                    TextButton(onClick = { onPhotos(m.code) }, contentPadding = PaddingValues(0.dp)) {
+                        Icon(Icons.Default.PhotoLibrary, contentDescription = null)
+                        Text(stringResource(R.string.mg_243))
+                    }
                 }
             }
         }
     }
     if (d.orders.isNotEmpty()) {
-        item { Text(stringResource(R.string.mgt_70, d.orders.size), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 16.dp)) }
+        item {
+            Text(stringResource(R.string.mgt_70, d.orders.size), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 16.dp))
+        }
         items(d.orders, key = { it.orderNo }) { o ->
             Block {
                 Row {

@@ -73,8 +73,10 @@ class PersonalRepositoryImpl @Inject constructor(
         LeaveBoard(
             types = d.types.map { LeaveType(it.leaveTypeId, it.code, it.name, it.isPaid) },
             requests = d.requests.map {
-                MyLeave(it.requestId, it.typeName, it.isPaid, it.fromDate, it.toDate, it.reason,
-                    it.status, it.decisionNote, it.decidedAt)
+                MyLeave(
+                    it.requestId, it.typeName, it.isPaid, it.fromDate, it.toDate, it.reason,
+                    it.status, it.decisionNote, it.decidedAt,
+                )
             },
         )
     }

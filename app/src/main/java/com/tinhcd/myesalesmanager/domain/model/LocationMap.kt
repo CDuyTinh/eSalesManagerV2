@@ -28,5 +28,7 @@ data class RepDay(
     /** Where the rep was last seen: the end of the path, or the last call. */
     val lastSeen: TracePoint?
         get() = path.lastOrNull()
-            ?: visits.lastOrNull { it.lat != null && it.lng != null }?.let { TracePoint(it.lat!!, it.lng!!, it.checkInAt.orEmpty()) }
+            ?: visits.lastOrNull {
+                it.lat != null && it.lng != null
+            }?.let { TracePoint(it.lat!!, it.lng!!, it.checkInAt.orEmpty()) }
 }

@@ -47,7 +47,13 @@ data class ActivitiesReportDto(
 )
 
 @Serializable
-data class SalesMemberDto(val code: String, val name: String, val orders: Int = 0, val revenue: Long = 0, val target: Long? = null)
+data class SalesMemberDto(
+    val code: String,
+    val name: String,
+    val orders: Int = 0,
+    val revenue: Long = 0,
+    val target: Long? = null,
+)
 
 @Serializable
 data class SalesCustomerDto(

@@ -31,8 +31,11 @@ class LocationMapRepository @Inject constructor(
                     path = r.path.mapNotNull { p ->
                         val lat = p.getOrNull(0)?.jsonPrimitive?.doubleOrNull
                         val lng = p.getOrNull(1)?.jsonPrimitive?.doubleOrNull
-                        if (lat == null || lng == null) null
-                        else TracePoint(lat, lng, p.getOrNull(2)?.jsonPrimitive?.contentOrNull.orEmpty())
+                        if (lat == null || lng == null) {
+                            null
+                        } else {
+                            TracePoint(lat, lng, p.getOrNull(2)?.jsonPrimitive?.contentOrNull.orEmpty())
+                        }
                     },
                     visits = r.visits.map {
                         MapVisit(it.customerCode, it.customerName, it.lat, it.lng, it.checkInAt, it.checkOutAt, it.status, it.distanceM)

@@ -50,7 +50,8 @@ class LeaveApprovalViewModelTest {
         status = ApprovalStatus.PENDING, decisionNote = null, decidedAt = null,
     )
     private val pendingPage = ApprovalPage(mapOf(ApprovalStatus.PENDING to 1), listOf(leave))
-    private val emptyPage = ApprovalPage(mapOf(ApprovalStatus.PENDING to 0, ApprovalStatus.APPROVED to 1), emptyList<LeaveApproval>())
+    private val emptyPage =
+        ApprovalPage(mapOf(ApprovalStatus.PENDING to 0, ApprovalStatus.APPROVED to 1), emptyList<LeaveApproval>())
 
     @Before
     fun setUp() = Dispatchers.setMain(dispatcher)
@@ -79,13 +80,17 @@ class LeaveApprovalViewModelTest {
 
     @Test
     fun `approving rules, reloads and says so`() = runTest(dispatcher) {
-        coEvery { repository.leaves(ApprovalStatus.PENDING) } returnsMany listOf(DataResult.Success(pendingPage), DataResult.Success(emptyPage))
+        coEvery {
+            repository.leaves(ApprovalStatus.PENDING)
+        } returnsMany listOf(DataResult.Success(pendingPage), DataResult.Success(emptyPage))
         coEvery { repository.decideLeave("l1", any()) } returns DataResult.Success(Unit)
         val vm = viewModel()
-        vm.refresh(); advanceUntilIdle()
+        vm.refresh()
+        advanceUntilIdle()
 
         vm.ask(PendingDecision("l1", approve = true, title = "Tran Van Nam nghỉ 20/11/2026"))
-        vm.confirm(note = "Đồng ý", qty = null); advanceUntilIdle()
+        vm.confirm(note = "Đồng ý", qty = null)
+        advanceUntilIdle()
 
         coVerify { repository.decideLeave("l1", match { it.approve && it.note == "Đồng ý" }) }
         val state = vm.state.value
@@ -101,7 +106,8 @@ class LeaveApprovalViewModelTest {
         val vm = viewModel()
 
         vm.ask(PendingDecision("l1", approve = false, title = "x"))
-        vm.confirm(note = "Trùng lịch", qty = null); advanceUntilIdle()
+        vm.confirm(note = "Trùng lịch", qty = null)
+        advanceUntilIdle()
 
         coVerify { repository.decideLeave("l1", match { !it.approve && it.note == "Trùng lịch" }) }
         assertEquals("Đã từ chối", vm.state.value.message)
@@ -114,7 +120,8 @@ class LeaveApprovalViewModelTest {
         val vm = viewModel()
 
         vm.ask(PendingDecision("l1", approve = true, title = "x"))
-        vm.confirm(note = "", qty = null); advanceUntilIdle()
+        vm.confirm(note = "", qty = null)
+        advanceUntilIdle()
 
         assertEquals("l1", vm.state.value.pending?.id)
         assertFalse(vm.state.value.deciding)
@@ -126,9 +133,11 @@ class LeaveApprovalViewModelTest {
         coEvery { repository.leaves(ApprovalStatus.PENDING) } returns DataResult.Success(pendingPage)
         coEvery { repository.leaves(ApprovalStatus.APPROVED) } returns DataResult.Success(emptyPage)
         val vm = viewModel()
-        vm.refresh(); advanceUntilIdle()
+        vm.refresh()
+        advanceUntilIdle()
 
-        vm.selectStatus(ApprovalStatus.APPROVED); advanceUntilIdle()
+        vm.selectStatus(ApprovalStatus.APPROVED)
+        advanceUntilIdle()
 
         coVerify { repository.leaves(ApprovalStatus.APPROVED) }
         assertEquals(ApprovalStatus.APPROVED, vm.state.value.status)

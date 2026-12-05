@@ -1,11 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.edac
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.feature.common.hint
-import com.tinhcd.myesalesmanager.feature.common.title
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -33,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -41,6 +37,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
@@ -54,6 +52,8 @@ import com.tinhcd.myesalesmanager.domain.model.EdacTraining
 import com.tinhcd.myesalesmanager.domain.model.isOpen
 import com.tinhcd.myesalesmanager.domain.repository.EdacRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.hint
+import com.tinhcd.myesalesmanager.feature.common.title
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -170,7 +170,13 @@ private fun StepCard(step: EdacStep, open: Boolean, done: Boolean, outlets: Int?
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(14.dp)) {
             Surface(
                 shape = CircleShape,
-                color = if (done) Kpi.Green.first() else if (open) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                color = if (done) {
+                    Kpi.Green.first()
+                } else if (open) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.outline
+                },
                 modifier = Modifier.size(32.dp),
             ) {
                 Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {

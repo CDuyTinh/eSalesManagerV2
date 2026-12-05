@@ -1,12 +1,12 @@
 package com.tinhcd.myesalesmanager.data.remote.service
 
 import com.tinhcd.myesalesmanager.data.remote.dto.ActivitiesReportDto
-import com.tinhcd.myesalesmanager.data.remote.dto.StaffPhotosDto
 import com.tinhcd.myesalesmanager.data.remote.dto.OrdersReportDto
 import com.tinhcd.myesalesmanager.data.remote.dto.SalesReportDto
 import com.tinhcd.myesalesmanager.data.remote.dto.SkuReportDto
-import com.tinhcd.myesalesmanager.data.remote.dto.TradeReportDto
+import com.tinhcd.myesalesmanager.data.remote.dto.StaffPhotosDto
 import com.tinhcd.myesalesmanager.data.remote.dto.TrackingReportDto
+import com.tinhcd.myesalesmanager.data.remote.dto.TradeReportDto
 import com.tinhcd.myesalesmanager.data.remote.dto.TrainingReportDto
 import com.tinhcd.myesalesmanager.data.remote.dto.WorkReportDto
 import retrofit2.Response

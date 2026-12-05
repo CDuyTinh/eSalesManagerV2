@@ -1,8 +1,6 @@
 package com.tinhcd.myesalesmanager.core.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,10 +28,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.tinhcd.myesalesmanager.R
 
 @Composable
 fun LoadingBox(modifier: Modifier = Modifier) {
@@ -90,7 +90,7 @@ fun ErrorBox(
 fun formatDong(amount: Long): String {
     val digits = amount.toString()
     val grouped = digits.reversed().chunked(3).joinToString(".").reversed()
-    return "${grouped} đ"
+    return "$grouped đ"
 }
 
 /**

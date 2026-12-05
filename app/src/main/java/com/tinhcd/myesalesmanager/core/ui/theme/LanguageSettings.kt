@@ -1,10 +1,10 @@
 package com.tinhcd.myesalesmanager.core.ui.theme
 
 import android.content.Context
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import android.content.res.Configuration
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.edit
+import com.tinhcd.myesalesmanager.R
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
 import javax.inject.Inject

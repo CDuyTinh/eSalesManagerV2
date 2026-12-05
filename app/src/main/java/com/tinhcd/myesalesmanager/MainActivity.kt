@@ -1,9 +1,7 @@
 package com.tinhcd.myesalesmanager
 
-import android.content.Intent
 import android.content.Context
-import com.tinhcd.myesalesmanager.core.ui.theme.LanguageSettings
-import com.tinhcd.myesalesmanager.push.PushRoute
+import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
@@ -16,9 +14,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,18 +27,20 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.core.ui.theme.LanguageSettings
 import com.tinhcd.myesalesmanager.core.ui.theme.MyeSalesTheme
 import com.tinhcd.myesalesmanager.core.ui.theme.ThemeSettings
 import com.tinhcd.myesalesmanager.core.ui.theme.isDark
 import com.tinhcd.myesalesmanager.domain.model.SessionState
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
+import com.tinhcd.myesalesmanager.feature.approval.LocalRejectReasons
 import com.tinhcd.myesalesmanager.navigation.AppNavHost
 import com.tinhcd.myesalesmanager.navigation.Routes
+import com.tinhcd.myesalesmanager.push.PushRoute
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
-import com.tinhcd.myesalesmanager.feature.approval.LocalRejectReasons
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first

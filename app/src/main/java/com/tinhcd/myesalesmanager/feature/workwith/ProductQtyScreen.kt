@@ -1,10 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.workwith
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.feature.common.title
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -30,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -38,6 +35,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
 import com.tinhcd.myesalesmanager.core.ui.PrimaryButton
@@ -53,6 +52,7 @@ import com.tinhcd.myesalesmanager.domain.model.VisitProduct
 import com.tinhcd.myesalesmanager.domain.model.VisitProducts
 import com.tinhcd.myesalesmanager.domain.repository.InStoreRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.title
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -103,7 +103,9 @@ class ProductQtyViewModel @Inject constructor(
     private val _state = MutableStateFlow(ProductQtyState())
     val state: StateFlow<ProductQtyState> = _state.asStateFlow()
 
-    init { load() }
+    init {
+        load()
+    }
 
     fun load() {
         viewModelScope.launch {
@@ -190,12 +192,23 @@ fun ProductQtyScreen(onBack: () -> Unit, viewModel: ProductQtyViewModel = hiltVi
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(state.done) { if (state.done) onBack() }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
     val order = viewModel.mode == QtyMode.ORDER
 
     SubScreen(
         title = viewModel.mode.title(),
-        subtitle = if (order) stringResource(R.string.mg_376) else state.data?.previousCountDate?.let { stringResource(R.string.mgt_100, formatIsoDate(it)) },
+        subtitle = if (order) {
+            stringResource(R.string.mg_376)
+        } else {
+            state.data?.previousCountDate?.let {
+                stringResource(R.string.mgt_100, formatIsoDate(it))
+            }
+        },
         onBack = onBack,
         snackbar = snackbar,
         bottomBar = {
@@ -208,8 +221,12 @@ fun ProductQtyScreen(onBack: () -> Unit, viewModel: ProductQtyViewModel = hiltVi
                                 Text(stringResource(R.string.mgt_101, formatDong(gross)), fontWeight = FontWeight.SemiBold)
                                 state.preview?.let { p ->
                                     Text(
-                                        if (p.earned.isEmpty()) stringResource(R.string.mg_377) else "KM: ${p.earned.joinToString("; ")}" +
-                                            (if (p.totalDiscount > 0) stringResource(R.string.mgt_102, formatDong(p.totalDiscount)) else ""),
+                                        if (p.earned.isEmpty()) {
+                                            stringResource(R.string.mg_377)
+                                        } else {
+                                            "KM: ${p.earned.joinToString("; ")}" +
+                                                (if (p.totalDiscount > 0) stringResource(R.string.mgt_102, formatDong(p.totalDiscount)) else "")
+                                        },
                                         style = MaterialTheme.typography.labelSmall,
                                     )
                                 }
@@ -256,7 +273,12 @@ fun ProductQtyScreen(onBack: () -> Unit, viewModel: ProductQtyViewModel = hiltVi
 }
 
 @Composable
-private fun ProductRow(p: VisitProduct, order: Boolean, qty: Map<String, String>, onQty: (String, String, String) -> Unit) {
+private fun ProductRow(
+    p: VisitProduct,
+    order: Boolean,
+    qty: Map<String, String>,
+    onQty: (String, String, String) -> Unit,
+) {
     // A unit with no price cannot be ordered in; it can still be counted in.
     val units = if (order) p.units.filter { it.price != null } else p.units
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {

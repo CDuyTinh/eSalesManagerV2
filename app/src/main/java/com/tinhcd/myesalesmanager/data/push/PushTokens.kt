@@ -1,8 +1,8 @@
 package com.tinhcd.myesalesmanager.data.push
 
 import com.google.firebase.messaging.FirebaseMessaging
-import com.tinhcd.myesalesmanager.data.remote.service.DeviceTokenDto
 import com.tinhcd.myesalesmanager.data.remote.http.orThrow
+import com.tinhcd.myesalesmanager.data.remote.service.DeviceTokenDto
 import com.tinhcd.myesalesmanager.data.remote.service.DeviceTokenService
 import kotlinx.coroutines.suspendCancellableCoroutine
 import javax.inject.Inject

@@ -1,12 +1,12 @@
 package com.tinhcd.myesalesmanager.data.remote.service
 
-import com.tinhcd.myesalesmanager.data.remote.dto.DisplayResultDto
 import com.tinhcd.myesalesmanager.data.remote.dto.ApprovalCountsDto
 import com.tinhcd.myesalesmanager.data.remote.dto.ApprovalPageDto
 import com.tinhcd.myesalesmanager.data.remote.dto.CustomerApprovalDetailDto
 import com.tinhcd.myesalesmanager.data.remote.dto.CustomerApprovalDto
 import com.tinhcd.myesalesmanager.data.remote.dto.DecisionRequestDto
 import com.tinhcd.myesalesmanager.data.remote.dto.DecisionResultDto
+import com.tinhcd.myesalesmanager.data.remote.dto.DisplayResultDto
 import com.tinhcd.myesalesmanager.data.remote.dto.LeaveApprovalDto
 import com.tinhcd.myesalesmanager.data.remote.dto.TradeApprovalDto
 import retrofit2.Response

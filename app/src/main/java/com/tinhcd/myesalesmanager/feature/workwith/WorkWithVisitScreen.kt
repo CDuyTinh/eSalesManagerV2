@@ -1,12 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.workwith
 
 import android.Manifest
-import com.tinhcd.myesalesmanager.feature.common.title
-import com.tinhcd.myesalesmanager.feature.common.label
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import androidx.compose.ui.res.stringResource
-import com.tinhcd.myesalesmanager.R
-import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -46,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -56,9 +51,12 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
+import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.location.LocationProvider
+import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
 import com.tinhcd.myesalesmanager.core.photo.PhotoStore
 import com.tinhcd.myesalesmanager.core.photo.PhotoTarget
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
@@ -69,11 +67,13 @@ import com.tinhcd.myesalesmanager.core.ui.formatDong
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.DisplayScore
 import com.tinhcd.myesalesmanager.domain.model.DisplayToScore
-import com.tinhcd.myesalesmanager.domain.model.WorkWithVisit
 import com.tinhcd.myesalesmanager.domain.model.VisitTasks
+import com.tinhcd.myesalesmanager.domain.model.WorkWithVisit
 import com.tinhcd.myesalesmanager.domain.repository.WorkWithRepository
 import com.tinhcd.myesalesmanager.feature.approval.LabeledLine
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.label
+import com.tinhcd.myesalesmanager.feature.common.title
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -202,7 +202,8 @@ class WorkWithVisitViewModel @Inject constructor(
         }
         viewModelScope.launch {
             _state.update { it.copy(saving = true) }
-            val score = DisplayScore(visitId, d.program.programId, d.program.levelId, faces, d.achieved, d.note, d.photos)
+            val score =
+                DisplayScore(visitId, d.program.programId, d.program.levelId, faces, d.achieved, d.note, d.photos)
             when (val r = repository.scoreDisplay(score)) {
                 is DataResult.Success -> {
                     _state.update { it.copy(saving = false, draft = null, message = strings(R.string.mgv_77, d.program.programCode)) }
@@ -254,7 +255,10 @@ fun WorkWithVisitScreen(
 
     LaunchedEffect(state.closed) { if (state.closed) onBack() }
     LaunchedEffect(state.message) {
-        state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() }
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
     }
 
     val visit = state.visit
@@ -330,7 +334,11 @@ fun WorkWithVisitScreen(
                     Text(if (state.checkingOut) stringResource(R.string.action_saving) else "Check-out")
                 }
             },
-            dismissButton = { TextButton(onClick = { viewModel.askCheckOut(false) }, enabled = !state.checkingOut) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = {
+                TextButton(onClick = {
+                    viewModel.askCheckOut(false)
+                }, enabled = !state.checkingOut) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
 }
@@ -345,7 +353,12 @@ private fun VisitInfo(v: WorkWithVisit) {
             }
             LabeledLine(stringResource(R.string.lbl_address), v.customerAddress)
             LabeledLine(stringResource(R.string.lbl_phone), v.customerPhone)
-            LabeledLine("Check-in", v.checkInAt?.let { formatDateTime(it) + (v.distanceM?.let { d -> stringResource(R.string.mgt_112, d) } ?: "") })
+            LabeledLine(
+                "Check-in",
+                v.checkInAt?.let {
+                    formatDateTime(it) + (v.distanceM?.let { d -> stringResource(R.string.mgt_112, d) } ?: "")
+                },
+            )
             LabeledLine("Check-out", v.checkOutAt?.let(::formatDateTime))
             LabeledLine(
                 stringResource(R.string.mg_396),
@@ -441,7 +454,9 @@ private fun ScoreDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onSave, enabled = !saving) { Text(if (saving) stringResource(R.string.action_saving) else stringResource(R.string.mg_57)) }
+            TextButton(onClick = onSave, enabled = !saving) {
+                Text(if (saving) stringResource(R.string.action_saving) else stringResource(R.string.mg_57))
+            }
         },
         dismissButton = { TextButton(onClick = onDismiss, enabled = !saving) { Text(stringResource(R.string.action_cancel)) } },
     )
@@ -463,8 +478,12 @@ private fun InStoreSteps(t: VisitTasks, open: Boolean, onOpen: (InStoreStep) -> 
             Text(stringResource(R.string.mg_408), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
             InStoreStep.entries.forEach { step ->
                 val done = when (step) {
-                    InStoreStep.STOCK -> t.stockCountedAt?.let { stringResource(R.string.mgt_118, t.stockCountLines, formatDateTime(it).takeLast(5)) }
-                    InStoreStep.ORDER -> t.orders.takeIf { it.isNotEmpty() }?.let { o -> stringResource(R.string.mgt_68, o.size, formatDong(o.sumOf { it.totalAmount })) }
+                    InStoreStep.STOCK -> t.stockCountedAt?.let {
+                        stringResource(R.string.mgt_118, t.stockCountLines, formatDateTime(it).takeLast(5))
+                    }
+                    InStoreStep.ORDER -> t.orders.takeIf {
+                        it.isNotEmpty()
+                    }?.let { o -> stringResource(R.string.mgt_68, o.size, formatDong(o.sumOf { it.totalAmount })) }
                     InStoreStep.POSM -> t.posmChecked.takeIf { it > 0 }?.let { stringResource(R.string.mgt_119, it) }
                     InStoreStep.MARKET -> t.surveysDone.takeIf { it > 0 }?.let { stringResource(R.string.mgt_120, it) }
                     InStoreStep.FEEDBACK -> if (t.feedback) stringResource(R.string.mg_409) else null
@@ -475,7 +494,9 @@ private fun InStoreSteps(t: VisitTasks, open: Boolean, onOpen: (InStoreStep) -> 
                         Text(done ?: stringResource(R.string.mg_410), style = MaterialTheme.typography.labelSmall, color = if (done != null) Kpi.Green.first() else MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     // A closed call can still be looked at; nothing more is recorded on it.
-                    TextButton(onClick = { onOpen(step) }, enabled = open) { Text(if (done != null) stringResource(R.string.mg_411) else stringResource(R.string.mg_412)) }
+                    TextButton(onClick = {
+                        onOpen(step)
+                    }, enabled = open) { Text(if (done != null) stringResource(R.string.mg_411) else stringResource(R.string.mg_412)) }
                 }
             }
             if (open && t.minMinutes > 0) {

@@ -1,9 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.workwith
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -27,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -35,6 +33,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
@@ -162,7 +162,9 @@ class CompetitorSurveyViewModel @Inject constructor(
     private val _state = MutableStateFlow(CompetitorSurveyState())
     val state: StateFlow<CompetitorSurveyState> = _state.asStateFlow()
 
-    init { load() }
+    init {
+        load()
+    }
 
     fun load() {
         viewModelScope.launch {
@@ -178,7 +180,9 @@ class CompetitorSurveyViewModel @Inject constructor(
         }
     }
 
-    fun answer(key: Triple<String, String, String>, v: String) = _state.update { it.copy(answers = it.answers + (key to v)) }
+    fun answer(key: Triple<String, String, String>, v: String) = _state.update {
+        it.copy(answers = it.answers + (key to v))
+    }
 
     fun save() {
         val s = _state.value
@@ -208,7 +212,12 @@ fun CompetitorSurveyScreen(onBack: () -> Unit, viewModel: CompetitorSurveyViewMo
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(state.done) { if (state.done) onBack() }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
 
     val survey = state.survey
     SubScreen(

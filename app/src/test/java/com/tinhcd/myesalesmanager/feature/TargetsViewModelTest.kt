@@ -3,6 +3,7 @@ package com.tinhcd.myesalesmanager.feature
 import androidx.compose.ui.text.AnnotatedString
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
+import com.tinhcd.myesalesmanager.core.ui.todayVn
 import com.tinhcd.myesalesmanager.domain.AppError
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.Position
@@ -31,12 +32,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
-import com.tinhcd.myesalesmanager.core.ui.todayVn
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TargetsViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
+
     // The screen opens on the current month, so the fixture follows the clock
     // rather than naming one that stops being current.
     private val month = todayVn().withDayOfMonth(1)

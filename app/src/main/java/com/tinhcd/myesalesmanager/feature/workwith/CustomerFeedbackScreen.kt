@@ -1,11 +1,5 @@
 package com.tinhcd.myesalesmanager.feature.workwith
 
-import androidx.compose.foundation.layout.height
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import androidx.compose.ui.res.stringResource
-import com.tinhcd.myesalesmanager.R
-import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
-import androidx.compose.foundation.layout.Row
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -13,8 +7,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
@@ -35,6 +31,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
@@ -42,8 +39,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
 import com.tinhcd.myesalesmanager.core.photo.PhotoStore
 import com.tinhcd.myesalesmanager.core.photo.PhotoTarget
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
 import com.tinhcd.myesalesmanager.core.ui.PrimaryButton
@@ -87,7 +87,9 @@ class CustomerFeedbackViewModel @Inject constructor(
 
     private var pending: PhotoTarget? = null
 
-    init { load() }
+    init {
+        load()
+    }
 
     fun load() {
         viewModelScope.launch {
@@ -159,7 +161,12 @@ fun CustomerFeedbackScreen(onBack: () -> Unit, viewModel: CustomerFeedbackViewMo
     )
     LaunchedEffect(Unit) { cameraPermission.launch() }
     LaunchedEffect(state.done) { if (state.done) onBack() }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
 
     SubScreen(title = stringResource(R.string.mg_354), onBack = onBack, snackbar = snackbar) { padding ->
         val form = state.form

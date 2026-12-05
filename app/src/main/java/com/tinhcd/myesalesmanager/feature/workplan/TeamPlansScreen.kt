@@ -1,11 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.workplan
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.feature.common.label
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
-import com.tinhcd.myesalesmanager.core.ui.theme.status
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -33,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -41,6 +37,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.MonthCalendar
 import com.tinhcd.myesalesmanager.core.ui.SkeletonList
@@ -48,9 +46,11 @@ import com.tinhcd.myesalesmanager.core.ui.SubScreen
 import com.tinhcd.myesalesmanager.core.ui.daysIn
 import com.tinhcd.myesalesmanager.core.ui.formatDay
 import com.tinhcd.myesalesmanager.core.ui.formatWindow
+import com.tinhcd.myesalesmanager.core.ui.theme.status
 import com.tinhcd.myesalesmanager.core.ui.todayVn
 import com.tinhcd.myesalesmanager.core.ui.vnDate
 import com.tinhcd.myesalesmanager.domain.DataResult
+import com.tinhcd.myesalesmanager.domain.model.ApprovalStatus
 import com.tinhcd.myesalesmanager.domain.model.TeamMember
 import com.tinhcd.myesalesmanager.domain.model.TeamWorkPlan
 import com.tinhcd.myesalesmanager.domain.model.WorkPlanStatus
@@ -61,7 +61,7 @@ import com.tinhcd.myesalesmanager.feature.approval.DecisionDialog
 import com.tinhcd.myesalesmanager.feature.approval.LabeledLine
 import com.tinhcd.myesalesmanager.feature.approval.PendingDecision
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
-import com.tinhcd.myesalesmanager.domain.model.ApprovalStatus
+import com.tinhcd.myesalesmanager.feature.common.label
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -107,9 +107,13 @@ data class TeamPlansState(
 
     /** What the list shows: everything, or in the month view the picked day's plans. */
     val shown: List<TeamWorkPlan>
-        get() = if (!calendar) items else items.filter { p ->
-            val from = vnDate(p.fromAt) ?: return@filter false
-            !day.isBefore(from) && !day.isAfter(vnDate(p.toAt) ?: from)
+        get() = if (!calendar) {
+            items
+        } else {
+            items.filter { p ->
+                val from = vnDate(p.fromAt) ?: return@filter false
+                !day.isBefore(from) && !day.isAfter(vnDate(p.toAt) ?: from)
+            }
         }
 }
 
@@ -176,7 +180,9 @@ class TeamPlansViewModel @Inject constructor(
     /** A new month opens on its first day, or today when it is this month. */
     fun showMonth(month: YearMonth) {
         val today = todayVn()
-        _state.update { it.copy(month = month, day = if (YearMonth.from(today) == month) today else month.atDay(1), items = emptyList()) }
+        _state.update {
+            it.copy(month = month, day = if (YearMonth.from(today) == month) today else month.atDay(1), items = emptyList())
+        }
         refresh()
     }
 
@@ -221,7 +227,10 @@ fun TeamPlansScreen(
         onPauseOrDispose { }
     }
     LaunchedEffect(state.message) {
-        state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() }
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
     }
 
     SubScreen(title = if (state.mine) stringResource(R.string.mg_316) else stringResource(R.string.mg_314), onBack = onBack, snackbar = snackbar) { padding ->
@@ -253,23 +262,25 @@ fun TeamPlansScreen(
                     )
                 }
             }
-            if (!state.mine) LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                contentPadding = PaddingValues(horizontal = 16.dp),
-            ) {
-                item {
-                    FilterChip(
-                        selected = state.salespersonId == null,
-                        onClick = { viewModel.selectSalesperson(null) },
-                        label = { Text(stringResource(R.string.mg_331)) },
-                    )
-                }
-                items(state.team, key = { it.id }) { m ->
-                    FilterChip(
-                        selected = state.salespersonId == m.id,
-                        onClick = { viewModel.selectSalesperson(m.id) },
-                        label = { Text(m.fullName) },
-                    )
+            if (!state.mine) {
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    contentPadding = PaddingValues(horizontal = 16.dp),
+                ) {
+                    item {
+                        FilterChip(
+                            selected = state.salespersonId == null,
+                            onClick = { viewModel.selectSalesperson(null) },
+                            label = { Text(stringResource(R.string.mg_331)) },
+                        )
+                    }
+                    items(state.team, key = { it.id }) { m ->
+                        FilterChip(
+                            selected = state.salespersonId == m.id,
+                            onClick = { viewModel.selectSalesperson(m.id) },
+                            label = { Text(m.fullName) },
+                        )
+                    }
                 }
             }
 

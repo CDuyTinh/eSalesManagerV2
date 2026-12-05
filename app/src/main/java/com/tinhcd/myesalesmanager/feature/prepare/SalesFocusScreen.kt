@@ -1,9 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.prepare
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,12 +18,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.KpiBar
@@ -64,7 +64,9 @@ class SalesFocusViewModel @Inject constructor(
     private val _state = MutableStateFlow(SalesFocusState())
     val state: StateFlow<SalesFocusState> = _state.asStateFlow()
 
-    init { refresh() }
+    init {
+        refresh()
+    }
 
     fun refresh() {
         viewModelScope.launch {
@@ -92,8 +94,14 @@ fun SalesFocusScreen(onBack: () -> Unit, viewModel: SalesFocusViewModel = hiltVi
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                item { Text(stringResource(R.string.mg_156), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold) }
-                if (f.products.isEmpty()) item { Text(stringResource(R.string.mg_157), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                item {
+                    Text(stringResource(R.string.mg_156), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                }
+                if (f.products.isEmpty()) {
+                    item {
+                        Text(stringResource(R.string.mg_157), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
                 items(f.products, key = { it.productCode + it.fromDate }) { FocusCard(it) }
 
                 item {
@@ -104,7 +112,11 @@ fun SalesFocusScreen(onBack: () -> Unit, viewModel: SalesFocusViewModel = hiltVi
                         modifier = Modifier.padding(top = 8.dp),
                     )
                 }
-                if (f.programs.isEmpty()) item { Text(stringResource(R.string.mg_159), color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                if (f.programs.isEmpty()) {
+                    item {
+                        Text(stringResource(R.string.mg_159), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
                 items(f.programs, key = { it.kind + it.code }) { p ->
                     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
                         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -139,7 +151,11 @@ private fun FocusCard(p: FocusProduct) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                stringResource(R.string.mgt_36, number.format(p.soldBaseQty)) + (p.teamTarget?.let { " / ${number.format(it)}" } ?: "") +
+                stringResource(R.string.mgt_36, number.format(p.soldBaseQty)) + (
+                    p.teamTarget?.let {
+                        " / ${number.format(it)}"
+                    } ?: ""
+                    ) +
                     stringResource(R.string.mgt_37, p.baseUom, p.outlets),
                 style = MaterialTheme.typography.bodyLarge,
             )

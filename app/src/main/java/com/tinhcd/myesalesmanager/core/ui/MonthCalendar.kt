@@ -1,8 +1,6 @@
 package com.tinhcd.myesalesmanager.core.ui
 
 import androidx.compose.foundation.background
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,10 +24,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.tinhcd.myesalesmanager.R
 import java.time.LocalDate
 import java.time.YearMonth
 
@@ -97,7 +97,14 @@ fun MonthCalendar(
 }
 
 @Composable
-private fun DayCell(day: LocalDate, count: Int, selected: Boolean, today: Boolean, markColor: Color, onClick: () -> Unit) {
+private fun DayCell(
+    day: LocalDate,
+    count: Int,
+    selected: Boolean,
+    today: Boolean,
+    markColor: Color,
+    onClick: () -> Unit,
+) {
     val shape = RoundedCornerShape(8.dp)
     Box(
         Modifier

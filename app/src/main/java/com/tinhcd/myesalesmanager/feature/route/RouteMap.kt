@@ -37,7 +37,10 @@ fun RouteMap(outlets: List<RouteOutlet>) {
     }
     DisposableEffect(Unit) {
         map.onResume()
-        onDispose { map.onPause(); map.onDetach() }
+        onDispose {
+            map.onPause()
+            map.onDetach()
+        }
     }
     // MapView paints its tiles past its own edges unless clipped.
     AndroidView(factory = { map }, modifier = Modifier.fillMaxSize().clipToBounds()) { view ->
@@ -45,24 +48,31 @@ fun RouteMap(outlets: List<RouteOutlet>) {
         val placed = outlets.filter { it.lat != null && it.lng != null }
         val points = placed.map { GeoPoint(it.lat!!, it.lng!!) }
         if (points.size >= 2) {
-            view.overlays.add(Polyline(view).apply {
-                setPoints(points)
-                outlinePaint.color = Kpi.Blue.first().toArgb()
-                outlinePaint.strokeWidth = 5f
-            })
+            view.overlays.add(
+                Polyline(view).apply {
+                    setPoints(points)
+                    outlinePaint.color = Kpi.Blue.first().toArgb()
+                    outlinePaint.strokeWidth = 5f
+                },
+            )
         }
         placed.forEachIndexed { i, o ->
-            view.overlays.add(Marker(view).apply {
-                position = points[i]
-                setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
-                title = "${i + 1}. ${o.code} – ${o.name}"
-                snippet = listOfNotNull(o.address, formatSchedule(o.weekdays, o.weeks)).joinToString(" · ")
-            })
+            view.overlays.add(
+                Marker(view).apply {
+                    position = points[i]
+                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+                    title = "${i + 1}. ${o.code} – ${o.name}"
+                    snippet = listOfNotNull(o.address, formatSchedule(o.weekdays, o.weeks)).joinToString(" · ")
+                },
+            )
         }
         if (points.isNotEmpty()) {
             view.post {
-                if (points.size == 1) view.controller.setCenter(points.first())
-                else view.zoomToBoundingBox(BoundingBox.fromGeoPointsSafe(points).increaseByScale(1.3f), false)
+                if (points.size == 1) {
+                    view.controller.setCenter(points.first())
+                } else {
+                    view.zoomToBoundingBox(BoundingBox.fromGeoPointsSafe(points).increaseByScale(1.3f), false)
+                }
             }
         }
         view.invalidate()

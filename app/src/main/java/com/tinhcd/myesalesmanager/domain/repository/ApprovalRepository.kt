@@ -6,8 +6,8 @@ import com.tinhcd.myesalesmanager.domain.model.ApprovalPage
 import com.tinhcd.myesalesmanager.domain.model.ApprovalStatus
 import com.tinhcd.myesalesmanager.domain.model.CustomerApproval
 import com.tinhcd.myesalesmanager.domain.model.CustomerApprovalDetail
-import com.tinhcd.myesalesmanager.domain.model.DisplayResult
 import com.tinhcd.myesalesmanager.domain.model.Decision
+import com.tinhcd.myesalesmanager.domain.model.DisplayResult
 import com.tinhcd.myesalesmanager.domain.model.LeaveApproval
 import com.tinhcd.myesalesmanager.domain.model.TradeApproval
 import com.tinhcd.myesalesmanager.domain.model.TradeKind

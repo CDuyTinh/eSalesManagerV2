@@ -1,10 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.edac
 
 import androidx.compose.foundation.clickable
-import com.tinhcd.myesalesmanager.feature.common.title
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -39,6 +36,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.SkeletonList
@@ -55,6 +54,7 @@ import com.tinhcd.myesalesmanager.domain.model.TeamMember
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.EdacRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.title
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -140,8 +140,18 @@ fun EdacHomeScreen(
         viewModel.refresh()
         onPauseOrDispose { }
     }
-    LaunchedEffect(state.open) { state.open?.let { onOpenTraining(it); viewModel.opened() } }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.open) {
+        state.open?.let {
+            onOpenTraining(it)
+            viewModel.opened()
+        }
+    }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
 
     SubScreen(title = stringResource(R.string.mg_67), subtitle = stringResource(R.string.mg_68), onBack = onBack, snackbar = snackbar) { padding ->
         val sessions = state.sessions
@@ -207,7 +217,9 @@ fun EdacHomeScreen(
                 }
             },
             confirmButton = {},
-            dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !state.starting) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismiss, enabled = !state.starting) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
 }

@@ -1,10 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.workplan
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.feature.common.label
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -35,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -44,6 +41,8 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
 import com.tinhcd.myesalesmanager.core.ui.SubScreen
@@ -60,6 +59,7 @@ import com.tinhcd.myesalesmanager.feature.approval.DecisionDialog
 import com.tinhcd.myesalesmanager.feature.approval.LabeledLine
 import com.tinhcd.myesalesmanager.feature.approval.PendingDecision
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.label
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -225,7 +225,10 @@ fun WorkPlanDetailScreen(
     }
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(state.message) {
-        state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() }
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
     }
 
     val plan = state.detail?.plan
@@ -258,7 +261,9 @@ fun WorkPlanDetailScreen(
                             WorkPlanStatus.DRAFT -> Button(onClick = viewModel::submitOwn, enabled = !state.busy, modifier = Modifier.weight(1f)) {
                                 Text(stringResource(R.string.mg_305))
                             }
-                            WorkPlanStatus.APPROVED -> Button(onClick = { viewModel.askOwn(complete = true) }, enabled = !state.busy, modifier = Modifier.weight(1f)) {
+                            WorkPlanStatus.APPROVED -> Button(onClick = {
+                                viewModel.askOwn(complete = true)
+                            }, enabled = !state.busy, modifier = Modifier.weight(1f)) {
                                 Text(stringResource(R.string.mg_340))
                             }
                             else -> Unit

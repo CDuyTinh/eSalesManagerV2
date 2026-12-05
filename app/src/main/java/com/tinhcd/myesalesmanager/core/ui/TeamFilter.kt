@@ -1,8 +1,6 @@
 package com.tinhcd.myesalesmanager.core.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyListState
@@ -13,7 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.domain.model.PlacePick
 import com.tinhcd.myesalesmanager.domain.model.TeamMember
 import com.tinhcd.myesalesmanager.domain.model.branchIds
@@ -66,7 +66,9 @@ fun TeamFilter(
                 selected = regionId, onPick = { onPlace(PlacePick.Region(it)) },
             )
         }
-        val areas = branches.filter { it.areaId != null && (regionId == null || it.regionId == regionId) }.distinctBy { it.areaId }
+        val areas = branches.filter {
+            it.areaId != null && (regionId == null || it.regionId == regionId)
+        }.distinctBy { it.areaId }
         if (areas.size > 1) {
             ChipRow(
                 all = stringResource(R.string.mg_10), allSelected = areaId == null,
@@ -75,7 +77,9 @@ fun TeamFilter(
                 selected = areaId, onPick = { onPlace(PlacePick.Area(it)) },
             )
         }
-        val shownBranches = branches.filter { (regionId == null || it.regionId == regionId) && (areaId == null || it.areaId == areaId) }
+        val shownBranches = branches.filter {
+            (regionId == null || it.regionId == regionId) && (areaId == null || it.areaId == areaId)
+        }
         if (shownBranches.size > 1) {
             val branchId = (place as? PlacePick.Branch)?.id
             ChipRow(

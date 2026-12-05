@@ -1,11 +1,7 @@
 package com.tinhcd.myesalesmanager.feature.workplan
 
-import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.feature.common.label
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import androidx.annotation.StringRes
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -22,11 +18,11 @@ import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
@@ -44,6 +40,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -51,6 +48,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.DatePickDialog
 import com.tinhcd.myesalesmanager.core.ui.PrimaryButton
 import com.tinhcd.myesalesmanager.core.ui.SearchBox
@@ -76,6 +75,7 @@ import com.tinhcd.myesalesmanager.domain.model.WorkObjectKind
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.WorkPlanRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.label
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -262,7 +262,9 @@ class AssignWorkPlanViewModel @Inject constructor(
     }
 
     fun setDate(d: LocalDate) = _state.update { it.copy(date = d) }
-    fun setFrom(t: LocalTime) = _state.update { it.copy(from = t, to = if (it.to.isAfter(t)) it.to else t.plusHours(1)) }
+    fun setFrom(
+        t: LocalTime,
+    ) = _state.update { it.copy(from = t, to = if (it.to.isAfter(t)) it.to else t.plusHours(1)) }
     fun setTo(t: LocalTime) = _state.update { it.copy(to = t) }
     fun setContent(v: String) = _state.update { it.copy(content = v) }
     fun setPlace(v: String) = _state.update { it.copy(place = v) }
@@ -273,7 +275,9 @@ class AssignWorkPlanViewModel @Inject constructor(
         it.copy(repeat = e, repeatUntil = if (it.repeatUntil.isAfter(it.date)) it.repeatUntil else it.date.plusDays(7))
     }
 
-    fun setRepeatUntil(d: LocalDate) = _state.update { it.copy(repeatUntil = if (d.isAfter(it.date)) d else it.date.plusDays(1)) }
+    fun setRepeatUntil(d: LocalDate) = _state.update {
+        it.copy(repeatUntil = if (d.isAfter(it.date)) d else it.date.plusDays(1))
+    }
 
     fun save() {
         val s = _state.value
@@ -319,7 +323,10 @@ fun AssignWorkPlanScreen(
 
     LaunchedEffect(state.done) { if (state.done) onDone() }
     LaunchedEffect(state.message) {
-        state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() }
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
     }
 
     SubScreen(
@@ -351,13 +358,15 @@ fun AssignWorkPlanScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            if (!state.self && state.editId == null) item {
-                Picker(
-                    label = stringResource(R.string.mg_306),
-                    value = state.rep?.let { it.pickerLabel() },
-                    options = state.team.map { it.id to it.pickerLabel() },
-                    onSelect = viewModel::selectRep,
-                )
+            if (!state.self && state.editId == null) {
+                item {
+                    Picker(
+                        label = stringResource(R.string.mg_306),
+                        value = state.rep?.let { it.pickerLabel() },
+                        options = state.team.map { it.id to it.pickerLabel() },
+                        onSelect = viewModel::selectRep,
+                    )
+                }
             }
             item {
                 Picker(
@@ -386,18 +395,22 @@ fun AssignWorkPlanScreen(
                 }
             }
             // A series only when handing work down; an own plan or a change is one task.
-            if (!state.self && state.editId == null) item {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(stringResource(R.string.mg_308), style = MaterialTheme.typography.labelLarge)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(selected = state.repeat == null, onClick = { viewModel.setRepeat(null) }, label = { Text(stringResource(R.string.mg_88)) })
-                        RepeatEvery.entries.forEach { e ->
-                            FilterChip(selected = state.repeat == e, onClick = { viewModel.setRepeat(e) }, label = { Text(e.label()) })
+            if (!state.self && state.editId == null) {
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(stringResource(R.string.mg_308), style = MaterialTheme.typography.labelLarge)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FilterChip(selected = state.repeat == null, onClick = {
+                                viewModel.setRepeat(null)
+                            }, label = { Text(stringResource(R.string.mg_88)) })
+                            RepeatEvery.entries.forEach { e ->
+                                FilterChip(selected = state.repeat == e, onClick = { viewModel.setRepeat(e) }, label = { Text(e.label()) })
+                            }
                         }
-                    }
-                    if (state.repeat != null) {
-                        OutlinedButton(onClick = { picking = "until" }, modifier = Modifier.fillMaxWidth()) {
-                            Text(stringResource(R.string.mgt_85, formatDay(state.repeatUntil)))
+                        if (state.repeat != null) {
+                            OutlinedButton(onClick = { picking = "until" }, modifier = Modifier.fillMaxWidth()) {
+                                Text(stringResource(R.string.mgt_85, formatDay(state.repeatUntil)))
+                            }
                         }
                     }
                 }
@@ -484,7 +497,10 @@ fun AssignWorkPlanScreen(
         }
         "until" -> DatePickDialog(
             initial = state.repeatUntil,
-            onPick = { viewModel.setRepeatUntil(it); picking = null },
+            onPick = {
+                viewModel.setRepeatUntil(it)
+                picking = null
+            },
             onDismiss = { picking = null },
         )
         "from", "to" -> {
@@ -526,7 +542,10 @@ private fun Picker(
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             options.forEach { (id, text) ->
-                DropdownMenuItem(text = { Text(text) }, onClick = { onSelect(id); expanded = false })
+                DropdownMenuItem(text = { Text(text) }, onClick = {
+                    onSelect(id)
+                    expanded = false
+                })
             }
         }
     }

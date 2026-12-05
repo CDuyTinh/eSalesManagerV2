@@ -1,11 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.workwith
 
 import android.Manifest
-import com.tinhcd.myesalesmanager.feature.common.label
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import androidx.compose.ui.res.stringResource
-import com.tinhcd.myesalesmanager.R
-import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -32,6 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -39,7 +35,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.location.LocationProvider
+import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.SkeletonList
@@ -57,6 +56,7 @@ import com.tinhcd.myesalesmanager.domain.model.WorkWithStop
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.WorkWithRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.label
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -178,10 +178,16 @@ fun WorkWithRouteScreen(
         onPauseOrDispose { }
     }
     LaunchedEffect(state.openVisit) {
-        state.openVisit?.let { onOpenVisit(it); viewModel.openHandled() }
+        state.openVisit?.let {
+            onOpenVisit(it)
+            viewModel.openHandled()
+        }
     }
     LaunchedEffect(state.message) {
-        state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() }
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
     }
 
     SubScreen(
@@ -232,7 +238,11 @@ fun WorkWithRouteScreen(
                     Text(if (state.checkingIn) stringResource(R.string.mg_386) else "Check-in")
                 }
             },
-            dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !state.checkingIn) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismiss, enabled = !state.checkingIn) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            },
         )
     }
 }
@@ -245,7 +255,9 @@ private fun StopCard(stop: WorkWithStop, onClick: () -> Unit) {
                 Text("${stop.code} – ${stop.name}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 if (!stop.planned) StatusPill(stringResource(R.string.mg_223), Kpi.Orange.first())
             }
-            stop.address?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            stop.address?.let {
+                Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 val rep = stop.repStatus
                 StatusPill("NV: ${rep?.label() ?: stringResource(R.string.mg_387)}", if (rep == null) Kpi.Slate.first() else Kpi.Blue.first())

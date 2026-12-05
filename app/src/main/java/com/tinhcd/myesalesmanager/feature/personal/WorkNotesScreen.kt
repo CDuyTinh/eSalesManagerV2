@@ -1,9 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.personal
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,12 +36,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.DatePickDialog
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
@@ -89,7 +89,9 @@ class WorkNotesViewModel @Inject constructor(
     private val _state = MutableStateFlow(WorkNotesState())
     val state: StateFlow<WorkNotesState> = _state.asStateFlow()
 
-    init { refresh() }
+    init {
+        refresh()
+    }
 
     fun refresh() {
         viewModelScope.launch {
@@ -151,7 +153,12 @@ class WorkNotesViewModel @Inject constructor(
 fun WorkNotesScreen(onBack: () -> Unit, viewModel: WorkNotesViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
 
     SubScreen(title = stringResource(R.string.personal_notes), onBack = onBack, snackbar = snackbar) { padding ->
         val notes = state.notes
@@ -166,8 +173,16 @@ fun WorkNotesScreen(onBack: () -> Unit, viewModel: WorkNotesViewModel = hiltView
                 ) {
                     item {
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            item { FilterChip(!state.showDone, { viewModel.showDone(false) }, { Text(stringResource(R.string.mgt_29, notes.count { !it.done })) }) }
-                            item { FilterChip(state.showDone, { viewModel.showDone(true) }, { Text(stringResource(R.string.mgt_30, notes.count { it.done })) }) }
+                            item {
+                                FilterChip(!state.showDone, {
+                                    viewModel.showDone(false)
+                                }, { Text(stringResource(R.string.mgt_29, notes.count { !it.done })) })
+                            }
+                            item {
+                                FilterChip(state.showDone, {
+                                    viewModel.showDone(true)
+                                }, { Text(stringResource(R.string.mgt_30, notes.count { it.done })) })
+                            }
                         }
                     }
                     if (shown.isEmpty()) {
@@ -196,11 +211,19 @@ fun WorkNotesScreen(onBack: () -> Unit, viewModel: WorkNotesViewModel = hiltView
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(n.title, fontWeight = FontWeight.SemiBold)
-                    OutlinedTextField(result, { result = it }, label = { Text(stringResource(R.string.mg_76)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(result, {
+                        result = it
+                    }, label = { Text(stringResource(R.string.mg_76)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
                 }
             },
-            confirmButton = { TextButton(onClick = { viewModel.complete(result) }, enabled = !state.saving) { Text(stringResource(R.string.mg_57)) } },
-            dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !state.saving) { Text(stringResource(R.string.action_cancel)) } },
+            confirmButton = {
+                TextButton(onClick = {
+                    viewModel.complete(result)
+                }, enabled = !state.saving) { Text(stringResource(R.string.mg_57)) }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismiss, enabled = !state.saving) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
     state.deleting?.let { n ->
@@ -208,8 +231,12 @@ fun WorkNotesScreen(onBack: () -> Unit, viewModel: WorkNotesViewModel = hiltView
             onDismissRequest = viewModel::dismiss,
             title = { Text(stringResource(R.string.mg_138)) },
             text = { Text(stringResource(R.string.note_delete_confirm, n.title)) },
-            confirmButton = { TextButton(onClick = viewModel::delete, enabled = !state.saving) { Text(stringResource(R.string.mg_139)) } },
-            dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !state.saving) { Text(stringResource(R.string.action_cancel)) } },
+            confirmButton = {
+                TextButton(onClick = viewModel::delete, enabled = !state.saving) { Text(stringResource(R.string.mg_139)) }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismiss, enabled = !state.saving) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
 }
@@ -227,10 +254,16 @@ private fun NoteCard(n: WorkNote, onComplete: () -> Unit, onDelete: () -> Unit) 
                 }
                 if (n.done) {
                     Text(stringResource(R.string.mgt_32, n.result.orEmpty()), style = MaterialTheme.typography.labelSmall)
-                    n.doneAt?.let { Text(stringResource(R.string.mgt_33, formatDateTime(it)), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    n.doneAt?.let {
+                        Text(stringResource(R.string.mgt_33, formatDateTime(it)), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
-            if (!n.done) IconButton(onClick = onComplete) { Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.mg_137), tint = Kpi.Green.first()) }
+            if (!n.done) {
+                IconButton(onClick = onComplete) {
+                    Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.mg_137), tint = Kpi.Green.first())
+                }
+            }
             IconButton(onClick = onDelete) { Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.mg_139)) }
         }
     }
@@ -244,15 +277,33 @@ private fun NoteDialog(d: NoteDraft, saving: Boolean, viewModel: WorkNotesViewMo
         title = { Text(stringResource(R.string.mg_136)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                OutlinedTextField(d.title, { v -> viewModel.edit { it.copy(title = v) } }, label = { Text(stringResource(R.string.tab_tasks)) }, modifier = Modifier.fillMaxWidth())
-                OutlinedTextField(d.body, { v -> viewModel.edit { it.copy(body = v) } }, label = { Text(stringResource(R.string.mg_140)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(d.title, { v ->
+                    viewModel.edit {
+                        it.copy(title = v)
+                    }
+                }, label = { Text(stringResource(R.string.tab_tasks)) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(d.body, { v ->
+                    viewModel.edit {
+                        it.copy(body = v)
+                    }
+                }, label = { Text(stringResource(R.string.mg_140)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
                 OutlinedButton(onClick = { picking = true }) {
-                    Text(d.dueOn?.let { stringResource(R.string.mgt_31, formatIsoDate(it.toString())) } ?: stringResource(R.string.note_pick_due))
+                    Text(
+                        d.dueOn?.let {
+                            stringResource(R.string.mgt_31, formatIsoDate(it.toString()))
+                        } ?: stringResource(R.string.note_pick_due),
+                    )
                 }
             }
         },
-        confirmButton = { TextButton(onClick = viewModel::add, enabled = !saving) { Text(if (saving) stringResource(R.string.action_saving) else stringResource(R.string.mg_57)) } },
-        dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !saving) { Text(stringResource(R.string.action_cancel)) } },
+        confirmButton = {
+            TextButton(onClick = viewModel::add, enabled = !saving) {
+                Text(if (saving) stringResource(R.string.action_saving) else stringResource(R.string.mg_57))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = viewModel::dismiss, enabled = !saving) { Text(stringResource(R.string.action_cancel)) }
+        },
     )
     if (picking) DatePickDialog(d.dueOn ?: todayVn(), { v -> viewModel.edit { it.copy(dueOn = v) } }) { picking = false }
 }

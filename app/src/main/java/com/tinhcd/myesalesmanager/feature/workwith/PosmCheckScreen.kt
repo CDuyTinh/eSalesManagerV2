@@ -1,11 +1,5 @@
 package com.tinhcd.myesalesmanager.feature.workwith
 
-import androidx.compose.foundation.layout.height
-import com.tinhcd.myesalesmanager.feature.common.label
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import androidx.compose.ui.res.stringResource
-import com.tinhcd.myesalesmanager.R
-import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,6 +9,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -39,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -48,8 +44,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
 import com.tinhcd.myesalesmanager.core.photo.PhotoStore
 import com.tinhcd.myesalesmanager.core.photo.PhotoTarget
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
@@ -62,6 +61,7 @@ import com.tinhcd.myesalesmanager.domain.model.PosmCondition
 import com.tinhcd.myesalesmanager.domain.model.PosmPlaced
 import com.tinhcd.myesalesmanager.domain.repository.InStoreRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.label
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -103,7 +103,9 @@ class PosmCheckViewModel @Inject constructor(
 
     private var pending: PhotoTarget? = null
 
-    init { load() }
+    init {
+        load()
+    }
 
     fun load() {
         viewModelScope.launch {
@@ -115,7 +117,10 @@ class PosmCheckViewModel @Inject constructor(
     }
 
     fun open(item: PosmPlaced) = _state.update { it.copy(draft = PosmDraft(item)) }
-    fun close() = _state.update { s -> s.draft?.photos?.forEach(photos::delete); s.copy(draft = null) }
+    fun close() = _state.update { s ->
+        s.draft?.photos?.forEach(photos::delete)
+        s.copy(draft = null)
+    }
     fun edit(change: (PosmDraft) -> PosmDraft) = _state.update { s -> s.copy(draft = s.draft?.let(change)) }
 
     fun newShot(): PhotoTarget = photos.newTarget().also { pending = it }
@@ -170,11 +175,18 @@ fun PosmCheckScreen(onBack: () -> Unit, viewModel: PosmCheckViewModel = hiltView
         stringResource(R.string.permission_rationale_camera),
     )
     LaunchedEffect(Unit) { cameraPermission.launch() }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
 
     val draft = state.draft
     SubScreen(
-        title = draft?.let { stringResource(R.string.mgt_96, it.item.itemName) } ?: stringResource(R.string.enum_in_store_step_posm_title),
+        title = draft?.let {
+            stringResource(R.string.mgt_96, it.item.itemName)
+        } ?: stringResource(R.string.enum_in_store_step_posm_title),
         onBack = if (draft != null) viewModel::close else onBack,
         snackbar = snackbar,
     ) { padding ->
@@ -192,10 +204,16 @@ fun PosmCheckScreen(onBack: () -> Unit, viewModel: PosmCheckViewModel = hiltView
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PosmCondition.entries.forEach { c ->
-                        FilterChip(selected = draft.condition == c, onClick = { viewModel.edit { it.copy(condition = c) } }, label = { Text(c.label()) })
+                        FilterChip(selected = draft.condition == c, onClick = {
+                            viewModel.edit { it.copy(condition = c) }
+                        }, label = { Text(c.label()) })
                     }
                 }
-                OutlinedTextField(draft.remark, { v -> viewModel.edit { it.copy(remark = v) } }, label = { Text(stringResource(R.string.mg_89)) }, modifier = Modifier.fillMaxWidth())
+                OutlinedTextField(draft.remark, { v ->
+                    viewModel.edit {
+                        it.copy(remark = v)
+                    }
+                }, label = { Text(stringResource(R.string.mg_89)) }, modifier = Modifier.fillMaxWidth())
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(draft.photos) { path ->
                         AsyncImage(
@@ -223,7 +241,9 @@ fun PosmCheckScreen(onBack: () -> Unit, viewModel: PosmCheckViewModel = hiltView
             ) {
                 if (items.isEmpty()) item { Text(stringResource(R.string.mg_371), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 items(items, key = { it.programId + it.itemId }) { i ->
-                    Card(onClick = { viewModel.open(i) }, modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
+                    Card(onClick = {
+                        viewModel.open(i)
+                    }, modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
                         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(i.itemName, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)

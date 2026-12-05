@@ -1,10 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.report
 
 import android.content.Context
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
-import android.graphics.Color as AndroidColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,6 +34,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -45,6 +42,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
@@ -55,8 +54,8 @@ import com.tinhcd.myesalesmanager.core.ui.formatDay
 import com.tinhcd.myesalesmanager.core.ui.todayVn
 import com.tinhcd.myesalesmanager.data.repository.LocationMapRepository
 import com.tinhcd.myesalesmanager.domain.DataResult
-import com.tinhcd.myesalesmanager.domain.model.RepDay
 import com.tinhcd.myesalesmanager.domain.model.PlacePick
+import com.tinhcd.myesalesmanager.domain.model.RepDay
 import com.tinhcd.myesalesmanager.domain.model.TeamMember
 import com.tinhcd.myesalesmanager.domain.model.branchIds
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
@@ -76,6 +75,7 @@ import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.Polyline
 import java.time.LocalDate
 import javax.inject.Inject
+import android.graphics.Color as AndroidColor
 
 data class MapReportState(
     val date: LocalDate = todayVn(),
@@ -152,15 +152,25 @@ fun MapReportScreen(onBack: () -> Unit, viewModel: MapReportViewModel = hiltView
     // A supervisor picked shows their reps and their own day.
     val shownReps = state.supervisorId?.let { sv -> state.team.filter { it.supervisorId == sv }.map { it.id }.toSet() + sv }
     val everyone = state.team + state.supervisors
-    val inPlace = state.place.branchIds(everyone)?.toSet()?.let { b -> everyone.filter { it.branch?.id in b }.map { it.id }.toSet() }
-    val days = state.days?.filter { (shownReps == null || it.rep.id in shownReps) && (inPlace == null || it.rep.id in inPlace) }
+    val inPlace = state.place.branchIds(everyone)?.toSet()?.let { b ->
+        everyone.filter {
+            it.branch?.id in b
+        }.map { it.id }.toSet()
+    }
+    val days = state.days?.filter {
+        (shownReps == null || it.rep.id in shownReps) && (inPlace == null || it.rep.id in inPlace)
+    }
 
     SubScreen(title = stringResource(R.string.mg_170), onBack = onBack) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
-                IconButton(onClick = { viewModel.shiftDay(-1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(R.string.mg_171)) }
+                IconButton(onClick = {
+                    viewModel.shiftDay(-1)
+                }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(R.string.mg_171)) }
                 Text(formatDay(state.date), fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                IconButton(onClick = { viewModel.shiftDay(1) }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.mg_172)) }
+                IconButton(onClick = {
+                    viewModel.shiftDay(1)
+                }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.mg_172)) }
             }
             TeamFilter(
                 supervisors = state.supervisors,
@@ -223,7 +233,10 @@ private fun OsmMap(days: List<RepDay>, colours: Map<String, Color>) {
     val map = remember { newMapView(context) }
     DisposableEffect(Unit) {
         map.onResume()
-        onDispose { map.onPause(); map.onDetach() }
+        onDispose {
+            map.onPause()
+            map.onDetach()
+        }
     }
     // MapView paints its tiles past its own edges unless clipped.
     AndroidView(factory = { map }, modifier = Modifier.fillMaxSize().clipToBounds()) { view ->
@@ -232,37 +245,45 @@ private fun OsmMap(days: List<RepDay>, colours: Map<String, Color>) {
         days.forEach { d ->
             val colour = colours.getValue(d.rep.id).toArgb()
             if (d.path.size >= 2) {
-                view.overlays.add(Polyline(view).apply {
-                    setPoints(d.path.map { GeoPoint(it.lat, it.lng) })
-                    outlinePaint.color = colour
-                    outlinePaint.strokeWidth = 6f
-                    title = d.rep.name
-                })
+                view.overlays.add(
+                    Polyline(view).apply {
+                        setPoints(d.path.map { GeoPoint(it.lat, it.lng) })
+                        outlinePaint.color = colour
+                        outlinePaint.strokeWidth = 6f
+                        title = d.rep.name
+                    },
+                )
             }
             d.visits.forEachIndexed { i, v ->
                 if (v.lat == null || v.lng == null) return@forEachIndexed
                 val at = GeoPoint(v.lat, v.lng)
-                view.overlays.add(Marker(view).apply {
-                    position = at
-                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
-                    title = "${i + 1}. ${v.customerCode} – ${v.customerName}"
-                    snippet = listOfNotNull(
-                        d.rep.name,
-                        v.checkInAt?.let { view.context.getString(R.string.mgt_43, formatDateTime(it).takeLast(5)) },
-                        v.checkOutAt?.let { view.context.getString(R.string.clock_out_at, formatDateTime(it).takeLast(5)) },
-                    ).joinToString(" · ")
-                })
+                view.overlays.add(
+                    Marker(view).apply {
+                        position = at
+                        setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+                        title = "${i + 1}. ${v.customerCode} – ${v.customerName}"
+                        snippet = listOfNotNull(
+                            d.rep.name,
+                            v.checkInAt?.let { view.context.getString(R.string.mgt_43, formatDateTime(it).takeLast(5)) },
+                            v.checkOutAt?.let { view.context.getString(R.string.clock_out_at, formatDateTime(it).takeLast(5)) },
+                        ).joinToString(" · ")
+                    },
+                )
                 all += at
             }
             d.lastSeen?.let { last ->
-                view.overlays.add(Marker(view).apply {
-                    position = GeoPoint(last.lat, last.lng)
-                    setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
-                    icon = android.graphics.drawable.ShapeDrawable(android.graphics.drawable.shapes.OvalShape()).apply {
-                        intrinsicWidth = 36; intrinsicHeight = 36; paint.color = colour
-                    }
-                    title = view.context.getString(R.string.map_last_seen, d.rep.name)
-                })
+                view.overlays.add(
+                    Marker(view).apply {
+                        position = GeoPoint(last.lat, last.lng)
+                        setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
+                        icon = android.graphics.drawable.ShapeDrawable(android.graphics.drawable.shapes.OvalShape()).apply {
+                            intrinsicWidth = 36
+                            intrinsicHeight = 36
+                            paint.color = colour
+                        }
+                        title = view.context.getString(R.string.map_last_seen, d.rep.name)
+                    },
+                )
             }
             all += d.path.map { GeoPoint(it.lat, it.lng) }
         }

@@ -6,9 +6,9 @@ import com.tinhcd.myesalesmanager.data.remote.http.orThrow
 import com.tinhcd.myesalesmanager.data.remote.service.DashboardService
 import com.tinhcd.myesalesmanager.domain.AppError
 import com.tinhcd.myesalesmanager.domain.DataResult
-import com.tinhcd.myesalesmanager.domain.model.ProductTarget
 import com.tinhcd.myesalesmanager.domain.model.ChartRange
 import com.tinhcd.myesalesmanager.domain.model.MemberFigures
+import com.tinhcd.myesalesmanager.domain.model.ProductTarget
 import com.tinhcd.myesalesmanager.domain.model.SalesPoint
 import com.tinhcd.myesalesmanager.domain.model.TeamDashboard
 import com.tinhcd.myesalesmanager.domain.model.TeamMonth

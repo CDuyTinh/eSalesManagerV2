@@ -1,51 +1,41 @@
 package com.tinhcd.myesalesmanager.feature.shell
 
-import com.tinhcd.myesalesmanager.core.ui.UpdateDialog
-import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.annotation.StringRes
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
-import com.tinhcd.myesalesmanager.BuildConfig
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.EditNote
-import androidx.compose.material.icons.filled.EventBusy
-import androidx.compose.material.icons.filled.AccessTime
-import com.tinhcd.myesalesmanager.core.ui.tileColor
-import com.tinhcd.myesalesmanager.core.ui.MenuIcon
-import androidx.compose.foundation.lazy.itemsIndexed
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
-import androidx.compose.material3.IconButton
-import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.tinhcd.myesalesmanager.feature.personal.PersonalTarget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Assignment
+import androidx.compose.material.icons.automirrored.filled.FactCheck
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Dashboard
-import androidx.compose.material.icons.automirrored.filled.FactCheck
+import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.EventBusy
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MoreHoriz
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -57,29 +47,39 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tinhcd.myesalesmanager.BuildConfig
+import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.location.TrackingService
+import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.HeaderShape
+import com.tinhcd.myesalesmanager.core.ui.MenuIcon
 import com.tinhcd.myesalesmanager.core.ui.SkeletonDashboard
+import com.tinhcd.myesalesmanager.core.ui.UpdateDialog
 import com.tinhcd.myesalesmanager.core.ui.theme.brand
+import com.tinhcd.myesalesmanager.core.ui.tileColor
 import com.tinhcd.myesalesmanager.domain.model.Manager
+import com.tinhcd.myesalesmanager.domain.model.ReportKind
 import com.tinhcd.myesalesmanager.domain.model.TeamMember
-import com.tinhcd.myesalesmanager.feature.common.label
 import com.tinhcd.myesalesmanager.feature.approval.ApprovalMenu
 import com.tinhcd.myesalesmanager.feature.approval.ApprovalTarget
+import com.tinhcd.myesalesmanager.feature.common.label
 import com.tinhcd.myesalesmanager.feature.dashboard.DashboardTab
-import com.tinhcd.myesalesmanager.domain.model.ReportKind
+import com.tinhcd.myesalesmanager.feature.personal.PersonalTarget
 import com.tinhcd.myesalesmanager.feature.report.ReportsMenu
 import com.tinhcd.myesalesmanager.feature.workplan.TaskTarget
 import com.tinhcd.myesalesmanager.feature.workplan.TasksMenu
@@ -277,7 +277,6 @@ private fun OtherTab(team: List<TeamMember>, onOpen: (PersonalTarget) -> Unit, o
         }
     }
 }
-
 
 private fun PersonalTarget.icon(): ImageVector = when (this) {
     PersonalTarget.WORK_DAY -> Icons.Default.AccessTime

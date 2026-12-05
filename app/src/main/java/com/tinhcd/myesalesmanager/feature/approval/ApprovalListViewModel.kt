@@ -1,9 +1,9 @@
 package com.tinhcd.myesalesmanager.feature.approval
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import androidx.lifecycle.viewModelScope
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.ApprovalPage
 import com.tinhcd.myesalesmanager.domain.model.ApprovalStatus
@@ -34,7 +34,6 @@ data class ApprovalListState<T>(
 abstract class ApprovalListViewModel<T> : ViewModel() {
     /** For error messages in the app's language; each list hands its own in. */
     protected abstract val strings: AppStrings
-
 
     private val _state = MutableStateFlow(ApprovalListState<T>())
     val state: StateFlow<ApprovalListState<T>> = _state.asStateFlow()

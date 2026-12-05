@@ -1,10 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.edac
 
 import android.Manifest
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import androidx.compose.ui.res.stringResource
-import com.tinhcd.myesalesmanager.R
-import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -37,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -45,8 +42,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
 import com.tinhcd.myesalesmanager.core.photo.PhotoStore
 import com.tinhcd.myesalesmanager.core.photo.PhotoTarget
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.PrimaryButton
 import com.tinhcd.myesalesmanager.core.ui.SubScreen
 import com.tinhcd.myesalesmanager.domain.DataResult
@@ -89,7 +89,10 @@ class EdacFinishViewModel @Inject constructor(
     fun setResult(v: String) = _state.update { it.copy(result = v) }
 
     fun newShot(supervisor: Boolean): PhotoTarget =
-        photos.newTarget().also { pending = it; pendingIsSupervisor = supervisor }
+        photos.newTarget().also {
+            pending = it
+            pendingIsSupervisor = supervisor
+        }
 
     /** A new shot replaces the earlier one of the same person. */
     fun onShot(saved: Boolean) {
@@ -152,7 +155,12 @@ fun EdacFinishScreen(
     )
     LaunchedEffect(Unit) { cameraPermission.launch() }
     LaunchedEffect(state.done) { if (state.done) onDone() }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
 
     SubScreen(
         title = stringResource(R.string.mg_60),
@@ -193,7 +201,7 @@ fun EdacFinishScreen(
 }
 
 @Composable
-private fun PhotoSlot(label: String, path: String?, modifier: Modifier, onShoot: () -> Unit) {
+private fun PhotoSlot(label: String, path: String?, modifier: Modifier = Modifier, onShoot: () -> Unit) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(label, fontWeight = FontWeight.SemiBold)
         Box(

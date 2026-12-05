@@ -14,13 +14,13 @@ import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.DisplayScore
 import com.tinhcd.myesalesmanager.domain.model.DisplayToScore
 import com.tinhcd.myesalesmanager.domain.model.GeoPoint
+import com.tinhcd.myesalesmanager.domain.model.OrderBrief
 import com.tinhcd.myesalesmanager.domain.model.StaffBrief
 import com.tinhcd.myesalesmanager.domain.model.VisitStatus
+import com.tinhcd.myesalesmanager.domain.model.VisitTasks
 import com.tinhcd.myesalesmanager.domain.model.WorkWithRoute
 import com.tinhcd.myesalesmanager.domain.model.WorkWithStop
 import com.tinhcd.myesalesmanager.domain.model.WorkWithVisit
-import com.tinhcd.myesalesmanager.domain.model.VisitTasks
-import com.tinhcd.myesalesmanager.domain.model.OrderBrief
 import com.tinhcd.myesalesmanager.domain.repository.WorkWithRepository
 import java.util.UUID
 import javax.inject.Inject

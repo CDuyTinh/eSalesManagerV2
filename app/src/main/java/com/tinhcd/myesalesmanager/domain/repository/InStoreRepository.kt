@@ -41,5 +41,10 @@ interface InStoreRepository {
     suspend fun feedbackForm(visitId: String): DataResult<FeedbackForm>
 
     /** Uploads the photos, then files the feedback; filing again replaces it. */
-    suspend fun submitFeedback(visitId: String, topicId: String?, note: String, photoPaths: List<String>): DataResult<Unit>
+    suspend fun submitFeedback(
+        visitId: String,
+        topicId: String?,
+        note: String,
+        photoPaths: List<String>,
+    ): DataResult<Unit>
 }

@@ -31,10 +31,14 @@ class TeamTest {
     private fun member(id: String, branch: BranchPlace?) =
         TeamMember(id, id, id, Position.SR, phone = null, branchId = branch?.id, branch = branch)
 
-    private val mienDong = BranchPlace("b1", "NPP Mien Dong", areaId = "a1", areaName = "Đông Nam Bộ", regionId = "r1", regionName = "Miền Nam")
-    private val dongNai = BranchPlace("b2", "NPP Dong Nai", areaId = "a1", areaName = "Đông Nam Bộ", regionId = "r1", regionName = "Miền Nam")
-    private val haNoi = BranchPlace("b3", "NPP Ha Noi", areaId = "a2", areaName = "Hà Nội", regionId = "r2", regionName = "Miền Bắc")
-    private val team = listOf(member("1", mienDong), member("2", mienDong), member("3", dongNai), member("4", haNoi), member("5", null))
+    private val mienDong =
+        BranchPlace("b1", "NPP Mien Dong", areaId = "a1", areaName = "Đông Nam Bộ", regionId = "r1", regionName = "Miền Nam")
+    private val dongNai =
+        BranchPlace("b2", "NPP Dong Nai", areaId = "a1", areaName = "Đông Nam Bộ", regionId = "r1", regionName = "Miền Nam")
+    private val haNoi =
+        BranchPlace("b3", "NPP Ha Noi", areaId = "a2", areaName = "Hà Nội", regionId = "r2", regionName = "Miền Bắc")
+    private val team =
+        listOf(member("1", mienDong), member("2", mienDong), member("3", dongNai), member("4", haNoi), member("5", null))
 
     @Test
     fun `no place picked means no branch filter`() {

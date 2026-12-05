@@ -1,9 +1,9 @@
 package com.tinhcd.myesalesmanager.data.remote.service
 
+import com.tinhcd.myesalesmanager.data.remote.dto.StaffBriefDto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
-import com.tinhcd.myesalesmanager.data.remote.dto.StaffBriefDto
 import retrofit2.Response
 import retrofit2.http.GET
 import retrofit2.http.Query

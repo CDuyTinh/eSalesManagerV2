@@ -1,9 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.personal
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -37,12 +34,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.DatePickDialog
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
@@ -90,7 +90,9 @@ class MyLeaveViewModel @Inject constructor(
     private val _state = MutableStateFlow(MyLeaveState())
     val state: StateFlow<MyLeaveState> = _state.asStateFlow()
 
-    init { refresh() }
+    init {
+        refresh()
+    }
 
     fun refresh() {
         viewModelScope.launch {
@@ -147,7 +149,12 @@ class MyLeaveViewModel @Inject constructor(
 fun MyLeaveScreen(onBack: () -> Unit, viewModel: MyLeaveViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
 
     SubScreen(title = stringResource(R.string.personal_leave), onBack = onBack, snackbar = snackbar) { padding ->
         val board = state.board
@@ -189,8 +196,12 @@ fun MyLeaveScreen(onBack: () -> Unit, viewModel: MyLeaveViewModel = hiltViewMode
             onDismissRequest = viewModel::dismiss,
             title = { Text(stringResource(R.string.mg_100)) },
             text = { Text(stringResource(R.string.mgt_24, l.typeName, formatIsoDate(l.fromDate), formatIsoDate(l.toDate))) },
-            confirmButton = { TextButton(onClick = viewModel::withdraw, enabled = !state.saving) { Text(stringResource(R.string.mg_100)) } },
-            dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !state.saving) { Text(stringResource(R.string.action_cancel)) } },
+            confirmButton = {
+                TextButton(onClick = viewModel::withdraw, enabled = !state.saving) { Text(stringResource(R.string.mg_100)) }
+            },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismiss, enabled = !state.saving) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
 }
@@ -210,10 +221,14 @@ private fun LeaveCard(l: MyLeave, onWithdraw: () -> Unit) {
                 }
                 StatusPill(label, color)
             }
-            Text("${formatIsoDate(l.fromDate)} – ${formatIsoDate(l.toDate)} · ${if (l.isPaid) stringResource(R.string.mg_102) else stringResource(R.string.mg_103)}",
-                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                "${formatIsoDate(l.fromDate)} – ${formatIsoDate(l.toDate)} · ${if (l.isPaid) stringResource(R.string.mg_102) else stringResource(R.string.mg_103)}",
+                style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             if (l.reason.isNotBlank()) Text(l.reason, style = MaterialTheme.typography.bodyLarge)
-            l.decisionNote?.let { Text(stringResource(R.string.appr_decision_note, it), style = MaterialTheme.typography.labelSmall) }
+            l.decisionNote?.let {
+                Text(stringResource(R.string.appr_decision_note, it), style = MaterialTheme.typography.labelSmall)
+            }
             if (l.status == "pending") OutlinedButton(onClick = onWithdraw) { Text(stringResource(R.string.mg_100)) }
         }
     }
@@ -230,12 +245,18 @@ private fun LeaveDialog(d: LeaveDraft, board: LeaveBoard, saving: Boolean, viewM
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     board.types.forEach { t ->
-                        FilterChip(selected = d.typeId == t.id, onClick = { viewModel.edit { it.copy(typeId = t.id) } }, label = { Text(t.name) })
+                        FilterChip(selected = d.typeId == t.id, onClick = {
+                            viewModel.edit { it.copy(typeId = t.id) }
+                        }, label = { Text(t.name) })
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { picking = "from" }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.mgt_25, formatIsoDate(d.from.toString()))) }
-                    OutlinedButton(onClick = { picking = "to" }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.mgt_26, formatIsoDate(d.to.toString()))) }
+                    OutlinedButton(onClick = {
+                        picking = "from"
+                    }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.mgt_25, formatIsoDate(d.from.toString()))) }
+                    OutlinedButton(onClick = {
+                        picking = "to"
+                    }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.mgt_26, formatIsoDate(d.to.toString()))) }
                 }
                 OutlinedTextField(
                     value = d.reason,
@@ -246,11 +267,21 @@ private fun LeaveDialog(d: LeaveDraft, board: LeaveBoard, saving: Boolean, viewM
                 )
             }
         },
-        confirmButton = { TextButton(onClick = viewModel::submit, enabled = !saving) { Text(if (saving) stringResource(R.string.mg_105) else stringResource(R.string.mg_106)) } },
-        dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !saving) { Text(stringResource(R.string.action_cancel)) } },
+        confirmButton = {
+            TextButton(onClick = viewModel::submit, enabled = !saving) {
+                Text(if (saving) stringResource(R.string.mg_105) else stringResource(R.string.mg_106))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = viewModel::dismiss, enabled = !saving) { Text(stringResource(R.string.action_cancel)) }
+        },
     )
     when (picking) {
-        "from" -> DatePickDialog(d.from, { v -> viewModel.edit { it.copy(from = v, to = if (it.to.isBefore(v)) v else it.to) } }) { picking = null }
+        "from" -> DatePickDialog(d.from, { v ->
+            viewModel.edit {
+                it.copy(from = v, to = if (it.to.isBefore(v)) v else it.to)
+            }
+        }) { picking = null }
         "to" -> DatePickDialog(d.to, { v -> viewModel.edit { it.copy(to = v) } }) { picking = null }
     }
 }

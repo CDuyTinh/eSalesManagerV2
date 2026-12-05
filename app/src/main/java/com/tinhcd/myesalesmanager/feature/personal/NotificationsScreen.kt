@@ -1,9 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.personal
 
 import androidx.compose.foundation.background
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -34,6 +32,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.SkeletonList
@@ -76,12 +76,14 @@ class NotificationsViewModel @Inject constructor(
     fun open(n: AppNotification) {
         if (n.isRead) return
         _state.update { s ->
-            s.copy(feed = s.feed?.let { f ->
-                f.copy(
-                    items = f.items.map { if (it.sourceId == n.sourceId && it.kindCode == n.kindCode) it.copy(isRead = true) else it },
-                    unread = (f.unread - 1).coerceAtLeast(0),
-                )
-            })
+            s.copy(
+                feed = s.feed?.let { f ->
+                    f.copy(
+                        items = f.items.map { if (it.sourceId == n.sourceId && it.kindCode == n.kindCode) it.copy(isRead = true) else it },
+                        unread = (f.unread - 1).coerceAtLeast(0),
+                    )
+                },
+            )
         }
         viewModelScope.launch { repository.markRead(n.kindCode, n.sourceId) }
     }
@@ -112,7 +114,9 @@ fun NotificationsScreen(
     val feed = state.feed
     SubScreen(
         title = stringResource(R.string.action_notifications),
-        subtitle = feed?.let { if (it.unread > 0) stringResource(R.string.mgt_27, it.unread) else stringResource(R.string.notif_all_read) },
+        subtitle = feed?.let {
+            if (it.unread > 0) stringResource(R.string.mgt_27, it.unread) else stringResource(R.string.notif_all_read)
+        },
         onBack = onBack,
     ) { padding ->
         when {
@@ -134,7 +138,10 @@ fun NotificationsScreen(
                     item { Text(stringResource(R.string.mg_108), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 }
                 items(feed.items, key = { it.kindCode + it.sourceId }) { n ->
-                    Card(onClick = { viewModel.open(n); onOpen(n) }, modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
+                    Card(onClick = {
+                        viewModel.open(n)
+                        onOpen(n)
+                    }, modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
                         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.Top) {
                             Box(
                                 Modifier

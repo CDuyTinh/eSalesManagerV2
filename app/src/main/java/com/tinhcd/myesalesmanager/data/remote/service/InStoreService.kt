@@ -27,7 +27,10 @@ interface InStoreService {
     suspend fun surveys(@Query("visit") visitId: String): Response<MarketSurveysDto>
 
     @GET("mgr-work-with")
-    suspend fun survey(@Query("visit") visitId: String, @Query("survey") surveyId: String): Response<CompetitorSurveyDto>
+    suspend fun survey(
+        @Query("visit") visitId: String,
+        @Query("survey") surveyId: String,
+    ): Response<CompetitorSurveyDto>
 
     @GET("mgr-work-with?feedback=1")
     suspend fun feedback(@Query("visit") visitId: String): Response<FeedbackFormDto>

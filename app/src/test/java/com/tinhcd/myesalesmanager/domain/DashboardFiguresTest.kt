@@ -42,18 +42,24 @@ class DashboardFiguresTest {
 
     @Test
     fun `thresholds read from settings, with the old values as fallback`() {
-        assertEquals(KpiThresholds(green = 90, blue = 60),
-            KpiThresholds.from(mapOf("dashboard_kpi_green" to "90", "dashboard_kpi_yellow" to "60")))
+        assertEquals(
+            KpiThresholds(green = 90, blue = 60),
+            KpiThresholds.from(mapOf("dashboard_kpi_green" to "90", "dashboard_kpi_yellow" to "60")),
+        )
         assertEquals(KpiThresholds(green = 100, blue = 70), KpiThresholds.from(emptyMap()))
-        assertEquals(KpiThresholds(green = 100, blue = 70),
-            KpiThresholds.from(mapOf("dashboard_kpi_green" to "x", "dashboard_kpi_yellow" to "")))
+        assertEquals(
+            KpiThresholds(green = 100, blue = 70),
+            KpiThresholds.from(mapOf("dashboard_kpi_green" to "x", "dashboard_kpi_yellow" to "")),
+        )
     }
 
     @Test
     fun `a blue threshold above green is held at green`() {
         // Otherwise no figure could ever be blue.
-        assertEquals(KpiThresholds(green = 80, blue = 80),
-            KpiThresholds.from(mapOf("dashboard_kpi_green" to "80", "dashboard_kpi_yellow" to "95")))
+        assertEquals(
+            KpiThresholds(green = 80, blue = 80),
+            KpiThresholds.from(mapOf("dashboard_kpi_green" to "80", "dashboard_kpi_yellow" to "95")),
+        )
     }
 
     @Test
@@ -67,7 +73,9 @@ class DashboardFiguresTest {
 
     @Test
     fun `last month from early March is all of February`() {
-        assertEquals(LocalDate.of(2028, 2, 1) to LocalDate.of(2028, 2, 29),
-            RangePreset.LAST_MONTH.resolve(LocalDate.of(2028, 3, 1)))
+        assertEquals(
+            LocalDate.of(2028, 2, 1) to LocalDate.of(2028, 2, 29),
+            RangePreset.LAST_MONTH.resolve(LocalDate.of(2028, 3, 1)),
+        )
     }
 }

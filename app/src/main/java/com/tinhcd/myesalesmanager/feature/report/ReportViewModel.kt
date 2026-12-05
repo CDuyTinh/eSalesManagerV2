@@ -1,39 +1,39 @@
 package com.tinhcd.myesalesmanager.feature.report
 
 import androidx.lifecycle.SavedStateHandle
-import com.tinhcd.myesalesmanager.R
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
+import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.paging.OffsetPagingSource
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.filterNotNull
-import kotlinx.coroutines.flow.flatMapLatest
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.todayVn
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.OrderRow
 import com.tinhcd.myesalesmanager.domain.model.OrdersReport
 import com.tinhcd.myesalesmanager.domain.model.PeriodKind
+import com.tinhcd.myesalesmanager.domain.model.PlacePick
 import com.tinhcd.myesalesmanager.domain.model.ReportData
 import com.tinhcd.myesalesmanager.domain.model.ReportKind
 import com.tinhcd.myesalesmanager.domain.model.ReportPeriod
 import com.tinhcd.myesalesmanager.domain.model.StaffDayPhotos
-import com.tinhcd.myesalesmanager.domain.model.PlacePick
 import com.tinhcd.myesalesmanager.domain.model.TeamMember
 import com.tinhcd.myesalesmanager.domain.model.branchIds
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.ReportRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -80,7 +80,9 @@ data class ReportState(
     val period: ReportPeriod
         get() = when (kind.period) {
             PeriodKind.DAY -> ReportPeriod(anchor.toString(), anchor.toString())
-            PeriodKind.MONTH -> anchor.withDayOfMonth(1).let { ReportPeriod(it.toString(), it.plusMonths(1).minusDays(1).toString()) }
+            PeriodKind.MONTH -> anchor.withDayOfMonth(1).let {
+                ReportPeriod(it.toString(), it.plusMonths(1).minusDays(1).toString())
+            }
             PeriodKind.RANGE -> ReportPeriod(rangeFrom.toString(), rangeTo.toString())
         }
 }
@@ -184,7 +186,9 @@ class ReportViewModel @Inject constructor(
         photoJob = viewModelScope.launch {
             when (val r = repository.photos(salespersonId, date)) {
                 is DataResult.Success -> _state.update { it.copy(photos = it.photos?.copy(loading = false, data = r.data)) }
-                is DataResult.Failure -> _state.update { it.copy(photos = it.photos?.copy(loading = false, error = r.error.toMessage(strings))) }
+                is DataResult.Failure -> _state.update {
+                    it.copy(photos = it.photos?.copy(loading = false, error = r.error.toMessage(strings)))
+                }
             }
         }
     }

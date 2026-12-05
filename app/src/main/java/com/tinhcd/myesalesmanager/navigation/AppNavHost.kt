@@ -1,43 +1,27 @@
 package com.tinhcd.myesalesmanager.navigation
 
-import com.tinhcd.myesalesmanager.push.FollowPushRoute
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.tinhcd.myesalesmanager.feature.targets.TargetsScreen
-import com.tinhcd.myesalesmanager.feature.approval.ARG_CUSTOMER_ID
-import com.tinhcd.myesalesmanager.feature.approval.ARG_TRADE_KIND
-import com.tinhcd.myesalesmanager.feature.approval.DisplayResultApprovalScreen
-import com.tinhcd.myesalesmanager.feature.approval.ApprovalTarget
-import com.tinhcd.myesalesmanager.feature.approval.CustomerApprovalDetailScreen
-import com.tinhcd.myesalesmanager.feature.approval.CustomerApprovalScreen
-import com.tinhcd.myesalesmanager.feature.approval.LeaveApprovalScreen
-import com.tinhcd.myesalesmanager.feature.approval.LeaveCalendarScreen
-import com.tinhcd.myesalesmanager.feature.approval.TradeApprovalScreen
-import com.tinhcd.myesalesmanager.domain.model.ReportKind
-import com.tinhcd.myesalesmanager.domain.model.WorkPlanStatus
-import com.tinhcd.myesalesmanager.feature.report.ARG_REPORT
-import com.tinhcd.myesalesmanager.feature.report.ReportScreen
-import com.tinhcd.myesalesmanager.feature.report.MapReportScreen
 import com.tinhcd.myesalesmanager.domain.model.AppNotification
 import com.tinhcd.myesalesmanager.domain.model.EdacStep
 import com.tinhcd.myesalesmanager.domain.model.NotificationKind
+import com.tinhcd.myesalesmanager.domain.model.ReportKind
 import com.tinhcd.myesalesmanager.domain.model.TradeKind
-import com.tinhcd.myesalesmanager.feature.personal.MyLeaveScreen
-import com.tinhcd.myesalesmanager.feature.prepare.ARG_CUSTOMER_EDIT_ID
-import com.tinhcd.myesalesmanager.feature.prepare.EditCustomerScreen
-import com.tinhcd.myesalesmanager.feature.prepare.SalesFocusScreen
-import com.tinhcd.myesalesmanager.feature.prepare.StockScreen
-import com.tinhcd.myesalesmanager.feature.prepare.TeamCustomersScreen
-import com.tinhcd.myesalesmanager.feature.personal.NotificationsScreen
-import com.tinhcd.myesalesmanager.feature.personal.PasswordScreen
-import com.tinhcd.myesalesmanager.feature.personal.PersonalTarget
-import com.tinhcd.myesalesmanager.feature.settings.SettingsScreen
-import com.tinhcd.myesalesmanager.feature.personal.WorkDayScreen
-import com.tinhcd.myesalesmanager.feature.personal.WorkNotesScreen
+import com.tinhcd.myesalesmanager.domain.model.WorkPlanStatus
+import com.tinhcd.myesalesmanager.feature.approval.ARG_CUSTOMER_ID
+import com.tinhcd.myesalesmanager.feature.approval.ARG_TRADE_KIND
+import com.tinhcd.myesalesmanager.feature.approval.ApprovalTarget
+import com.tinhcd.myesalesmanager.feature.approval.CustomerApprovalDetailScreen
+import com.tinhcd.myesalesmanager.feature.approval.CustomerApprovalScreen
+import com.tinhcd.myesalesmanager.feature.approval.DisplayResultApprovalScreen
+import com.tinhcd.myesalesmanager.feature.approval.LeaveApprovalScreen
+import com.tinhcd.myesalesmanager.feature.approval.LeaveCalendarScreen
+import com.tinhcd.myesalesmanager.feature.approval.TradeApprovalScreen
+import com.tinhcd.myesalesmanager.feature.auth.LoginScreen
 import com.tinhcd.myesalesmanager.feature.edac.ARG_EDAC_CUSTOMER
 import com.tinhcd.myesalesmanager.feature.edac.ARG_EDAC_STEP
 import com.tinhcd.myesalesmanager.feature.edac.ARG_TRAINING_ID
@@ -47,23 +31,26 @@ import com.tinhcd.myesalesmanager.feature.edac.EdacHomeScreen
 import com.tinhcd.myesalesmanager.feature.edac.EdacResultScreen
 import com.tinhcd.myesalesmanager.feature.edac.EdacStepScreen
 import com.tinhcd.myesalesmanager.feature.edac.EdacTrainingScreen
+import com.tinhcd.myesalesmanager.feature.personal.MyLeaveScreen
+import com.tinhcd.myesalesmanager.feature.personal.NotificationsScreen
+import com.tinhcd.myesalesmanager.feature.personal.PasswordScreen
+import com.tinhcd.myesalesmanager.feature.personal.PersonalTarget
+import com.tinhcd.myesalesmanager.feature.personal.WorkDayScreen
+import com.tinhcd.myesalesmanager.feature.personal.WorkNotesScreen
+import com.tinhcd.myesalesmanager.feature.prepare.ARG_CUSTOMER_EDIT_ID
+import com.tinhcd.myesalesmanager.feature.prepare.EditCustomerScreen
+import com.tinhcd.myesalesmanager.feature.prepare.SalesFocusScreen
+import com.tinhcd.myesalesmanager.feature.prepare.StockScreen
+import com.tinhcd.myesalesmanager.feature.prepare.TeamCustomersScreen
+import com.tinhcd.myesalesmanager.feature.report.ARG_REPORT
+import com.tinhcd.myesalesmanager.feature.report.MapReportScreen
+import com.tinhcd.myesalesmanager.feature.report.ReportScreen
 import com.tinhcd.myesalesmanager.feature.route.ARG_ROUTE_ID
 import com.tinhcd.myesalesmanager.feature.route.RouteDetailScreen
 import com.tinhcd.myesalesmanager.feature.route.RoutesScreen
-import com.tinhcd.myesalesmanager.feature.workwith.ARG_VISIT_ID
-import com.tinhcd.myesalesmanager.feature.workwith.WorkWithRouteScreen
-import com.tinhcd.myesalesmanager.feature.workwith.WorkWithVisitScreen
-import com.tinhcd.myesalesmanager.feature.workwith.ARG_QTY_MODE
-import com.tinhcd.myesalesmanager.feature.workwith.ARG_SURVEY_ID
-import com.tinhcd.myesalesmanager.feature.workwith.CompetitorSurveyScreen
-import com.tinhcd.myesalesmanager.feature.workwith.InStoreStep
-import com.tinhcd.myesalesmanager.feature.workwith.CustomerFeedbackScreen
-import com.tinhcd.myesalesmanager.feature.workwith.MarketInfoScreen
-import com.tinhcd.myesalesmanager.feature.workwith.PosmCheckScreen
-import com.tinhcd.myesalesmanager.feature.workwith.ProductQtyScreen
-import com.tinhcd.myesalesmanager.feature.workwith.QtyMode
-import com.tinhcd.myesalesmanager.feature.auth.LoginScreen
+import com.tinhcd.myesalesmanager.feature.settings.SettingsScreen
 import com.tinhcd.myesalesmanager.feature.shell.MainShell
+import com.tinhcd.myesalesmanager.feature.targets.TargetsScreen
 import com.tinhcd.myesalesmanager.feature.workplan.ARG_ASSIGN_SELF
 import com.tinhcd.myesalesmanager.feature.workplan.ARG_EDIT_PLAN
 import com.tinhcd.myesalesmanager.feature.workplan.ARG_PLAN_ID
@@ -73,6 +60,19 @@ import com.tinhcd.myesalesmanager.feature.workplan.AssignWorkPlanScreen
 import com.tinhcd.myesalesmanager.feature.workplan.TaskTarget
 import com.tinhcd.myesalesmanager.feature.workplan.TeamPlansScreen
 import com.tinhcd.myesalesmanager.feature.workplan.WorkPlanDetailScreen
+import com.tinhcd.myesalesmanager.feature.workwith.ARG_QTY_MODE
+import com.tinhcd.myesalesmanager.feature.workwith.ARG_SURVEY_ID
+import com.tinhcd.myesalesmanager.feature.workwith.ARG_VISIT_ID
+import com.tinhcd.myesalesmanager.feature.workwith.CompetitorSurveyScreen
+import com.tinhcd.myesalesmanager.feature.workwith.CustomerFeedbackScreen
+import com.tinhcd.myesalesmanager.feature.workwith.InStoreStep
+import com.tinhcd.myesalesmanager.feature.workwith.MarketInfoScreen
+import com.tinhcd.myesalesmanager.feature.workwith.PosmCheckScreen
+import com.tinhcd.myesalesmanager.feature.workwith.ProductQtyScreen
+import com.tinhcd.myesalesmanager.feature.workwith.QtyMode
+import com.tinhcd.myesalesmanager.feature.workwith.WorkWithRouteScreen
+import com.tinhcd.myesalesmanager.feature.workwith.WorkWithVisitScreen
+import com.tinhcd.myesalesmanager.push.FollowPushRoute
 
 object Routes {
     const val LOGIN = "login"
@@ -107,6 +107,7 @@ object Routes {
     }
 
     const val REPORT = "reports/{$ARG_REPORT}"
+
     // Its own screen rather than a ReportScreen kind: a map, not a list.
     const val MAP_REPORT = "map-report"
     fun report(kind: ReportKind) = "reports/${kind.code}"
@@ -139,8 +140,11 @@ object Routes {
     const val EDAC_RESULT = "edac/{$ARG_TRAINING_ID}/result"
     fun edacTraining(id: String) = "edac/$id"
     fun edacStep(id: String, step: EdacStep, customerId: String? = null) =
-        if (step == EdacStep.FINISH) "edac/$id/finish"
-        else "edac/$id/step/${step.index}" + (customerId?.let { "?$ARG_EDAC_CUSTOMER=$it" } ?: "")
+        if (step == EdacStep.FINISH) {
+            "edac/$id/finish"
+        } else {
+            "edac/$id/step/${step.index}" + (customerId?.let { "?$ARG_EDAC_CUSTOMER=$it" } ?: "")
+        }
     fun edacResult(id: String) = "edac/$id/result"
 
     fun of(target: TaskTarget): String = when (target) {
@@ -302,7 +306,11 @@ fun AppNavHost(startDestination: String) {
             arguments = listOf(
                 navArgument(ARG_TRAINING_ID) { type = NavType.StringType },
                 navArgument(ARG_EDAC_STEP) { type = NavType.StringType },
-                navArgument(ARG_EDAC_CUSTOMER) { type = NavType.StringType; nullable = true; defaultValue = null },
+                navArgument(ARG_EDAC_CUSTOMER) {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                },
             ),
         ) {
             EdacStepScreen(
@@ -342,7 +350,11 @@ fun AppNavHost(startDestination: String) {
         composable(
             Routes.TEAM_PLANS,
             arguments = listOf(
-                navArgument(ARG_PLAN_STATUS) { type = NavType.StringType; nullable = true; defaultValue = null },
+                navArgument(ARG_PLAN_STATUS) {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                },
             ),
         ) {
             TeamPlansScreen(
@@ -355,7 +367,13 @@ fun AppNavHost(startDestination: String) {
         // read as plan ids.
         composable(
             Routes.MY_PLANS,
-            arguments = listOf(navArgument(ARG_PLAN_MINE) { type = NavType.StringType; nullable = true; defaultValue = "1" }),
+            arguments = listOf(
+                navArgument(ARG_PLAN_MINE) {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = "1"
+                },
+            ),
         ) {
             TeamPlansScreen(
                 onBack = back,
@@ -371,7 +389,13 @@ fun AppNavHost(startDestination: String) {
         }
         composable(
             Routes.ASSIGN_PLAN,
-            arguments = listOf(navArgument(ARG_ASSIGN_SELF) { type = NavType.StringType; nullable = true; defaultValue = null }),
+            arguments = listOf(
+                navArgument(ARG_ASSIGN_SELF) {
+                    type = NavType.StringType
+                    nullable = true
+                    defaultValue = null
+                },
+            ),
         ) {
             AssignWorkPlanScreen(onDone = back, onBack = back)
         }

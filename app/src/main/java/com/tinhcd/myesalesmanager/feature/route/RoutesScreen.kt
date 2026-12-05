@@ -1,13 +1,10 @@
 package com.tinhcd.myesalesmanager.feature.route
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,6 +29,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -40,6 +38,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.SkeletonList
@@ -133,7 +133,12 @@ fun RoutesScreen(
         viewModel.refresh()
         onPauseOrDispose { }
     }
-    LaunchedEffect(state.created) { state.created?.let { onOpen(it); viewModel.opened() } }
+    LaunchedEffect(state.created) {
+        state.created?.let {
+            onOpen(it)
+            viewModel.opened()
+        }
+    }
 
     SubScreen(title = stringResource(R.string.mg_273), subtitle = stringResource(R.string.mg_274), onBack = onBack) { padding ->
         val routes = state.routes
@@ -194,7 +199,9 @@ fun RoutesScreen(
                     Text(if (state.saving) stringResource(R.string.mg_281) else stringResource(R.string.mg_282))
                 }
             },
-            dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !state.saving) { Text(stringResource(R.string.action_cancel)) } },
+            dismissButton = {
+                TextButton(onClick = viewModel::dismiss, enabled = !state.saving) { Text(stringResource(R.string.action_cancel)) }
+            },
         )
     }
 }
@@ -207,7 +214,9 @@ private fun RouteCard(route: SalesRoute, onClick: () -> Unit) {
                 Column(Modifier.weight(1f)) {
                     Text("${route.code} – ${route.name}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                     Text(
-                        route.rep?.let { stringResource(R.string.route_rep_code, it.name, it.code) } ?: stringResource(R.string.route_unassigned),
+                        route.rep?.let {
+                            stringResource(R.string.route_rep_code, it.name, it.code)
+                        } ?: stringResource(R.string.route_unassigned),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

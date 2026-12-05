@@ -1,10 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.edac
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.feature.common.title
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -41,12 +37,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
@@ -60,6 +59,7 @@ import com.tinhcd.myesalesmanager.domain.model.EdacOption
 import com.tinhcd.myesalesmanager.domain.model.EdacStep
 import com.tinhcd.myesalesmanager.domain.repository.EdacRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.title
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -97,7 +97,9 @@ class EdacCriteriaViewModel @Inject constructor(
     private val _state = MutableStateFlow(EdacCriteriaState())
     val state: StateFlow<EdacCriteriaState> = _state.asStateFlow()
 
-    init { load() }
+    init {
+        load()
+    }
 
     fun load() {
         viewModelScope.launch {
@@ -148,7 +150,12 @@ class EdacCriteriaViewModel @Inject constructor(
 fun EdacCriteriaScreen(onBack: () -> Unit, viewModel: EdacCriteriaViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
 
     val book = state.book
     SubScreen(
@@ -216,7 +223,9 @@ fun EdacCriteriaScreen(onBack: () -> Unit, viewModel: EdacCriteriaViewModel = hi
 private fun CriterionDialog(c: EdacCriterionAdmin, saving: Boolean, viewModel: EdacCriteriaViewModel) {
     AlertDialog(
         onDismissRequest = viewModel::dismiss,
-        title = { Text(if (c.id == null) stringResource(R.string.mgt_12, EdacStep.of(c.step).title()) else stringResource(R.string.mgt_13, c.code)) },
+        title = {
+            Text(if (c.id == null) stringResource(R.string.mgt_12, EdacStep.of(c.step).title()) else stringResource(R.string.mgt_13, c.code))
+        },
         text = {
             Column(Modifier.heightIn(max = 480.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
@@ -266,8 +275,12 @@ private fun CriterionDialog(c: EdacCriterionAdmin, saving: Boolean, viewModel: E
             }
         },
         confirmButton = {
-            TextButton(onClick = viewModel::save, enabled = !saving && c.content.isNotBlank()) { Text(if (saving) stringResource(R.string.action_saving) else stringResource(R.string.mg_57)) }
+            TextButton(onClick = viewModel::save, enabled = !saving && c.content.isNotBlank()) {
+                Text(if (saving) stringResource(R.string.action_saving) else stringResource(R.string.mg_57))
+            }
         },
-        dismissButton = { TextButton(onClick = viewModel::dismiss, enabled = !saving) { Text(stringResource(R.string.action_cancel)) } },
+        dismissButton = {
+            TextButton(onClick = viewModel::dismiss, enabled = !saving) { Text(stringResource(R.string.action_cancel)) }
+        },
     )
 }

@@ -6,8 +6,8 @@ import androidx.compose.ui.res.stringResource
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.domain.model.ChartRange
 import com.tinhcd.myesalesmanager.domain.model.EdacStep
-import com.tinhcd.myesalesmanager.domain.model.PosmCondition
 import com.tinhcd.myesalesmanager.domain.model.Position
+import com.tinhcd.myesalesmanager.domain.model.PosmCondition
 import com.tinhcd.myesalesmanager.domain.model.RepeatEvery
 import com.tinhcd.myesalesmanager.domain.model.ReportKind
 import com.tinhcd.myesalesmanager.domain.model.VisitStatus
@@ -71,15 +71,15 @@ fun PosmCondition.label(): String = stringResource(
 /** The title's resource, for code with a Context but no composition (the export). */
 @StringRes
 fun ReportKind.titleRes(): Int = when (this) {
-        ReportKind.ACTIVITIES -> R.string.enum_report_kind_activities_title
-        ReportKind.SALES -> R.string.enum_report_kind_sales_title
-        ReportKind.ORDERS -> R.string.enum_report_kind_orders_title
-        ReportKind.SKU -> R.string.enum_report_kind_sku_title
-        ReportKind.TRADE -> R.string.enum_report_kind_trade_title
-        ReportKind.WORK -> R.string.enum_report_kind_work_title
-        ReportKind.TRAINING -> R.string.enum_report_kind_training_title
-        ReportKind.DAILY_TRACKING -> R.string.enum_report_kind_daily_tracking_title
-        ReportKind.MAP -> R.string.enum_report_kind_map_title
+    ReportKind.ACTIVITIES -> R.string.enum_report_kind_activities_title
+    ReportKind.SALES -> R.string.enum_report_kind_sales_title
+    ReportKind.ORDERS -> R.string.enum_report_kind_orders_title
+    ReportKind.SKU -> R.string.enum_report_kind_sku_title
+    ReportKind.TRADE -> R.string.enum_report_kind_trade_title
+    ReportKind.WORK -> R.string.enum_report_kind_work_title
+    ReportKind.TRAINING -> R.string.enum_report_kind_training_title
+    ReportKind.DAILY_TRACKING -> R.string.enum_report_kind_daily_tracking_title
+    ReportKind.MAP -> R.string.enum_report_kind_map_title
 }
 
 @Composable

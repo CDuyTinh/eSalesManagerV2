@@ -1,11 +1,5 @@
 package com.tinhcd.myesalesmanager.feature.report
 
-import com.tinhcd.myesalesmanager.core.ui.GridEntry
-import com.tinhcd.myesalesmanager.feature.common.title
-import com.tinhcd.myesalesmanager.core.ui.MenuGrid
-import com.tinhcd.myesalesmanager.core.ui.tileColor
-import com.tinhcd.myesalesmanager.core.ui.MenuIcon
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Assignment
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
@@ -39,7 +34,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.tinhcd.myesalesmanager.core.ui.GridEntry
+import com.tinhcd.myesalesmanager.core.ui.MenuGrid
+import com.tinhcd.myesalesmanager.core.ui.MenuIcon
+import com.tinhcd.myesalesmanager.core.ui.tileColor
 import com.tinhcd.myesalesmanager.domain.model.ReportKind
+import com.tinhcd.myesalesmanager.feature.common.title
 
 private fun ReportKind.icon(): ImageVector = when (this) {
     ReportKind.ACTIVITIES -> Icons.Default.Today

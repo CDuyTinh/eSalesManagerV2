@@ -17,6 +17,7 @@ import javax.inject.Inject
 class ManagerMessagingService : FirebaseMessagingService() {
 
     @Inject lateinit var pushTokens: PushTokens
+
     @Inject lateinit var session: SessionStore
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)

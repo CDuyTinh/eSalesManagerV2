@@ -16,10 +16,10 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import com.tinhcd.myesalesmanager.MainActivity
-import com.tinhcd.myesalesmanager.domain.model.TraceFix
-import com.tinhcd.myesalesmanager.domain.repository.LocationTraceRepository
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
+import com.tinhcd.myesalesmanager.domain.model.TraceFix
+import com.tinhcd.myesalesmanager.domain.repository.LocationTraceRepository
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -45,7 +45,9 @@ import javax.inject.Inject
 class TrackingService : Service() {
 
     @Inject lateinit var location: LocationProvider
+
     @Inject lateinit var trace: LocationTraceRepository
+
     @Inject lateinit var strings: AppStrings
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

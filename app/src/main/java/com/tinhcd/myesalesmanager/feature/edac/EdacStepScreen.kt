@@ -1,11 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.edac
 
 import androidx.compose.foundation.clickable
-import com.tinhcd.myesalesmanager.feature.common.hint
-import com.tinhcd.myesalesmanager.feature.common.title
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -34,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -42,6 +38,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
@@ -58,6 +56,8 @@ import com.tinhcd.myesalesmanager.domain.model.EdacStepForm
 import com.tinhcd.myesalesmanager.domain.model.EdacTraining
 import com.tinhcd.myesalesmanager.domain.repository.EdacRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.hint
+import com.tinhcd.myesalesmanager.feature.common.title
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -194,7 +194,12 @@ fun EdacStepScreen(
         onPauseOrDispose { }
     }
     LaunchedEffect(state.done) { if (state.done) onBack() }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
 
     val step = viewModel.step
     val form = state.form
@@ -219,7 +224,9 @@ fun EdacStepScreen(
                             Modifier.weight(1f), enabled = !state.saving && form != null, loading = state.saving,
                         )
                         else -> {
-                            OutlinedButton(onClick = { viewModel.save(false) }, enabled = !state.saving && form != null, modifier = Modifier.weight(1f)) {
+                            OutlinedButton(onClick = {
+                                viewModel.save(false)
+                            }, enabled = !state.saving && form != null, modifier = Modifier.weight(1f)) {
                                 Text(stringResource(R.string.mg_79))
                             }
                             PrimaryButton(
@@ -245,7 +252,12 @@ fun EdacStepScreen(
 }
 
 @Composable
-private fun OutletList(outlets: List<EdacOutlet>, step: EdacStep, modifier: Modifier, onOpen: (EdacOutlet) -> Unit) {
+private fun OutletList(
+    outlets: List<EdacOutlet>,
+    step: EdacStep,
+    modifier: Modifier = Modifier,
+    onOpen: (EdacOutlet) -> Unit,
+) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -261,19 +273,25 @@ private fun OutletList(outlets: List<EdacOutlet>, step: EdacStep, modifier: Modi
             item { Text(stringResource(R.string.mg_81), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
         items(outlets, key = { it.customerId }) { o ->
-            Card(onClick = { onOpen(o) }, modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
+            Card(onClick = {
+                onOpen(o)
+            }, modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("${o.code} – ${o.name}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                         if (step.index in o.doneSteps) StatusPill(stringResource(R.string.mg_82), Kpi.Green.first())
                     }
-                    o.address?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    o.address?.let {
+                        Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     val others = o.doneSteps.filter { it != step.index }.sorted()
                     if (!o.due || others.isNotEmpty()) {
                         Text(
                             listOfNotNull(
                                 if (!o.due) stringResource(R.string.mg_83) else null,
-                                others.takeIf { it.isNotEmpty() }?.map { EdacStep.of(it).title() }?.joinToString(", ", prefix = stringResource(R.string.mg_84)),
+                                others.takeIf {
+                                    it.isNotEmpty()
+                                }?.map { EdacStep.of(it).title() }?.joinToString(", ", prefix = stringResource(R.string.mg_84)),
                             ).joinToString(" · "),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -286,7 +304,12 @@ private fun OutletList(outlets: List<EdacOutlet>, step: EdacStep, modifier: Modi
 }
 
 @Composable
-private fun FormBody(state: EdacStepState, form: EdacStepForm, modifier: Modifier, viewModel: EdacStepViewModel) {
+private fun FormBody(
+    state: EdacStepState,
+    form: EdacStepForm,
+    modifier: Modifier = Modifier,
+    viewModel: EdacStepViewModel,
+) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
@@ -337,8 +360,12 @@ private fun CriterionCard(c: EdacCriterion, answer: EdacAnswer?, onChange: ((Eda
             Text(c.content + if (c.required) " *" else "", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
             when (c.kind) {
                 EdacKind.YES_NO -> FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(selected = answer?.yes == true, onClick = { onChange { it.copy(yes = true) } }, label = { Text(stringResource(R.string.mg_87)) })
-                    FilterChip(selected = answer?.yes == false, onClick = { onChange { it.copy(yes = false) } }, label = { Text(stringResource(R.string.mg_88)) })
+                    FilterChip(selected = answer?.yes == true, onClick = {
+                        onChange { it.copy(yes = true) }
+                    }, label = { Text(stringResource(R.string.mg_87)) })
+                    FilterChip(selected = answer?.yes == false, onClick = {
+                        onChange { it.copy(yes = false) }
+                    }, label = { Text(stringResource(R.string.mg_88)) })
                 }
                 EdacKind.SCALE -> c.options.forEach { o ->
                     Row(

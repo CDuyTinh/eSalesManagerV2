@@ -1,9 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.prepare
 
 import androidx.compose.foundation.layout.Arrangement
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,12 +18,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.SearchBox
 import com.tinhcd.myesalesmanager.core.ui.SkeletonList
@@ -62,7 +62,9 @@ class StockViewModel @Inject constructor(
     private val _state = MutableStateFlow(StockState())
     val state: StateFlow<StockState> = _state.asStateFlow()
 
-    init { load(null) }
+    init {
+        load(null)
+    }
 
     fun load(siteId: String?) {
         viewModelScope.launch {
@@ -89,7 +91,9 @@ fun StockScreen(onBack: () -> Unit, viewModel: StockViewModel = hiltViewModel())
     SubScreen(title = stringResource(R.string.mg_162), subtitle = stringResource(R.string.mg_163), onBack = onBack) { padding ->
         val stock = state.stock
         when {
-            stock == null && state.error != null -> ErrorBox(state.error!!, onRetry = { viewModel.load(null) }, modifier = Modifier.padding(padding))
+            stock == null && state.error != null -> ErrorBox(state.error!!, onRetry = {
+                viewModel.load(null)
+            }, modifier = Modifier.padding(padding))
             stock == null -> SkeletonList(Modifier.padding(padding), count = 7, lines = 1)
             else -> Column(Modifier.padding(padding).fillMaxSize()) {
                 if (stock.sites.size > 1) {
@@ -120,7 +124,12 @@ fun StockScreen(onBack: () -> Unit, viewModel: StockViewModel = hiltViewModel())
                             Column(Modifier.weight(1f)) {
                                 Text(i.productName, style = MaterialTheme.typography.bodyLarge)
                                 Text(
-                                    listOfNotNull(i.productCode, i.updatedAt?.let { stringResource(R.string.mgt_39, formatDateTime(it)) }).joinToString(" · "),
+                                    listOfNotNull(
+                                        i.productCode,
+                                        i.updatedAt?.let {
+                                            stringResource(R.string.mgt_39, formatDateTime(it))
+                                        },
+                                    ).joinToString(" · "),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )

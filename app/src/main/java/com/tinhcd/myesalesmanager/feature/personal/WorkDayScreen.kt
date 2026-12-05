@@ -1,10 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.personal
 
 import android.Manifest
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import androidx.compose.ui.res.stringResource
-import com.tinhcd.myesalesmanager.R
-import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -30,7 +27,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.location.LocationProvider
+import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.Kpi
 import com.tinhcd.myesalesmanager.core.ui.LoadingBox
@@ -88,7 +88,9 @@ class WorkDayViewModel @Inject constructor(
             val here = runCatching { location.currentLocation() }.getOrNull()
             when (val r = repository.punch(day, checkIn, here)) {
                 is DataResult.Success -> {
-                    _state.update { it.copy(punching = false, message = if (checkIn) strings(R.string.mgv_23) else strings(R.string.mgv_24)) }
+                    _state.update {
+                        it.copy(punching = false, message = if (checkIn) strings(R.string.mgv_23) else strings(R.string.mgv_24))
+                    }
                     refresh()
                 }
                 is DataResult.Failure -> _state.update { it.copy(punching = false, message = r.error.toMessage(strings)) }
@@ -114,7 +116,12 @@ fun WorkDayScreen(onBack: () -> Unit, viewModel: WorkDayViewModel = hiltViewMode
         viewModel.refresh()
         onPauseOrDispose { }
     }
-    LaunchedEffect(state.message) { state.message?.let { snackbar.showSnackbar(it); viewModel.messageShown() } }
+    LaunchedEffect(state.message) {
+        state.message?.let {
+            snackbar.showSnackbar(it)
+            viewModel.messageShown()
+        }
+    }
 
     SubScreen(title = stringResource(R.string.personal_work_day), subtitle = formatDay(todayVn()), onBack = onBack, snackbar = snackbar) { padding ->
         val day = state.day
@@ -128,7 +135,9 @@ fun WorkDayScreen(onBack: () -> Unit, viewModel: WorkDayViewModel = hiltViewMode
                 Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(day.branchName, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        day.branchAddress?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        day.branchAddress?.let {
+                            Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                         PunchLine(stringResource(R.string.mg_125), day.checkInAt)
                         PunchLine("Ra", day.checkOutAt)
                         if (day.openVisits > 0) {

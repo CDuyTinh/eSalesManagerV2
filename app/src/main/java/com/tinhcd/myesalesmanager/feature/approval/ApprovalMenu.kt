@@ -1,13 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.approval
 
-import com.tinhcd.myesalesmanager.core.ui.GridEntry
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.annotation.StringRes
-import com.tinhcd.myesalesmanager.core.ui.MenuGrid
-import com.tinhcd.myesalesmanager.core.ui.tileColor
-import com.tinhcd.myesalesmanager.core.ui.MenuIcon
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -19,16 +12,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Assignment
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.EventBusy
+import androidx.compose.material.icons.automirrored.filled.ViewQuilt
 import androidx.compose.material.icons.filled.EmojiEvents
+import androidx.compose.material.icons.filled.EventBusy
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.Loyalty
 import androidx.compose.material.icons.filled.Storefront
-import androidx.compose.material.icons.automirrored.filled.ViewQuilt
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -40,12 +34,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.GridEntry
+import com.tinhcd.myesalesmanager.core.ui.MenuGrid
+import com.tinhcd.myesalesmanager.core.ui.MenuIcon
+import com.tinhcd.myesalesmanager.core.ui.tileColor
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.ApprovalCounts
 import com.tinhcd.myesalesmanager.domain.model.TradeKind
@@ -98,7 +98,9 @@ private val entries = listOf(
     MenuEntry(ApprovalTarget.WorkPlan, R.string.menu_work_plan, Icons.AutoMirrored.Filled.Assignment) { it.workPlan },
     MenuEntry(ApprovalTarget.Leave, R.string.menu_leave, Icons.Default.EventBusy) { it.leave },
     MenuEntry(ApprovalTarget.Customer, R.string.menu_new_customer, Icons.Default.Storefront) { it.customer },
-    MenuEntry(ApprovalTarget.Trade(TradeKind.DISPLAY), R.string.menu_display_reg, Icons.AutoMirrored.Filled.ViewQuilt) { it.display },
+    MenuEntry(ApprovalTarget.Trade(TradeKind.DISPLAY), R.string.menu_display_reg, Icons.AutoMirrored.Filled.ViewQuilt) {
+        it.display
+    },
     MenuEntry(ApprovalTarget.Trade(TradeKind.LOYALTY), R.string.menu_loyalty_reg, Icons.Default.Loyalty) { it.loyalty },
     MenuEntry(ApprovalTarget.Trade(TradeKind.POSM), R.string.menu_posm_reg, Icons.Default.Inventory2) { it.posm },
     MenuEntry(ApprovalTarget.DisplayResult, R.string.menu_display_result, Icons.Default.EmojiEvents) { it.displayResult },
@@ -120,6 +122,8 @@ fun ApprovalMenu(
     MenuGrid(
         entries = entries.map { GridEntry(stringResource(it.title), it.icon, badge = counts?.let(it.count) ?: 0) },
         onClick = { onOpen(entries[it].target) },
-        caption = counts?.let { stringResource(R.string.appr_pending_total, it.total) } ?: stringResource(R.string.action_loading),
+        caption = counts?.let {
+            stringResource(R.string.appr_pending_total, it.total)
+        } ?: stringResource(R.string.action_loading),
     )
 }

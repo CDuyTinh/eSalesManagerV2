@@ -1,9 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.approval
 
 import androidx.compose.foundation.layout.Row
-import com.tinhcd.myesalesmanager.core.ui.AppStrings
-import com.tinhcd.myesalesmanager.R
-import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
@@ -12,10 +9,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.formatIsoDate
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.ApprovalPage
@@ -98,8 +98,10 @@ fun TradeApprovalScreen(
                 if (kind == TradeKind.POSM) {
                     LabeledLine(
                         stringResource(R.string.lbl_qty),
-                        "${reg.qty}" + (reg.approvedQty?.takeIf { reg.status == ApprovalStatus.APPROVED }
-                            ?.let { stringResource(R.string.trade_approved_qty, it) } ?: ""),
+                        "${reg.qty}" + (
+                            reg.approvedQty?.takeIf { reg.status == ApprovalStatus.APPROVED }
+                                ?.let { stringResource(R.string.trade_approved_qty, it) } ?: ""
+                            ),
                     )
                 } else {
                     LabeledLine(stringResource(R.string.lbl_lots), reg.qty.toString())
