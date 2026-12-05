@@ -29,6 +29,7 @@ The app follows a sales hierarchy: **supervisor** → **area manager** → **reg
 - **CSV export** of any report, headers in the app's language, shared through the system sheet ([`ReportExport.kt`](app/src/main/java/com/tinhcd/myesalesmanager/feature/report/ReportExport.kt)).
 - **The supervisor's own location trace** during working hours, in a location-type foreground service that stops at midnight ([`TrackingService.kt`](app/src/main/java/com/tinhcd/myesalesmanager/core/location/TrackingService.kt)).
 - **FCM push** for requests waiting for a decision; a tap opens the right approval list.
+- **Release builds through R8** with resource shrinking: the APK went from **19.1 MB to 3.8 MB**, R8 keeping only the code and resources the app uses out of libraries such as the full Material icon set.
 - Paging 3, skeleton screens, dark mode, Vietnamese/English inside the app, one runtime-permission flow, and an in-app "update available / update required" gate.
 
 ## Architecture
@@ -81,4 +82,5 @@ Requirements: Android Studio with JDK 21, and the backend from the [SFA reposito
 - Feature modules with convention plugins, as in the SFA app.
 - Realtime updates for the staff map and pending approvals (Supabase Realtime).
 - Tablet layout: list and detail side by side for approvals.
+- Release builds signed and published from CI (Firebase App Distribution).
 - Screenshots and a short demo video in this README.

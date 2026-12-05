@@ -12,6 +12,29 @@ plugins {
     alias(libs.plugins.google.services)
 }
 
+/** The release signing key, read where the build runs; never in git. */
+data class ReleaseKey(val storeFile: String, val storePassword: String, val keyAlias: String, val keyPassword: String)
+
+/**
+ * From local.properties on a developer's machine (release.storeFile,
+ * release.storePassword, release.keyAlias, release.keyPassword), or from the
+ * environment on CI (RELEASE_STORE_FILE ... RELEASE_KEY_PASSWORD, set from
+ * GitHub Secrets). Null when either is incomplete.
+ */
+val releaseKey: ReleaseKey? = run {
+    val props = Properties().apply {
+        val f = rootProject.file("local.properties")
+        if (f.exists()) f.inputStream().use { stream -> load(stream) }
+    }
+    fun value(property: String, env: String): String? = props.getProperty(property) ?: System.getenv(env)
+    ReleaseKey(
+        storeFile = value("release.storeFile", "RELEASE_STORE_FILE") ?: return@run null,
+        storePassword = value("release.storePassword", "RELEASE_STORE_PASSWORD") ?: return@run null,
+        keyAlias = value("release.keyAlias", "RELEASE_KEY_ALIAS") ?: return@run null,
+        keyPassword = value("release.keyPassword", "RELEASE_KEY_PASSWORD") ?: return@run null,
+    )
+}
+
 android {
     // Robolectric reads the merged resources: the Compose UI tests check what the
     // screens actually say.
@@ -45,11 +68,28 @@ android {
         manifestPlaceholders["mapsApiKey"] = props.getProperty("maps.apiKey") ?: ""
     }
 
+    signingConfigs {
+        releaseKey?.let { key ->
+            create("release") {
+                storeFile = file(key.storeFile)
+                storePassword = key.storePassword
+                keyAlias = key.keyAlias
+                keyPassword = key.keyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            optimization {
-                enable = false
-            }
+            // R8: shrinks, optimises and obfuscates the code, then drops the
+            // resources nothing uses any more. The libraries bring their own keep
+            // rules; the app's are in proguard-rules.pro.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            // The release key where it is configured; elsewhere (CI builds debug
+            // only) the debug key, so a release build still installs.
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {
