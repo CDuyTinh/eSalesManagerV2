@@ -82,7 +82,7 @@ Requirements: Android Studio with JDK 21, and the backend from the [SFA reposito
    ```
 2. Add `app/google-services.json` from a Firebase project of your own (for FCM).
 3. Build: `./gradlew :app:assembleDebug`
-4. Release: add the secrets listed at the top of [`release.yml`](.github/workflows/release.yml) to the repository (the keystore as base64, its passwords and alias, the Supabase URL and key, optionally the Maps key and a Firebase service account), run the Release workflow by hand once to check them, then tag:
+4. Release: add the secrets listed at the top of [`release.yml`](.github/workflows/release.yml) to the repository (the keystore as base64, its passwords and alias, the Supabase URL and key, the Firebase config, optionally the Maps key and a Firebase service account), run the Release workflow by hand once to check them, then tag:
    ```bash
    git tag v1.0.0 && git push origin v1.0.0
    ```
