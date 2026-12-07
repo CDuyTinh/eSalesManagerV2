@@ -60,12 +60,12 @@ Splitting it into Gradle modules like the SFA app is on the roadmap.
 
 ## Tests and CI
 
-- **167 JVM tests**:
+- **283 JVM tests**:
   - **Repositories against a stand-in for the Edge Functions** (MockWebServer, Retrofit built as the app builds it): approvals, reports, work plans, routes, Overview, EDAC coaching, work-with and in-store calls (stock count, an order taken for the rep, POSM, surveys, feedback), the manager's own day, outlets and targets. Each checks the request that goes out (path, query, body keys) and what the app makes of the reply, including errors and a dropped connection; writes with photos are checked to upload them first and to keep them on the phone when the server refuses. Replies are shaped after what the `mgr-*` functions return, so a renamed field on either side fails a test ([`FunctionServer.kt`](app/src/test/java/com/tinhcd/myesalesmanager/data/FunctionServer.kt)).
-  - **ViewModels**: the report filters and periods, exporting every page of orders, the assign-work form and its three ways of saving, leave approval.
+  - **ViewModels of the screens that decide something** (25 of the 43), with the repositories mocked and messages checked by resource id rather than wording ([`TestStrings.kt`](app/src/test/java/com/tinhcd/myesalesmanager/feature/TestStrings.kt)): the checks a form makes before it sends (a leave span that runs forwards, a POSM count and photo, feedback held to the server's own note and photo rules, every required EDAC criterion answered, a competitor survey answered for every pairing, a password that meets each rule), which call one dialog confirms depending on how it was opened (approve, refuse, cancel, or the manager's own plan sent up, done or called off), a route's call order moved one place at a time and an outlet's days saved in order, an order priced as the server will price it, one work-with call open at a time, photos replaced or deleted when abandoned, a slow answer for a filter just left not overwriting the new one, the Overview never past today and a wider filter letting go of the narrower ones, a coaching plan reopened rather than begun again, an optional update put off until a newer one appears, and each sign-in refusal said in the manager's words. Most of the 18 left load a list and filter it.
   - **Domain rules**, among them the 4-week route cycle, checked against values read from the database's own `mcl_week()`; the approval UI on Robolectric, paging and permission outcomes.
 - **Static analysis**: detekt with ktlint's formatting rules and the [Compose rules](https://mrmans0n.github.io/compose-rules/) running inside it, configured as in the SFA app ([`config/detekt/detekt.yml`](config/detekt/detekt.yml)). The 325 findings that predate it, mostly long lines, are listed in `app/detekt-baseline.xml`; new code must be clean. The bug detekt found in the SFA app's repositories, a cancelled request reported as a failed one, was here too; the error mapping now rethrows cancellation ([`ErrorMappingTest`](app/src/test/java/com/tinhcd/myesalesmanager/data/repository/ErrorMappingTest.kt)).
-- **Coverage** with Kover on every push: **26% of lines**, 64% of the data layer and 76% of the domain; most of the rest is Compose UI, which unit tests do not draw. CI fails below 25% and prints the figure on the run (`./gradlew :app:koverHtmlReportUnit` for the report).
+- **Coverage** with Kover on every push: **35% of lines**, 64% of the data layer and 78% of the domain; most of the rest is Compose UI, which unit tests do not draw. CI fails below 34% and prints the figure on the run (`./gradlew :app:koverHtmlReportUnit` for the report).
 - **GitHub Actions** runs detekt, builds the debug APK, runs the unit tests with coverage, and Android Lint on each push and pull request, and turns a failure's root cause into annotations readable without signing in ([`.github/workflows/android.yml`](.github/workflows/android.yml)).
 - The backend's SQL tests are in the SFA repository.
 
@@ -85,7 +85,7 @@ Requirements: Android Studio with JDK 21, and the backend from the [SFA reposito
 ## Roadmap
 
 - Feature modules with convention plugins, as in the SFA app.
-- More tests: the ViewModels of the other screens, and the sign-in over supabase-kt; screenshot tests as in the SFA app.
+- More tests: the sign-in over supabase-kt; screenshot tests as in the SFA app.
 - Realtime updates for the staff map and pending approvals (Supabase Realtime).
 - Tablet layout: list and detail side by side for approvals.
 - Release builds signed and published from CI (Firebase App Distribution).
