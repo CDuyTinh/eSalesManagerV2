@@ -30,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
@@ -46,6 +47,7 @@ import com.tinhcd.myesalesmanager.core.ui.SubScreen
 import com.tinhcd.myesalesmanager.core.ui.daysIn
 import com.tinhcd.myesalesmanager.core.ui.formatDay
 import com.tinhcd.myesalesmanager.core.ui.formatWindow
+import com.tinhcd.myesalesmanager.core.ui.theme.MyeSalesTheme
 import com.tinhcd.myesalesmanager.core.ui.theme.status
 import com.tinhcd.myesalesmanager.core.ui.todayVn
 import com.tinhcd.myesalesmanager.core.ui.vnDate
@@ -61,6 +63,7 @@ import com.tinhcd.myesalesmanager.feature.approval.DecisionDialog
 import com.tinhcd.myesalesmanager.feature.approval.LabeledLine
 import com.tinhcd.myesalesmanager.feature.approval.PendingDecision
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.PreviewSamples
 import com.tinhcd.myesalesmanager.feature.common.label
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -233,60 +236,49 @@ fun TeamPlansScreen(
         }
     }
 
+    TeamPlansContent(
+        state = state,
+        snackbar = snackbar,
+        onBack = onBack,
+        onOpen = onOpen,
+        onAssign = onAssign,
+        onToggleCalendar = viewModel::toggleCalendar,
+        onStatus = viewModel::selectStatus,
+        onSalesperson = viewModel::selectSalesperson,
+        onRetry = viewModel::refresh,
+        onMonth = viewModel::showMonth,
+        onDay = viewModel::selectDay,
+        onAsk = viewModel::ask,
+    )
+
+    state.pending?.let {
+        DecisionDialog(pending = it, busy = state.deciding, onConfirm = viewModel::confirm, onDismiss = viewModel::dismiss)
+    }
+}
+
+/** The list drawn from its state alone: what the preview at the end of the file shows. */
+@Composable
+private fun TeamPlansContent(
+    state: TeamPlansState,
+    snackbar: SnackbarHostState,
+    onBack: () -> Unit,
+    onOpen: (String) -> Unit,
+    onAssign: () -> Unit,
+    onToggleCalendar: () -> Unit,
+    onStatus: (WorkPlanStatus?) -> Unit,
+    onSalesperson: (String?) -> Unit,
+    onRetry: () -> Unit,
+    onMonth: (YearMonth) -> Unit,
+    onDay: (LocalDate) -> Unit,
+    onAsk: (PendingDecision) -> Unit,
+) {
     SubScreen(title = if (state.mine) stringResource(R.string.mg_316) else stringResource(R.string.mg_314), onBack = onBack, snackbar = snackbar) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
-            ) {
-                item {
-                    FilterChip(
-                        selected = state.calendar,
-                        onClick = viewModel::toggleCalendar,
-                        label = { Text(stringResource(R.string.mg_330)) },
-                        leadingIcon = { Icon(Icons.Default.CalendarMonth, contentDescription = null) },
-                    )
-                }
-                item {
-                    FilterChip(
-                        selected = state.status == null,
-                        onClick = { viewModel.selectStatus(null) },
-                        label = { Text(stringResource(R.string.mgt_87, state.counts.values.sum())) },
-                    )
-                }
-                items(WorkPlanStatus.visible) { s ->
-                    FilterChip(
-                        selected = state.status == s,
-                        onClick = { viewModel.selectStatus(s) },
-                        label = { Text("${s.label()} (${state.counts[s] ?: 0})") },
-                    )
-                }
-            }
-            if (!state.mine) {
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    contentPadding = PaddingValues(horizontal = 16.dp),
-                ) {
-                    item {
-                        FilterChip(
-                            selected = state.salespersonId == null,
-                            onClick = { viewModel.selectSalesperson(null) },
-                            label = { Text(stringResource(R.string.mg_331)) },
-                        )
-                    }
-                    items(state.team, key = { it.id }) { m ->
-                        FilterChip(
-                            selected = state.salespersonId == m.id,
-                            onClick = { viewModel.selectSalesperson(m.id) },
-                            label = { Text(m.fullName) },
-                        )
-                    }
-                }
-            }
+            PlanFilters(state, onToggleCalendar, onStatus, onSalesperson)
 
             when {
                 state.loading && state.items.isEmpty() && !state.calendar -> SkeletonList(lines = 3)
-                state.error != null && state.items.isEmpty() -> ErrorBox(state.error!!, onRetry = viewModel::refresh)
+                state.error != null && state.items.isEmpty() -> ErrorBox(state.error!!, onRetry = onRetry)
                 else -> LazyColumn(
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -298,8 +290,8 @@ fun TeamPlansScreen(
                                 month = state.month,
                                 marks = state.marks,
                                 selected = state.day,
-                                onMonth = viewModel::showMonth,
-                                onSelect = viewModel::selectDay,
+                                onMonth = onMonth,
+                                onSelect = onDay,
                             )
                         }
                         item {
@@ -321,8 +313,8 @@ fun TeamPlansScreen(
                             plan = plan,
                             mine = state.mine,
                             onOpen = { onOpen(plan.id) },
-                            onApprove = { viewModel.ask(PendingDecision(plan.id, true, plan.content)) },
-                            onReject = { viewModel.ask(PendingDecision(plan.id, false, plan.content)) },
+                            onApprove = { onAsk(PendingDecision(plan.id, true, plan.content)) },
+                            onReject = { onAsk(PendingDecision(plan.id, false, plan.content)) },
                         )
                     }
                 }
@@ -336,10 +328,6 @@ fun TeamPlansScreen(
                 text = { Text(if (state.mine) stringResource(R.string.mg_303) else stringResource(R.string.mg_304)) },
             )
         }
-    }
-
-    state.pending?.let {
-        DecisionDialog(pending = it, busy = state.deciding, onConfirm = viewModel::confirm, onDismiss = viewModel::dismiss)
     }
 }
 
@@ -406,6 +394,94 @@ fun PlanStatusBadge(status: WorkPlanStatus) {
             color = fg,
             style = MaterialTheme.typography.labelSmall,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+        )
+    }
+}
+
+/** The calendar switch and the status chips, then (for the team's plans) one chip per rep. */
+@Composable
+private fun PlanFilters(
+    state: TeamPlansState,
+    onToggleCalendar: () -> Unit,
+    onStatus: (WorkPlanStatus?) -> Unit,
+    onSalesperson: (String?) -> Unit,
+) {
+    Column {
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+        ) {
+            item {
+                FilterChip(
+                    selected = state.calendar,
+                    onClick = onToggleCalendar,
+                    label = { Text(stringResource(R.string.mg_330)) },
+                    leadingIcon = { Icon(Icons.Default.CalendarMonth, contentDescription = null) },
+                )
+            }
+            item {
+                FilterChip(
+                    selected = state.status == null,
+                    onClick = { onStatus(null) },
+                    label = { Text(stringResource(R.string.mgt_87, state.counts.values.sum())) },
+                )
+            }
+            items(WorkPlanStatus.visible) { s ->
+                FilterChip(
+                    selected = state.status == s,
+                    onClick = { onStatus(s) },
+                    label = { Text("${s.label()} (${state.counts[s] ?: 0})") },
+                )
+            }
+        }
+        if (!state.mine) {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(horizontal = 16.dp),
+            ) {
+                item {
+                    FilterChip(
+                        selected = state.salespersonId == null,
+                        onClick = { onSalesperson(null) },
+                        label = { Text(stringResource(R.string.mg_331)) },
+                    )
+                }
+                items(state.team, key = { it.id }) { m ->
+                    FilterChip(
+                        selected = state.salespersonId == m.id,
+                        onClick = { onSalesperson(m.id) },
+                        label = { Text(m.fullName) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun TeamPlansPreview() {
+    MyeSalesTheme {
+        TeamPlansContent(
+            state = TeamPlansState(
+                team = PreviewSamples.team,
+                counts = mapOf(WorkPlanStatus.SUBMITTED to 2, WorkPlanStatus.APPROVED to 1),
+                items = PreviewSamples.plans,
+                loading = false,
+                month = YearMonth.from(PreviewSamples.day),
+                day = PreviewSamples.day,
+            ),
+            snackbar = remember { SnackbarHostState() },
+            onBack = {},
+            onOpen = {},
+            onAssign = {},
+            onToggleCalendar = {},
+            onStatus = {},
+            onSalesperson = {},
+            onRetry = {},
+            onMonth = {},
+            onDay = {},
+            onAsk = {},
         )
     }
 }

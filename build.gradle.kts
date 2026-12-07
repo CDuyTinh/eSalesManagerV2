@@ -8,6 +8,7 @@ plugins {
     alias(libs.plugins.google.services) apply false
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.kover) apply false
+    alias(libs.plugins.roborazzi) apply false
 }
 
 // Same pin as MyeSalesSFA: AGP 9.2.1 compiles with Kotlin 2.2.0, which cannot read
@@ -66,6 +67,8 @@ subprojects {
                         "*_Impl", "*_Impl\$*",
                         "*.R", "*.R\$*", "*.BuildConfig",
                         "*ComposableSingletons*", "*\$\$serializer",
+                        // Sample data for the previews, which only the screenshot tests draw.
+                        "*.PreviewSamples",
                     )
                     annotatedBy("androidx.compose.ui.tooling.preview.Preview")
                 }

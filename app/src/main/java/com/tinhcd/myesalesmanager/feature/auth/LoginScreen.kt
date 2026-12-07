@@ -35,12 +35,14 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tinhcd.myesalesmanager.BuildConfig
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.PrimaryButton
+import com.tinhcd.myesalesmanager.core.ui.theme.MyeSalesTheme
 import com.tinhcd.myesalesmanager.core.ui.theme.brand
 
 @Composable
@@ -49,9 +51,26 @@ fun LoginScreen(
     viewModel: LoginViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    var showPassword by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(state.signedIn) { if (state.signedIn) onSignedIn() }
+
+    LoginContent(
+        state = state,
+        onUsernameChange = viewModel::onUsernameChange,
+        onPasswordChange = viewModel::onPasswordChange,
+        onSubmit = viewModel::submit,
+    )
+}
+
+/** The sign-in form, drawn from its state alone: what the preview below shows. */
+@Composable
+private fun LoginContent(
+    state: LoginUiState,
+    onUsernameChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
+    onSubmit: () -> Unit,
+) {
+    var showPassword by rememberSaveable { mutableStateOf(false) }
 
     Column(
         Modifier
@@ -89,7 +108,7 @@ fun LoginScreen(
         ) {
             OutlinedTextField(
                 value = state.username,
-                onValueChange = viewModel::onUsernameChange,
+                onValueChange = onUsernameChange,
                 label = { Text(stringResource(R.string.login_username)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
@@ -97,7 +116,7 @@ fun LoginScreen(
             )
             OutlinedTextField(
                 value = state.password,
-                onValueChange = viewModel::onPasswordChange,
+                onValueChange = onPasswordChange,
                 label = { Text(stringResource(R.string.login_password)) },
                 singleLine = true,
                 visualTransformation = if (showPassword) {
@@ -117,7 +136,7 @@ fun LoginScreen(
                     keyboardType = KeyboardType.Password,
                     imeAction = ImeAction.Done,
                 ),
-                keyboardActions = KeyboardActions(onDone = { viewModel.submit() }),
+                keyboardActions = KeyboardActions(onDone = { onSubmit() }),
                 modifier = Modifier.fillMaxWidth(),
             )
 
@@ -127,7 +146,7 @@ fun LoginScreen(
 
             PrimaryButton(
                 text = stringResource(R.string.login_submit),
-                onClick = viewModel::submit,
+                onClick = onSubmit,
                 enabled = state.canSubmit,
                 loading = state.loading,
             )
@@ -139,5 +158,18 @@ fun LoginScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+}
+
+@Preview
+@Composable
+private fun LoginPreview() {
+    MyeSalesTheme {
+        LoginContent(
+            state = LoginUiState(username = "gs01"),
+            onUsernameChange = {},
+            onPasswordChange = {},
+            onSubmit = {},
+        )
     }
 }

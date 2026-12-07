@@ -22,6 +22,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -31,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -50,6 +52,7 @@ import com.tinhcd.myesalesmanager.core.ui.TeamFilter
 import com.tinhcd.myesalesmanager.core.ui.compactMoney
 import com.tinhcd.myesalesmanager.core.ui.formatDay
 import com.tinhcd.myesalesmanager.core.ui.formatDong
+import com.tinhcd.myesalesmanager.core.ui.theme.MyeSalesTheme
 import com.tinhcd.myesalesmanager.core.ui.todayVn
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.ChartRange
@@ -62,6 +65,7 @@ import com.tinhcd.myesalesmanager.domain.model.percent
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.DashboardRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.feature.common.PreviewSamples
 import com.tinhcd.myesalesmanager.feature.common.label
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -165,32 +169,56 @@ fun DashboardTab(viewModel: DashboardViewModel = hiltViewModel()) {
         onPauseOrDispose { }
     }
 
+    DashboardContent(
+        state = state,
+        onRetry = viewModel::refresh,
+        onShiftDay = viewModel::shiftDay,
+        onToday = viewModel::today,
+        onSupervisor = viewModel::selectSupervisor,
+        onRep = viewModel::selectSalesperson,
+        onPlace = viewModel::selectPlace,
+        onRange = viewModel::selectRange,
+    )
+}
+
+/** The tab drawn from its state alone: what the preview at the end of the file shows. */
+@Composable
+private fun DashboardContent(
+    state: DashboardState,
+    onRetry: () -> Unit,
+    onShiftDay: (Long) -> Unit,
+    onToday: () -> Unit,
+    onSupervisor: (String?) -> Unit,
+    onRep: (String?) -> Unit,
+    onPlace: (PlacePick?) -> Unit,
+    onRange: (ChartRange) -> Unit,
+) {
     val data = state.data
     when {
         state.loading && data == null -> SkeletonDashboard()
-        data == null -> ErrorBox(state.error ?: stringResource(R.string.mg_22), onRetry = viewModel::refresh)
+        data == null -> ErrorBox(state.error ?: stringResource(R.string.mg_22), onRetry = onRetry)
         else -> LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item { DayBar(state, viewModel) }
+            item { DayBar(state, onShiftDay, onToday) }
             item {
                 TeamFilter(
                     supervisors = state.supervisors,
                     supervisorId = state.supervisorId,
-                    onSupervisor = viewModel::selectSupervisor,
+                    onSupervisor = onSupervisor,
                     reps = state.team,
                     salespersonId = state.salespersonId,
-                    onRep = viewModel::selectSalesperson,
+                    onRep = onRep,
                     place = state.place,
-                    onPlace = viewModel::selectPlace,
+                    onPlace = onPlace,
                 )
             }
             item { TodayCard(data) }
             item { MonthCard(data, state.kpi) }
             if (data.productTargets.isNotEmpty()) item { ProductTargetsCard(data, state.kpi) }
-            item { ChartCard(data, state.range, viewModel::selectRange) }
+            item { ChartCard(data, state.range, onRange) }
             if (state.salespersonId == null && data.members.isNotEmpty()) {
                 item {
                     Text(
@@ -200,7 +228,7 @@ fun DashboardTab(viewModel: DashboardViewModel = hiltViewModel()) {
                     )
                 }
                 items(data.members.withIndex().toList(), key = { it.value.id }) { (i, m) ->
-                    MemberRow(i + 1, m, state.kpi, onClick = { viewModel.selectSalesperson(m.id) })
+                    MemberRow(i + 1, m, state.kpi, onClick = { onRep(m.id) })
                 }
             }
         }
@@ -208,13 +236,13 @@ fun DashboardTab(viewModel: DashboardViewModel = hiltViewModel()) {
 }
 
 @Composable
-private fun DayBar(state: DashboardState, viewModel: DashboardViewModel) {
+private fun DayBar(state: DashboardState, onShiftDay: (Long) -> Unit, onToday: () -> Unit) {
     val isToday = state.date == todayVn()
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
     ) {
-        IconButton(onClick = { viewModel.shiftDay(-1) }) {
+        IconButton(onClick = { onShiftDay(-1) }) {
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(R.string.mg_24))
         }
         Text(
@@ -223,8 +251,8 @@ private fun DayBar(state: DashboardState, viewModel: DashboardViewModel) {
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f),
         )
-        if (!isToday) TextButton(onClick = viewModel::today) { Text(stringResource(R.string.mg_26)) }
-        IconButton(onClick = { viewModel.shiftDay(1) }, enabled = !isToday) {
+        if (!isToday) TextButton(onClick = onToday) { Text(stringResource(R.string.mg_26)) }
+        IconButton(onClick = { onShiftDay(1) }, enabled = !isToday) {
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = stringResource(R.string.mg_27))
         }
     }
@@ -378,3 +406,27 @@ private fun MemberRow(rank: Int, m: MemberFigures, kpi: KpiThresholds, onClick: 
 /** 2.2 → "2,2", 2.0 → "2": the decimal comma compactMoney already writes. */
 private fun oneDecimal(value: Double): String =
     "%.1f".format(java.util.Locale.US, value).replace('.', ',').removeSuffix(",0")
+
+@Preview
+@Composable
+private fun DashboardPreview() {
+    MyeSalesTheme {
+        Surface {
+            DashboardContent(
+                state = DashboardState(
+                    date = PreviewSamples.day,
+                    team = PreviewSamples.team,
+                    data = PreviewSamples.dashboard,
+                    loading = false,
+                ),
+                onRetry = {},
+                onShiftDay = {},
+                onToday = {},
+                onSupervisor = {},
+                onRep = {},
+                onPlace = {},
+                onRange = {},
+            )
+        }
+    }
+}

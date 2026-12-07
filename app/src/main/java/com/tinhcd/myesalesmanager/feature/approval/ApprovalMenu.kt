@@ -35,6 +35,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -45,6 +46,7 @@ import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.GridEntry
 import com.tinhcd.myesalesmanager.core.ui.MenuGrid
 import com.tinhcd.myesalesmanager.core.ui.MenuIcon
+import com.tinhcd.myesalesmanager.core.ui.theme.MyeSalesTheme
 import com.tinhcd.myesalesmanager.core.ui.tileColor
 import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.model.ApprovalCounts
@@ -119,6 +121,12 @@ fun ApprovalMenu(
         onPauseOrDispose { }
     }
 
+    ApprovalMenuContent(counts, onOpen)
+}
+
+/** The menu drawn from the counts alone: null while they load. */
+@Composable
+private fun ApprovalMenuContent(counts: ApprovalCounts?, onOpen: (ApprovalTarget) -> Unit) {
     MenuGrid(
         entries = entries.map { GridEntry(stringResource(it.title), it.icon, badge = counts?.let(it.count) ?: 0) },
         onClick = { onOpen(entries[it].target) },
@@ -126,4 +134,17 @@ fun ApprovalMenu(
             stringResource(R.string.appr_pending_total, it.total)
         } ?: stringResource(R.string.action_loading),
     )
+}
+
+@Preview
+@Composable
+private fun ApprovalMenuPreview() {
+    MyeSalesTheme {
+        Surface {
+            ApprovalMenuContent(
+                counts = ApprovalCounts(leave = 2, customer = 3, display = 1, posm = 4, workPlan = 5),
+                onOpen = {},
+            )
+        }
+    }
 }

@@ -1,6 +1,6 @@
 # eSales Manager
 
-[![Android CI](https://github.com/CDuyTinh/eSalesManagerV2/actions/workflows/android.yml/badge.svg)](https://github.com/CDuyTinh/eSalesManagerV2/actions/workflows/android.yml)
+[![Android CI](https://github.com/CDuyTinh/eSalesManagerV2/actions/workflows/android.yml/badge.svg)](https://github.com/CDuyTinh/eSalesManagerV2/actions/workflows/android.yml) [![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/CDuyTinh/eSalesManagerV2/badges/coverage.json)](https://github.com/CDuyTinh/eSalesManagerV2/actions/workflows/android.yml)
 
 The supervisor's side of a field-sales system: see how the team's day and month are going, approve what reps send up, assign and plan work, ride a rep's route and coach them in the shop, and manage routes and targets. Reps use **[eSales SFA](https://github.com/CDuyTinh/eSalesSFAV2)**. Both apps share one Supabase (PostgreSQL) backend; its migrations and Edge Functions (the `mgr-*` ones are this app's) live in the SFA repository under [`supabase/`](https://github.com/CDuyTinh/eSalesSFAV2/tree/main/supabase).
 
@@ -19,6 +19,15 @@ The app follows a sales hierarchy: **supervisor** → **area manager** → **reg
 | **Reports** | Nine reports: daily activity, monthly sales, orders (Paging 3), SKU volume, programme sign-ups, work results, coaching results, today's sales tracking, and a staff location map. Each exports to CSV for Excel |
 | **Approvals** | Leave (with a calendar), new outlets (with photos, and a route to add them to), display / loyalty / POSM sign-ups, display results that confirm rewards, work plans; refusals take a reason, with common ones offered as chips |
 | **More** | The manager's own working day (clock in/out), leave, work notes, notifications, settings (appearance, language, password) |
+
+<p>
+  <img src="app/src/screenshots/DashboardTab_Dashboard.png" width="200" alt="Overview">
+  <img src="app/src/screenshots/TeamPlansScreen_TeamPlans_dark.png" width="200" alt="The team's work plans, dark theme">
+  <img src="app/src/screenshots/ApprovalMenu_ApprovalMenu.png" width="200" alt="Approvals">
+  <img src="app/src/screenshots/LoginScreen_Login_en.png" width="200" alt="Sign-in, in English">
+</p>
+
+*Overview, the team's work plans in the dark theme, approvals, and sign-in in English. These are the screenshot tests' reference pictures, drawn from the app's previews with invented data; CI compares every change against them.*
 
 ## Engineering highlights
 
@@ -60,10 +69,11 @@ Splitting it into Gradle modules like the SFA app is on the roadmap.
 
 ## Tests and CI
 
-- **283 JVM tests**:
+- **297 JVM tests**:
   - **Repositories against a stand-in for the Edge Functions** (MockWebServer, Retrofit built as the app builds it): approvals, reports, work plans, routes, Overview, EDAC coaching, work-with and in-store calls (stock count, an order taken for the rep, POSM, surveys, feedback), the manager's own day, outlets and targets. Each checks the request that goes out (path, query, body keys) and what the app makes of the reply, including errors and a dropped connection; writes with photos are checked to upload them first and to keep them on the phone when the server refuses. Replies are shaped after what the `mgr-*` functions return, so a renamed field on either side fails a test ([`FunctionServer.kt`](app/src/test/java/com/tinhcd/myesalesmanager/data/FunctionServer.kt)).
   - **ViewModels of the screens that decide something** (25 of the 43), with the repositories mocked and messages checked by resource id rather than wording ([`TestStrings.kt`](app/src/test/java/com/tinhcd/myesalesmanager/feature/TestStrings.kt)): the checks a form makes before it sends (a leave span that runs forwards, a POSM count and photo, feedback held to the server's own note and photo rules, every required EDAC criterion answered, a competitor survey answered for every pairing, a password that meets each rule), which call one dialog confirms depending on how it was opened (approve, refuse, cancel, or the manager's own plan sent up, done or called off), a route's call order moved one place at a time and an outlet's days saved in order, an order priced as the server will price it, one work-with call open at a time, photos replaced or deleted when abandoned, a slow answer for a filter just left not overwriting the new one, the Overview never past today and a wider filter letting go of the narrower ones, a coaching plan reopened rather than begun again, an optional update put off until a newer one appears, and each sign-in refusal said in the manager's words. Most of the 18 left load a list and filter it.
   - **Domain rules**, among them the 4-week route cycle, checked against values read from the database's own `mcl_week()`; the approval UI on Robolectric, paging and permission outcomes.
+- **Screenshot tests** with Roborazzi, as in the SFA app: every `@Preview`, found by ComposablePreviewScanner, is drawn on Robolectric and compared with its picture in [`app/src/screenshots`](app/src/screenshots); sign-in, Overview, approvals and the team's plans also dark and in English, 14 pictures in all ([`PreviewScreenshotTest.kt`](app/src/test/java/com/tinhcd/myesalesmanager/screenshots/PreviewScreenshotTest.kt)). The screens draw from their state alone, so a preview needs no ViewModel, only sample data fixed down to the date ([`PreviewSamples.kt`](app/src/main/java/com/tinhcd/myesalesmanager/feature/common/PreviewSamples.kt)). A changed screen fails CI until its picture is recorded again by a workflow on Linux that commits it ([`screenshots.yml`](.github/workflows/screenshots.yml)); on Windows with Smart App Control, where Robolectric's native graphics will not load, the tests report themselves skipped.
 - **Static analysis**: detekt with ktlint's formatting rules and the [Compose rules](https://mrmans0n.github.io/compose-rules/) running inside it, configured as in the SFA app ([`config/detekt/detekt.yml`](config/detekt/detekt.yml)). The 325 findings that predate it, mostly long lines, are listed in `app/detekt-baseline.xml`; new code must be clean. The bug detekt found in the SFA app's repositories, a cancelled request reported as a failed one, was here too; the error mapping now rethrows cancellation ([`ErrorMappingTest`](app/src/test/java/com/tinhcd/myesalesmanager/data/repository/ErrorMappingTest.kt)).
 - **Coverage** with Kover on every push: **35% of lines**, 64% of the data layer and 78% of the domain; most of the rest is Compose UI, which unit tests do not draw. CI fails below 34% and prints the figure on the run (`./gradlew :app:koverHtmlReportUnit` for the report).
 - **GitHub Actions** runs detekt, builds the debug APK, runs the unit tests with coverage, and Android Lint on each push and pull request, and turns a failure's root cause into annotations readable without signing in ([`.github/workflows/android.yml`](.github/workflows/android.yml)).
@@ -91,7 +101,7 @@ Requirements: Android Studio with JDK 21, and the backend from the [SFA reposito
 ## Roadmap
 
 - Feature modules with convention plugins, as in the SFA app.
-- More tests: the sign-in over supabase-kt; screenshot tests as in the SFA app.
+- More tests: the sign-in over supabase-kt.
 - Realtime updates for the staff map and pending approvals (Supabase Realtime).
 - Tablet layout: list and detail side by side for approvals.
-- Screenshots and a short demo video in this README.
+- A short demo video in this README.

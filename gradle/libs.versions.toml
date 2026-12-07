@@ -67,6 +67,10 @@ mockk = "1.14.7"
 # Android framework on the JVM, so Compose UI and Room tests run in CI without an emulator.
 robolectric = "4.14.1"
 androidxTestCore = "1.6.1"
+# Screenshot tests: every @Preview drawn on Robolectric. The scanner must be the
+# version this Roborazzi is built against (its own libs.versions.toml).
+roborazzi = "1.81.0"
+composablePreviewScanner = "0.9.1"
 
 # Static analysis. compose-rules 0.6.10 is built against detekt 2.0.0-alpha.7.
 detekt = "2.0.0-alpha.7"
@@ -151,6 +155,10 @@ turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 androidx-test-core = { group = "androidx.test", name = "core-ktx", version.ref = "androidxTestCore" }
+roborazzi = { group = "io.github.takahirom.roborazzi", name = "roborazzi", version.ref = "roborazzi" }
+roborazzi-compose = { group = "io.github.takahirom.roborazzi", name = "roborazzi-compose", version.ref = "roborazzi" }
+roborazzi-preview-scanner = { group = "io.github.takahirom.roborazzi", name = "roborazzi-compose-preview-scanner-support", version.ref = "roborazzi" }
+composable-preview-scanner = { group = "io.github.sergio-sastre.ComposablePreviewScanner", name = "android", version.ref = "composablePreviewScanner" }
 
 [plugins]
 # Static analysis: detekt, with ktlint's formatting rules and the Compose rules
@@ -168,3 +176,4 @@ kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "ko
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }

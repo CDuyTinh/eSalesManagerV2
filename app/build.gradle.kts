@@ -10,6 +10,14 @@ plugins {
     alias(libs.plugins.hilt)
     // Reads app/google-services.json (Firebase project esalesv2) for FCM.
     alias(libs.plugins.google.services)
+    // Screenshot tests: ./gradlew :app:recordRoborazziDebug / :app:verifyRoborazziDebug
+    alias(libs.plugins.roborazzi)
+}
+
+// The reference images live with the code, so a change to a screen shows up in
+// review as a changed picture.
+roborazzi {
+    outputDir.set(file("src/screenshots"))
 }
 
 /**
@@ -186,6 +194,10 @@ dependencies {
     testImplementation(libs.androidx.paging.testing)
     // Services and repositories against a stand-in for the Edge Functions.
     testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.preview.scanner)
+    testImplementation(libs.composable.preview.scanner)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

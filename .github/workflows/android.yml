@@ -17,6 +17,9 @@ jobs:
     name: Static analysis, build, unit tests, coverage, lint
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # For the badge job below.
+    outputs:
+      coverage: ${{ steps.coverage.outputs.app }}
 
     steps:
       - uses: actions/checkout@v4
@@ -57,9 +60,10 @@ jobs:
       # app/detekt-baseline.xml; a new one fails the push.
       # Unit tests include the Compose UI and Room tests, which run on the JVM
       # through Robolectric, so no emulator is needed.
-      # The release build runs R8 (signed with the debug key here: the release key
-      # is not on CI yet), so what R8 can see at build time -- a class missing
-      # behind a library, a broken keep rule -- fails the push.
+      # The release build runs R8 (signed with the debug key here; a tag's
+      # release is signed with the real one in release.yml), so what R8 can see
+      # at build time -- a class missing behind a library, a broken keep rule --
+      # fails the push.
       # Kover measures the unit tests as they run; koverVerifyUnit fails the push
       # if coverage drops below its floor.
       # Teed to a file so a failure can be raised as annotations below.
@@ -67,6 +71,19 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew detekt assembleDebug :app:assembleRelease testDebugUnitTest :app:koverXmlReportUnit :app:koverHtmlReportUnit :app:koverVerifyUnit :app:lintDebug --stacktrace 2>&1 | tee build.log
+
+      # Every @Preview drawn again and compared with its picture in
+      # app/src/screenshots, once screenshots.yml has recorded them. Run on its
+      # own, exactly as that workflow records: drawn after the rest of the suite,
+      # in the same JVM, a picture can come out differently.
+      - name: Screenshots
+        run: |
+          set -o pipefail
+          if ls app/src/screenshots/*.png > /dev/null 2>&1; then
+            ./gradlew :app:testDebugUnitTest --tests '*.PreviewScreenshotTest' -Proborazzi.test.verify=true --stacktrace 2>&1 | tee -a build.log
+          else
+            echo "No pictures yet; screenshots.yml records them."
+          fi
 
       # The job log needs a signed-in viewer; annotations do not. The lines that
       # say what broke -- the failing task, the root cause, compiler errors,
@@ -87,9 +104,11 @@ jobs:
             echo "::error::$line"
           done
 
-      # Coverage where anyone can read it: a notice on the run and a line in its
-      # summary, from the Kover report (line coverage).
+      # Coverage where anyone can read it: a notice on the run, a line in its
+      # summary and the badge in the README, from the Kover report (line
+      # coverage).
       - name: Coverage
+        id: coverage
         run: |
           # The last LINE counter in a Kover XML report is the total.
           pct() {
@@ -97,9 +116,11 @@ jobs:
               | sed -E 's/.*missed="([0-9]+)" covered="([0-9]+)".*/\1 \2/' \
               | awk '{ printf "%.1f", 100 * $2 / ($1 + $2) }'
           }
-          line="Line coverage: $(pct app/build/reports/kover/reportUnit.xml)%"
+          app=$(pct app/build/reports/kover/reportUnit.xml)
+          line="Line coverage: ${app}%"
           echo "::notice title=Coverage::$line"
           echo "$line" >> "$GITHUB_STEP_SUMMARY"
+          echo "app=$app" >> "$GITHUB_OUTPUT"
 
       - name: Debug APK
         uses: actions/upload-artifact@v4
@@ -119,4 +140,40 @@ jobs:
             app/build/reports/lint-results-debug.html
             app/build/reports/detekt/
             app/build/reports/kover/
+            app/build/outputs/roborazzi/
+            app/build/reports/roborazzi/
           retention-days: 14
+
+  # The coverage badge in the README reads a small file on the badges branch,
+  # which this job rewrites after each push to main. Kept off main so that
+  # updating it starts no build, and in one commit, force-pushed, so the branch
+  # never grows.
+  badge:
+    name: Coverage badge
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+      - name: Publish
+        env:
+          APP: ${{ needs.build.outputs.coverage }}
+          TOKEN: ${{ github.token }}
+        run: |
+          # shields.io's endpoint format; the colour rises with the figure.
+          badge() {
+            awk -v label="$1" -v p="$2" 'BEGIN {
+              c = p >= 80 ? "brightgreen" : p >= 60 ? "green" : p >= 40 ? "yellowgreen" : p >= 25 ? "yellow" : "orange"
+              printf "{\"schemaVersion\":1,\"label\":\"%s\",\"message\":\"%s%%\",\"color\":\"%s\"}\n", label, p, c
+            }'
+          }
+          mkdir badges && cd badges
+          git init -q -b badges
+          badge "coverage" "$APP" > coverage.json
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Coverage: $APP%"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges
