@@ -14,7 +14,15 @@ import com.tinhcd.myesalesmanager.domain.model.EdacAnswer
 import com.tinhcd.myesalesmanager.domain.model.EdacKind
 import com.tinhcd.myesalesmanager.domain.model.EdacObserved
 import com.tinhcd.myesalesmanager.domain.model.EdacStep
+import com.tinhcd.myesalesmanager.domain.model.Manager
+import com.tinhcd.myesalesmanager.domain.model.Position
+import io.mockk.coEvery
+import io.mockk.coVerifyOrder
+import io.mockk.every
+import io.mockk.just
 import io.mockk.mockk
+import io.mockk.runs
+import io.mockk.verify
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -28,20 +36,24 @@ import org.junit.Test
 /**
  * EDAC coaching, through mgr-edac: the day's sessions, each step's form, and
  * saving a step. The answers travel to mgr_edac_save as they are, so they use
- * its keys (criterion_id, value, yes, text, note). Finishing uploads photos
- * first and is not covered here.
+ * its keys (criterion_id, value, yes, text, note). Finishing uploads the two
+ * photos first: mgr_edac_finish checks both are in storage.
  */
 class EdacRepositoryTest {
 
     @get:Rule
     val functions = FunctionServer()
 
+    private val uploader = mockk<PhotoUploader>()
+    private val photos = mockk<PhotoStore>()
+    private val session = SessionStore()
+
     private val repository by lazy {
         EdacRepositoryImpl(
             service = functions.service(EdacService::class.java),
-            uploader = mockk<PhotoUploader>(),
-            photos = mockk<PhotoStore>(),
-            session = mockk<SessionStore>(),
+            uploader = uploader,
+            photos = photos,
+            session = session,
             json = NetworkModule.provideJson(),
         )
     }
@@ -155,5 +167,47 @@ class EdacRepositoryTest {
         val result = repository.save("t1", EdacStep.FINISH, null, emptyMap(), null, finish = false)
 
         assertEquals(DataResult.Failure(AppError.Rule("server", "Chưa tới bước này")), result)
+    }
+
+    // --- Finishing the day ------------------------------------------------------------
+
+    private fun photosUpload() {
+        session.current.value = Manager("m1", "gs01", "Nguyễn Văn Giám", Position.SS, "b0", "NPP01", "NPP Trung Tâm")
+        coEvery { photos.compress(any()) } returns 100_000L
+        coEvery { uploader.upload("m1", "edac-t1", "/cache/me.jpg", any()) } returns "m1/edac-t1/me.jpg"
+        coEvery { uploader.upload("m1", "edac-t1", "/cache/rep.jpg", any()) } returns "m1/edac-t1/rep.jpg"
+        every { uploader.deleteLocal(any()) } just runs
+    }
+
+    @Test
+    fun `finishing uploads both photos into the training's folder first, then sends their paths`() = runTest {
+        photosUpload()
+        functions.reply("""{"ok":true}""")
+
+        val result = repository.finish("t1", "  Đạt yêu cầu  ", supervisorPhoto = "/cache/me.jpg", salespersonPhoto = "/cache/rep.jpg")
+
+        assertEquals(DataResult.Success(Unit), result)
+        coVerifyOrder {
+            uploader.upload("m1", "edac-t1", "/cache/me.jpg", any())
+            uploader.upload("m1", "edac-t1", "/cache/rep.jpg", any())
+            uploader.deleteLocal("/cache/me.jpg")
+            uploader.deleteLocal("/cache/rep.jpg")
+        }
+        val body = functions.request().json
+        assertEquals("finish", body.field("action"))
+        assertEquals("Đạt yêu cầu", body.field("result"))
+        assertEquals("m1/edac-t1/me.jpg", body.field("supervisor_photo"))
+        assertEquals("m1/edac-t1/rep.jpg", body.field("salesperson_photo"))
+    }
+
+    @Test
+    fun `a finish refused keeps both photos on the phone`() = runTest {
+        photosUpload()
+        functions.reply("""{"code":"P0001","message":"Chưa xong bước Đánh giá"}""", code = 409)
+
+        val result = repository.finish("t1", "Đạt", "/cache/me.jpg", "/cache/rep.jpg")
+
+        assertEquals(DataResult.Failure(AppError.Rule("server", "Chưa xong bước Đánh giá")), result)
+        verify(exactly = 0) { uploader.deleteLocal(any()) }
     }
 }

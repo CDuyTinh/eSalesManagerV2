@@ -60,12 +60,12 @@ Splitting it into Gradle modules like the SFA app is on the roadmap.
 
 ## Tests and CI
 
-- **130 JVM tests**:
-  - **Repositories against a stand-in for the Edge Functions** (MockWebServer, Retrofit built as the app builds it): approvals, reports, work plans, routes, Overview and EDAC coaching. Each checks the request that goes out (path, query, body keys) and what the app makes of the reply, including errors and a dropped connection. Replies are shaped after what the `mgr-*` functions return, so a renamed field on either side fails a test ([`FunctionServer.kt`](app/src/test/java/com/tinhcd/myesalesmanager/data/FunctionServer.kt)).
+- **167 JVM tests**:
+  - **Repositories against a stand-in for the Edge Functions** (MockWebServer, Retrofit built as the app builds it): approvals, reports, work plans, routes, Overview, EDAC coaching, work-with and in-store calls (stock count, an order taken for the rep, POSM, surveys, feedback), the manager's own day, outlets and targets. Each checks the request that goes out (path, query, body keys) and what the app makes of the reply, including errors and a dropped connection; writes with photos are checked to upload them first and to keep them on the phone when the server refuses. Replies are shaped after what the `mgr-*` functions return, so a renamed field on either side fails a test ([`FunctionServer.kt`](app/src/test/java/com/tinhcd/myesalesmanager/data/FunctionServer.kt)).
   - **ViewModels**: the report filters and periods, exporting every page of orders, the assign-work form and its three ways of saving, leave approval.
   - **Domain rules**, among them the 4-week route cycle, checked against values read from the database's own `mcl_week()`; the approval UI on Robolectric, paging and permission outcomes.
 - **Static analysis**: detekt with ktlint's formatting rules and the [Compose rules](https://mrmans0n.github.io/compose-rules/) running inside it, configured as in the SFA app ([`config/detekt/detekt.yml`](config/detekt/detekt.yml)). The 325 findings that predate it, mostly long lines, are listed in `app/detekt-baseline.xml`; new code must be clean. The bug detekt found in the SFA app's repositories, a cancelled request reported as a failed one, was here too; the error mapping now rethrows cancellation ([`ErrorMappingTest`](app/src/test/java/com/tinhcd/myesalesmanager/data/repository/ErrorMappingTest.kt)).
-- **Coverage** with Kover on every push: **17% of lines**, 34% of the data layer and 55% of the domain; most of the rest is Compose UI, which unit tests do not draw. CI fails below 16% and prints the figure on the run (`./gradlew :app:koverHtmlReportUnit` for the report).
+- **Coverage** with Kover on every push: **26% of lines**, 64% of the data layer and 76% of the domain; most of the rest is Compose UI, which unit tests do not draw. CI fails below 25% and prints the figure on the run (`./gradlew :app:koverHtmlReportUnit` for the report).
 - **GitHub Actions** runs detekt, builds the debug APK, runs the unit tests with coverage, and Android Lint on each push and pull request, and turns a failure's root cause into annotations readable without signing in ([`.github/workflows/android.yml`](.github/workflows/android.yml)).
 - The backend's SQL tests are in the SFA repository.
 
@@ -85,7 +85,7 @@ Requirements: Android Studio with JDK 21, and the backend from the [SFA reposito
 ## Roadmap
 
 - Feature modules with convention plugins, as in the SFA app.
-- More tests: the remaining repositories (in-store, work-with, personal) and the ViewModels of the other screens; screenshot tests as in the SFA app.
+- More tests: the ViewModels of the other screens, and the sign-in over supabase-kt; screenshot tests as in the SFA app.
 - Realtime updates for the staff map and pending approvals (Supabase Realtime).
 - Tablet layout: list and detail side by side for approvals.
 - Release builds signed and published from CI (Firebase App Distribution).
