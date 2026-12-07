@@ -72,7 +72,7 @@ subprojects {
             }
             // A floor just under where coverage stands (2026-12): it can rise, not slip.
             verify {
-                rule("Whole app") { minBound(4) }
+                rule("Whole app") { minBound(16) }
             }
         }
     }
