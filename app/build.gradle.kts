@@ -12,6 +12,21 @@ plugins {
     alias(libs.plugins.google.services)
 }
 
+/**
+ * A release's version, from the tag CI builds it for: -PreleaseVersion=1.4.2
+ * gives versionName "1.4.2" and versionCode 10402 (major × 10000 + minor ×
+ * 100 + patch), so each later tag installs over the one before and the
+ * server's manager_version_* settings can name it. Null on a developer's
+ * machine, which builds 1.0 (1).
+ */
+val releaseVersion: String? = providers.gradleProperty("releaseVersion").orNull
+
+fun versionCodeOf(version: String): Int {
+    val (major, minor, patch) = Regex("""(\d+)\.(\d{1,2})\.(\d{1,2})""").matchEntire(version)?.destructured
+        ?: error("releaseVersion is major.minor.patch with minor and patch below 100, not \"$version\"")
+    return major.toInt() * 10_000 + minor.toInt() * 100 + patch.toInt()
+}
+
 /** The release signing key, read where the build runs; never in git. */
 data class ReleaseKey(val storeFile: String, val storePassword: String, val keyAlias: String, val keyPassword: String)
 
@@ -49,23 +64,26 @@ android {
         applicationId = "com.tinhcd.myesalesmanager"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = releaseVersion?.let { versionCodeOf(it) } ?: 1
+        versionName = releaseVersion ?: "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Keys come from local.properties (gitignored), and point at the same
-        // Supabase project MyeSalesSFA uses: both apps share one database.
+        // Keys come from local.properties (gitignored), or on CI from the
+        // environment, which the release workflow fills from the repository's
+        // secrets. They point at the same Supabase project MyeSalesSFA uses:
+        // both apps share one database.
         val props = Properties().apply {
             val f = rootProject.file("local.properties")
             if (f.exists()) f.inputStream().use { stream -> load(stream) }
         }
-        buildConfigField("String", "SUPABASE_URL", "\"${props.getProperty("supabase.url") ?: ""}\"")
+        fun value(property: String, env: String): String = props.getProperty(property) ?: System.getenv(env) ?: ""
+        buildConfigField("String", "SUPABASE_URL", "\"${value("supabase.url", "SUPABASE_URL")}\"")
         buildConfigField(
             "String", "SUPABASE_PUBLISHABLE_KEY",
-            "\"${props.getProperty("supabase.publishableKey") ?: ""}\"",
+            "\"${value("supabase.publishableKey", "SUPABASE_PUBLISHABLE_KEY")}\"",
         )
-        manifestPlaceholders["mapsApiKey"] = props.getProperty("maps.apiKey") ?: ""
+        manifestPlaceholders["mapsApiKey"] = value("maps.apiKey", "MAPS_API_KEY")
     }
 
     signingConfigs {
@@ -87,9 +105,16 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // The release key where it is configured; elsewhere (CI builds debug
-            // only) the debug key, so a release build still installs.
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            // The release key where it is configured; elsewhere (the CI check
+            // builds debug only) the debug key, so a release build still
+            // installs. Never for a versioned release, which a tester would
+            // install and then be unable to update from the real key.
+            signingConfig = signingConfigs.findByName("release")
+                ?: if (releaseVersion != null) {
+                    error("A versioned release needs the release key: RELEASE_STORE_FILE ... RELEASE_KEY_PASSWORD")
+                } else {
+                    signingConfigs.getByName("debug")
+                }
         }
     }
     compileOptions {

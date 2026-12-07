@@ -67,6 +67,7 @@ Splitting it into Gradle modules like the SFA app is on the roadmap.
 - **Static analysis**: detekt with ktlint's formatting rules and the [Compose rules](https://mrmans0n.github.io/compose-rules/) running inside it, configured as in the SFA app ([`config/detekt/detekt.yml`](config/detekt/detekt.yml)). The 325 findings that predate it, mostly long lines, are listed in `app/detekt-baseline.xml`; new code must be clean. The bug detekt found in the SFA app's repositories, a cancelled request reported as a failed one, was here too; the error mapping now rethrows cancellation ([`ErrorMappingTest`](app/src/test/java/com/tinhcd/myesalesmanager/data/repository/ErrorMappingTest.kt)).
 - **Coverage** with Kover on every push: **35% of lines**, 64% of the data layer and 78% of the domain; most of the rest is Compose UI, which unit tests do not draw. CI fails below 34% and prints the figure on the run (`./gradlew :app:koverHtmlReportUnit` for the report).
 - **GitHub Actions** runs detekt, builds the debug APK, runs the unit tests with coverage, and Android Lint on each push and pull request, and turns a failure's root cause into annotations readable without signing in ([`.github/workflows/android.yml`](.github/workflows/android.yml)).
+- **Releases from a tag**: pushing `v1.2.0` builds an App Bundle for Google Play and an APK, signed with the upload key kept in the repository's secrets and versioned from the tag (versionCode 10200, so each tag installs over the one before and the server's `manager_version_*` settings can name it). The workflow checks the signature is not the debug key, attaches both files to a draft GitHub release with the commits since the previous tag as notes, keeps R8's mapping file for reading crashes, and sends the APK to the testers on Firebase App Distribution. A missing secret stops the run rather than shipping a debug-signed build or one with no server; run by hand, it checks the secrets without publishing ([`.github/workflows/release.yml`](.github/workflows/release.yml)).
 - The backend's SQL tests are in the SFA repository.
 
 ## Build and run
@@ -81,6 +82,11 @@ Requirements: Android Studio with JDK 21, and the backend from the [SFA reposito
    ```
 2. Add `app/google-services.json` from a Firebase project of your own (for FCM).
 3. Build: `./gradlew :app:assembleDebug`
+4. Release: add the secrets listed at the top of [`release.yml`](.github/workflows/release.yml) to the repository (the keystore as base64, its passwords and alias, the Supabase URL and key, optionally the Maps key and a Firebase service account), run the Release workflow by hand once to check them, then tag:
+   ```bash
+   git tag v1.0.0 && git push origin v1.0.0
+   ```
+   A local release build reads the same values from `local.properties` (`release.storeFile`, `release.storePassword`, `release.keyAlias`, `release.keyPassword`); `-PreleaseVersion=1.0.0` sets its version.
 
 ## Roadmap
 
@@ -88,5 +94,4 @@ Requirements: Android Studio with JDK 21, and the backend from the [SFA reposito
 - More tests: the sign-in over supabase-kt; screenshot tests as in the SFA app.
 - Realtime updates for the staff map and pending approvals (Supabase Realtime).
 - Tablet layout: list and detail side by side for approvals.
-- Release builds signed and published from CI (Firebase App Distribution).
 - Screenshots and a short demo video in this README.
