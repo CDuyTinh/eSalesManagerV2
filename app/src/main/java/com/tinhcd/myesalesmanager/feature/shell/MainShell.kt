@@ -55,6 +55,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -183,6 +184,8 @@ fun MainShell(
                         onClick = { tab = index },
                         icon = { Icon(t.icon, contentDescription = null) },
                         label = { Text(stringResource(t.label)) },
+                        // For the end-to-end test: tab_OVERVIEW ... tab_OTHER.
+                        modifier = Modifier.testTag("tab_${t.name}"),
                     )
                 }
             }

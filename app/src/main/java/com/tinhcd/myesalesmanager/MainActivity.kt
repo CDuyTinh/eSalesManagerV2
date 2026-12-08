@@ -22,6 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.ViewModel
@@ -116,9 +118,14 @@ class MainActivity : ComponentActivity() {
                 val start by rootViewModel.startDestination.collectAsStateWithLifecycle()
                 val rejectReasons by rootViewModel.rejectReasons.collectAsStateWithLifecycle()
                 CompositionLocalProvider(LocalRejectReasons provides rejectReasons) {
-                    when (val destination = start) {
-                        null -> SplashHold()
-                        else -> AppNavHost(startDestination = destination)
+                    // Test tags readable as resource ids, so an end-to-end test
+                    // (.maestro) finds a tab by its tag, not by a label that
+                    // also appears on a screen.
+                    Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+                        when (val destination = start) {
+                            null -> SplashHold()
+                            else -> AppNavHost(startDestination = destination)
+                        }
                     }
                 }
             }

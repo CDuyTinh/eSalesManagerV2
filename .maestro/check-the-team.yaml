@@ -1,0 +1,47 @@
+# End to end on a real phone against the real backend: a supervisor's first
+# look at the team, read only. Opens the app (signing in when there is no
+# session), checks that Overview shows the day, opens the team's work plans,
+# then the approvals menu. Nothing is written: no ruling, no assignment.
+#
+#   maestro test .maestro/check-the-team.yaml -e USERNAME=<supervisor> -e PASSWORD=<password>
+#
+# Labels are matched in either of the app's languages; the tabs by their test
+# tags (tab_<TAB>), since a label like "Tasks" also names a screen.
+# Screenshots land in the run's folder under ~/.maestro/tests.
+appId: com.tinhcd.myesalesmanager
+name: Check the team (read only)
+tags:
+  - smoke
+---
+- launchApp:
+    clearState: false
+- runFlow:
+    when:
+      visible: "Sign in|Đăng nhập"
+    file: sign-in.yaml
+
+# Overview: the day's figures, not an error.
+- extendedWaitUntil:
+    visible: "Today|Trong ngày"
+    timeout: 20000
+- assertNotVisible: "Could not load the figures|Không tải được số liệu"
+- takeScreenshot: overview
+
+# The team's work plans, from the Tasks tab.
+- tapOn:
+    id: "tab_TASKS"
+- tapOn: "Team tasks|Công việc của nhóm"
+- extendedWaitUntil:
+    visible: "All.*|Tất cả.*"
+    timeout: 15000
+- assertNotVisible: ".*(No network connection|Không có kết nối mạng).*"
+- takeScreenshot: team-plans
+- back
+
+# The approvals menu and how much is waiting.
+- tapOn:
+    id: "tab_APPROVALS"
+- extendedWaitUntil:
+    visible: "(Waiting for approval|Đang chờ duyệt): [0-9]+"
+    timeout: 15000
+- takeScreenshot: approvals
