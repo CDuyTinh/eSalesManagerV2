@@ -29,6 +29,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -118,7 +120,9 @@ fun PrimaryButton(
         enabled = enabled && !loading,
         modifier = modifier
             .fillMaxWidth()
-            .height(height),
+            .height(height)
+            // The spinner says nothing: TalkBack still reads what the button does.
+            .semantics { if (loading) contentDescription = text },
     ) {
         if (loading) {
             CircularProgressIndicator(
@@ -190,7 +194,10 @@ fun SearchBox(
                         color = MaterialTheme.colorScheme.onSurface,
                     ),
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth()
+                        // The placeholder is drawn beside the field, not in it: say it
+                        // here, or TalkBack announces a bare edit box.
+                        .semantics { contentDescription = placeholder },
                 )
             }
             if (query.isNotEmpty()) {

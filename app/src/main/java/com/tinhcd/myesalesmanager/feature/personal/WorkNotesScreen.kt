@@ -18,7 +18,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -44,6 +43,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.ActionFab
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.DatePickDialog
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
@@ -192,10 +192,10 @@ fun WorkNotesScreen(onBack: () -> Unit, viewModel: WorkNotesViewModel = hiltView
                         NoteCard(n, onComplete = { viewModel.askComplete(n) }, onDelete = { viewModel.askDelete(n) })
                     }
                 }
-                ExtendedFloatingActionButton(
+                ActionFab(
+                    label = stringResource(R.string.mg_136),
+                    icon = Icons.Default.Add,
                     onClick = viewModel::newNote,
-                    icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                    text = { Text(stringResource(R.string.mg_136)) },
                     modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
                 )
             }

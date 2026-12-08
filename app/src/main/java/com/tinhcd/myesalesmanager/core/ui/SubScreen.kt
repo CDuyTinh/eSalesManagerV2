@@ -26,6 +26,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.theme.brand
@@ -67,7 +69,13 @@ fun SubScreen(
                     )
                 }
                 Column(Modifier.weight(1f)) {
-                    Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.brand.onHeader)
+                    Text(
+                        title,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.brand.onHeader,
+                        // The screen's name: TalkBack users jump between headings.
+                        modifier = Modifier.semantics { heading() },
+                    )
                     if (subtitle != null) {
                         Text(subtitle, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.brand.onHeader)
                     }

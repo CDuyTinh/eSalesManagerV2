@@ -17,7 +17,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +41,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.ActionFab
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.DatePickDialog
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
@@ -180,10 +180,10 @@ fun MyLeaveScreen(onBack: () -> Unit, viewModel: MyLeaveViewModel = hiltViewMode
                     }
                     items(board.requests, key = { it.id }) { l -> LeaveCard(l) { viewModel.askWithdraw(l) } }
                 }
-                ExtendedFloatingActionButton(
+                ActionFab(
+                    label = stringResource(R.string.mg_99),
+                    icon = Icons.Default.Add,
                     onClick = viewModel::newRequest,
-                    icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                    text = { Text(stringResource(R.string.mg_99)) },
                     modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
                 )
             }

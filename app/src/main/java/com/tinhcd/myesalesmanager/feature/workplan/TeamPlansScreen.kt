@@ -14,7 +14,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +38,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.ActionFab
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
 import com.tinhcd.myesalesmanager.core.ui.MonthCalendar
@@ -322,10 +322,10 @@ private fun TeamPlansContent(
         }
 
         Row(Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.End) {
-            ExtendedFloatingActionButton(
+            ActionFab(
+                label = if (state.mine) stringResource(R.string.mg_303) else stringResource(R.string.mg_304),
+                icon = Icons.Default.Add,
                 onClick = onAssign,
-                icon = { Icon(Icons.Default.Add, contentDescription = null) },
-                text = { Text(if (state.mine) stringResource(R.string.mg_303) else stringResource(R.string.mg_304)) },
             )
         }
     }
