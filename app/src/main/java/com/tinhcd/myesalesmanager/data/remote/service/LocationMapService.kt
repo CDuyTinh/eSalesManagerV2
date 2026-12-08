@@ -18,12 +18,16 @@ data class MapVisitDto(
     @SerialName("check_out_at") val checkOutAt: String? = null,
     val status: String? = null,
     @SerialName("distance_m") val distanceM: Double? = null,
+    /** The phone marked the check-in fix as coming from a mock location app. */
+    val mock: Boolean = false,
 )
 
 @Serializable
 data class RepDayDto(
     val rep: StaffBriefDto,
     @SerialName("clock_in") val clockIn: String? = null,
+    /** The day's clock-in fix came from a mock location app, as the phone said. */
+    @SerialName("clock_in_mock") val clockInMock: Boolean = false,
     /** sr for a rep; ss when an area or regional manager sees a supervisor's own day. */
     val position: String = "sr",
     @SerialName("clock_out") val clockOut: String? = null,

@@ -735,6 +735,8 @@
     <string name="cust_field_lat">Vĩ độ</string>
     <string name="cust_field_lng">Kinh độ</string>
     <string name="map_last_seen">%1$s — vị trí cuối</string>
+    <string name="map_mock_count">Vị trí từ ứng dụng giả lập GPS: %1$s</string>
+    <string name="map_mock_pin">⚠ GPS giả lập</string>
     <string name="clock_out_at">ra %1$s</string>
     <string name="battery_pct">pin %1$d%%</string>
     <string name="route_title">Tuyến</string>

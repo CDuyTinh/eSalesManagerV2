@@ -222,6 +222,16 @@ private fun RepLegend(d: RepDay, colour: Color) {
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // The phone said these fixes came from a mock location app: a flag
+            // for the supervisor to look into, which the pins name one by one.
+            if (d.mockCount > 0) {
+                Text(
+                    stringResource(R.string.map_mock_count, d.mockCount),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.error,
+                )
+            }
         }
     }
 }
@@ -266,6 +276,7 @@ private fun OsmMap(days: List<RepDay>, colours: Map<String, Color>) {
                             d.rep.name,
                             v.checkInAt?.let { view.context.getString(R.string.mgt_43, formatDateTime(it).takeLast(5)) },
                             v.checkOutAt?.let { view.context.getString(R.string.clock_out_at, formatDateTime(it).takeLast(5)) },
+                            view.context.getString(R.string.map_mock_pin).takeIf { v.mock },
                         ).joinToString(" · ")
                     },
                 )

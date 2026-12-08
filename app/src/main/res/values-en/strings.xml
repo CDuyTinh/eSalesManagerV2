@@ -732,6 +732,8 @@
     <string name="cust_field_lat">Latitude</string>
     <string name="cust_field_lng">Longitude</string>
     <string name="map_last_seen">%1$s — last seen</string>
+    <string name="map_mock_count">From a mock location app: %1$s</string>
+    <string name="map_mock_pin">⚠ Mock location</string>
     <string name="clock_out_at">out %1$s</string>
     <string name="battery_pct">battery %1$d%%</string>
     <string name="route_title">Route</string>

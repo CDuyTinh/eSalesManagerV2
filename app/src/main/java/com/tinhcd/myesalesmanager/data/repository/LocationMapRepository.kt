@@ -27,6 +27,7 @@ class LocationMapRepository @Inject constructor(
                     rep = StaffBrief(r.rep.id, r.rep.code, r.rep.name),
                     isSupervisor = r.position != "sr",
                     clockIn = r.clockIn,
+                    clockInMock = r.clockInMock,
                     clockOut = r.clockOut,
                     path = r.path.mapNotNull { p ->
                         val lat = p.getOrNull(0)?.jsonPrimitive?.doubleOrNull
@@ -38,7 +39,10 @@ class LocationMapRepository @Inject constructor(
                         }
                     },
                     visits = r.visits.map {
-                        MapVisit(it.customerCode, it.customerName, it.lat, it.lng, it.checkInAt, it.checkOutAt, it.status, it.distanceM)
+                        MapVisit(
+                            it.customerCode, it.customerName, it.lat, it.lng, it.checkInAt, it.checkOutAt, it.status, it.distanceM,
+                            mock = it.mock,
+                        )
                     },
                 )
             },
