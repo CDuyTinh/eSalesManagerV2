@@ -41,6 +41,15 @@
     <!-- Cài đặt -->
     <string name="settings_appearance">Giao diện</string>
     <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_security">Bảo mật</string>
+    <string name="app_lock_title">Khoá ứng dụng</string>
+    <string name="app_lock_desc">Hỏi vân tay hoặc mã khoá màn hình khi mở ứng dụng, và khi quay lại sau hơn 2 phút.</string>
+    <string name="app_lock_unavailable">Hãy đặt khoá màn hình cho máy trước để dùng tính năng này.</string>
+    <string name="app_lock_confirm_on">Xác nhận để bật khoá ứng dụng</string>
+    <string name="app_lock_prompt_title">Mở khoá eSales Manager</string>
+    <string name="app_lock_prompt_subtitle">Dùng vân tay hoặc mã khoá màn hình</string>
+    <string name="app_lock_locked">Ứng dụng đang khoá</string>
+    <string name="app_lock_unlock">Mở khoá</string>
     <string name="theme_system">Hệ thống</string>
     <string name="theme_light">Sáng</string>
     <string name="theme_dark">Tối</string>

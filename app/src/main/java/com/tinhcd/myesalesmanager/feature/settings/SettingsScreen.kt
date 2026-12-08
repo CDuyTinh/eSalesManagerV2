@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.SubScreen
 
-/** Cài đặt: how the app looks and which language it speaks on this phone. Kept on the phone, not the account. */
+/** Cài đặt: how the app looks, which language it speaks, and whether it locks, on this phone. Kept on the phone, not the account. */
 @Composable
 fun SettingsScreen(onBack: () -> Unit) {
     SubScreen(title = stringResource(R.string.personal_settings), onBack = onBack) { padding ->
@@ -28,6 +28,8 @@ fun SettingsScreen(onBack: () -> Unit) {
             AppearanceCard()
             Text(stringResource(R.string.settings_language), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             LanguageCard()
+            Text(stringResource(R.string.settings_security), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            AppLockCard()
         }
     }
 }

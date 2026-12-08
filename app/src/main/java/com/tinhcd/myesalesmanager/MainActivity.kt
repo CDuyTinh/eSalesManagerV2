@@ -2,9 +2,9 @@ package com.tinhcd.myesalesmanager
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
-import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -26,9 +26,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
+import com.tinhcd.myesalesmanager.core.security.AppLock
+import com.tinhcd.myesalesmanager.core.security.AppLockGate
+import com.tinhcd.myesalesmanager.core.security.AppLockSettings
+import com.tinhcd.myesalesmanager.core.security.canUnlockWithDevice
+import com.tinhcd.myesalesmanager.core.security.confirmOwner
 import com.tinhcd.myesalesmanager.core.ui.theme.LanguageSettings
 import com.tinhcd.myesalesmanager.core.ui.theme.MyeSalesTheme
 import com.tinhcd.myesalesmanager.core.ui.theme.ThemeSettings
@@ -63,8 +70,9 @@ private const val SPLASH_MIN_MS = 1_200L
  */
 private const val SPLASH_MAX_MS = 8_000L
 
+// A FragmentActivity: the system's unlock prompt (BiometricPrompt) attaches to one.
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : FragmentActivity() {
 
     // singleTop: a notification tapped while the app is open arrives here
     // instead of starting a second copy of the activity.
@@ -77,6 +85,10 @@ class MainActivity : ComponentActivity() {
     private val rootViewModel: RootViewModel by viewModels()
 
     @Inject lateinit var themeSettings: ThemeSettings
+
+    @Inject lateinit var appLock: AppLock
+
+    @Inject lateinit var appLockSettings: AppLockSettings
 
     // Ngôn ngữ: every resource this activity reads comes from a context set to
     // the app's language, not the phone's.
@@ -117,19 +129,48 @@ class MainActivity : ComponentActivity() {
             MyeSalesTheme(darkTheme = dark) {
                 val start by rootViewModel.startDestination.collectAsStateWithLifecycle()
                 val rejectReasons by rootViewModel.rejectReasons.collectAsStateWithLifecycle()
+                val locked by appLock.locked.collectAsStateWithLifecycle()
                 CompositionLocalProvider(LocalRejectReasons provides rejectReasons) {
-                    // Test tags readable as resource ids, so an end-to-end test
-                    // (.maestro) finds a tab by its tag, not by a label that
-                    // also appears on a screen.
-                    Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
-                        when (val destination = start) {
-                            null -> SplashHold()
-                            else -> AppNavHost(startDestination = destination)
+                    AppLockGate(locked = locked, onUnlock = ::unlock) {
+                        // Test tags readable as resource ids, so an end-to-end test
+                        // (.maestro) finds a tab by its tag, not by a label that
+                        // also appears on a screen.
+                        Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+                            when (val destination = start) {
+                                null -> SplashHold()
+                                else -> AppNavHost(startDestination = destination)
+                            }
                         }
                     }
                 }
             }
         }
+
+        // With the lock on, the recent-apps view shows no picture of the screen
+        // either (Android 13 on), or it would show what the lock hides.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            lifecycleScope.launch {
+                appLockSettings.enabled.collect { on -> setRecentsScreenshotEnabled(!on) }
+            }
+        }
+    }
+
+    /**
+     * Asks the phone to confirm its owner. With no screen lock left on the
+     * phone (removed since the lock was turned on) there is nothing to unlock
+     * with, so the lock turns itself off rather than keeping its owner out:
+     * removing a screen lock already needed it.
+     */
+    private fun unlock() {
+        if (!canUnlockWithDevice(this)) {
+            appLockSettings.set(false)
+            appLock.unlocked()
+            return
+        }
+        confirmOwner(
+            title = getString(R.string.app_lock_prompt_title),
+            subtitle = getString(R.string.app_lock_prompt_subtitle),
+        ) { ok -> if (ok) appLock.unlocked() }
     }
 }
 
