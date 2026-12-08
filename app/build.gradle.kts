@@ -12,6 +12,8 @@ plugins {
     alias(libs.plugins.google.services)
     // Screenshot tests: ./gradlew :app:recordRoborazziDebug / :app:verifyRoborazziDebug
     alias(libs.plugins.roborazzi)
+    // Ships the profile :baselineprofile generates (src/release/generated).
+    alias(libs.plugins.baselineprofile)
 }
 
 // The reference images live with the code, so a change to a screen shows up in
@@ -143,6 +145,8 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.biometric)
+    implementation(libs.androidx.profileinstaller)
+    baselineProfile(project(":baselineprofile"))
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)

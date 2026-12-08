@@ -1,5 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.auth
 
+import androidx.activity.compose.ReportDrawn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -53,6 +54,9 @@ fun LoginScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     LaunchedEffect(state.signedIn) { if (state.signedIn) onSignedIn() }
+
+    // Signed out, the form is the first screen, and it is complete as drawn.
+    ReportDrawn()
 
     LoginContent(
         state = state,

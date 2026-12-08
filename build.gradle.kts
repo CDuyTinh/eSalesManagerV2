@@ -9,6 +9,8 @@ plugins {
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.kover) apply false
     alias(libs.plugins.roborazzi) apply false
+    alias(libs.plugins.android.test) apply false
+    alias(libs.plugins.baselineprofile) apply false
 }
 
 // Same pin as MyeSalesSFA: AGP 9.2.1 compiles with Kotlin 2.2.0, which cannot read
@@ -51,7 +53,9 @@ subprojects {
 //   ./gradlew :app:koverHtmlReportUnit     app/build/reports/kover/htmlUnit/index.html
 //   ./gradlew :app:koverLogUnit            the line coverage, printed
 // Generated code is left out, as in MyeSalesSFA.
+// :baselineprofile is left out: it holds device journeys, not tests of the app.
 subprojects {
+    if (name == "baselineprofile") return@subprojects
     apply(plugin = "org.jetbrains.kotlinx.kover")
     extensions.configure<kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension> {
         currentProject {

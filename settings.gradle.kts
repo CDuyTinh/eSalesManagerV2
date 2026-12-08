@@ -29,3 +29,7 @@ rootProject.name = "MyeSalesManager"
 // navigation); the rule that domain/ imports nothing from android.* or data/ is
 // kept by convention instead of by the build.
 include(":app")
+
+// Generates the Baseline Profile and runs the startup benchmark against :app, on a
+// connected phone.
+include(":baselineprofile")

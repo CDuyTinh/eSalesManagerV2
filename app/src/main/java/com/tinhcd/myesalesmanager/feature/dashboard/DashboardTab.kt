@@ -1,5 +1,6 @@
 package com.tinhcd.myesalesmanager.feature.dashboard
 
+import androidx.activity.compose.ReportDrawnWhen
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -165,6 +166,10 @@ class DashboardViewModel @Inject constructor(
 @Composable
 fun DashboardTab(viewModel: DashboardViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    // Fully drawn once the team's figures are on screen: the startup benchmark
+    // times this, not the first frame of the skeleton.
+    ReportDrawnWhen { state.data != null }
 
     LifecycleResumeEffect(Unit) {
         viewModel.refresh()
