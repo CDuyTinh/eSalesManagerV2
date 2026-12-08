@@ -88,10 +88,12 @@ internal fun ReportFilterScreen(
     to: LocalDate,
     onDismiss: () -> Unit,
     onApply: (anchor: LocalDate, from: LocalDate, to: LocalDate) -> Unit,
+    // Bounds what may be picked and dates the presets; a preview passes a fixed
+    // day, so its picture does not change with the date.
+    today: LocalDate = todayVn(),
 ) {
     BackHandler(onBack = onDismiss)
 
-    val today = todayVn()
     var draftDate by rememberSaveable { mutableStateOf(anchor) }
     var draftMonth by rememberSaveable { mutableStateOf(anchor.withDayOfMonth(1)) }
     var draftFrom by rememberSaveable { mutableStateOf(from) }
@@ -424,6 +426,7 @@ private fun RangeFilterPreview() {
             anchor = LocalDate.of(2026, 11, 1),
             from = LocalDate.of(2026, 11, 1),
             to = LocalDate.of(2026, 11, 1),
+            today = LocalDate.of(2026, 12, 7),
             onDismiss = {},
             onApply = { _, _, _ -> },
         )
@@ -439,6 +442,7 @@ private fun MonthFilterPreview() {
             anchor = LocalDate.of(2026, 11, 1),
             from = LocalDate.of(2026, 11, 1),
             to = LocalDate.of(2026, 11, 1),
+            today = LocalDate.of(2026, 12, 7),
             onDismiss = {},
             onApply = { _, _, _ -> },
         )
