@@ -23,6 +23,7 @@ import androidx.compose.material.icons.automirrored.filled.Assignment
 import androidx.compose.material.icons.automirrored.filled.FactCheck
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.EditNote
@@ -107,6 +108,7 @@ fun MainShell(
     onOpenTask: (TaskTarget) -> Unit,
     onOpenReport: (ReportKind) -> Unit,
     onOpenPersonal: (PersonalTarget) -> Unit,
+    onOpenAsk: () -> Unit,
     viewModel: ShellViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -174,7 +176,9 @@ fun MainShell(
             // The grid tabs carry the header's colour on into a rounded band of
             // their own, so the header itself stays square above them.
             val gridTab = Tab.entries[tab] in GridTabs
-            Header(state.manager, unread, rounded = !gridTab) { onOpenPersonal(PersonalTarget.NOTIFICATIONS) }
+            Header(state.manager, unread, rounded = !gridTab, onAsk = onOpenAsk) {
+                onOpenPersonal(PersonalTarget.NOTIFICATIONS)
+            }
         },
         bottomBar = {
             NavigationBar {
@@ -212,7 +216,7 @@ fun MainShell(
 }
 
 @Composable
-private fun Header(manager: Manager?, unread: Int, rounded: Boolean, onBell: () -> Unit) {
+private fun Header(manager: Manager?, unread: Int, rounded: Boolean, onAsk: () -> Unit, onBell: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -234,6 +238,9 @@ private fun Header(manager: Manager?, unread: Int, rounded: Boolean, onBell: () 
                     color = MaterialTheme.brand.onHeader,
                 )
             }
+        }
+        IconButton(onClick = onAsk) {
+            Icon(Icons.Default.AutoAwesome, contentDescription = stringResource(R.string.ask_title), tint = MaterialTheme.brand.onHeader)
         }
         IconButton(onClick = onBell) {
             BadgedBox(badge = { if (unread > 0) Badge { Text(if (unread > 99) "99+" else "$unread") } }) {

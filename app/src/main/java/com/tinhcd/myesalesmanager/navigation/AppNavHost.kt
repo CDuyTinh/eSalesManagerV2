@@ -21,6 +21,7 @@ import com.tinhcd.myesalesmanager.feature.approval.DisplayResultApprovalScreen
 import com.tinhcd.myesalesmanager.feature.approval.LeaveApprovalScreen
 import com.tinhcd.myesalesmanager.feature.approval.LeaveCalendarScreen
 import com.tinhcd.myesalesmanager.feature.approval.TradeApprovalScreen
+import com.tinhcd.myesalesmanager.feature.ask.AskScreen
 import com.tinhcd.myesalesmanager.feature.auth.LoginScreen
 import com.tinhcd.myesalesmanager.feature.edac.ARG_EDAC_CUSTOMER
 import com.tinhcd.myesalesmanager.feature.edac.ARG_EDAC_STEP
@@ -77,6 +78,7 @@ import com.tinhcd.myesalesmanager.push.FollowPushRoute
 object Routes {
     const val LOGIN = "login"
     const val SHELL = "shell"
+    const val ASK = "ask"
 
     const val APPROVAL_LEAVE = "approval/leave"
     const val LEAVE_CALENDAR = "approval/leave/calendar"
@@ -217,9 +219,11 @@ fun AppNavHost(startDestination: String) {
                 onOpenTask = { nav.navigate(Routes.of(it)) },
                 onOpenReport = { nav.navigate(if (it == ReportKind.MAP) Routes.MAP_REPORT else Routes.report(it)) },
                 onOpenPersonal = { nav.navigate(Routes.of(it)) },
+                onOpenAsk = { nav.navigate(Routes.ASK) },
             )
         }
 
+        composable(Routes.ASK) { AskScreen(onBack = back) }
         composable(Routes.STOCK) { StockScreen(onBack = back) }
         composable(Routes.TARGETS) { TargetsScreen(onBack = back) }
         composable(Routes.MAP_REPORT) { MapReportScreen(onBack = back) }

@@ -1,6 +1,27 @@
 <resources>
     <!-- Shared -->
     <string name="action_notifications">Notifications</string>
+    <string name="ask_title">Quick ask</string>
+    <string name="ask_intro">Ask about your team\'s sales, visits and approvals. The AI answers from the same figures you can see in the app.</string>
+    <string name="ask_caution">The AI can be wrong: check the reports before you act on an answer. You have 30 questions a day.</string>
+    <string name="ask_suggest_sales">How are the team\'s sales today?</string>
+    <string name="ask_suggest_visits">Who hasn\'t made a visit today?</string>
+    <string name="ask_suggest_approvals">How many requests wait for approval?</string>
+    <string name="ask_suggest_customers">Top 3 customers this month?</string>
+    <string name="ask_placeholder">Ask about your team…</string>
+    <string name="ask_send">Send question</string>
+    <string name="ask_thinking">Looking at the team\'s figures…</string>
+    <string name="ask_retry">Ask again</string>
+    <string name="ask_sources">From: %1$s</string>
+    <string name="ask_source_overview">Overview %1$s</string>
+    <string name="ask_source_visits">Visits %1$s</string>
+    <string name="ask_source_sales">Sales for %1$s</string>
+    <string name="ask_source_approvals">Requests awaiting approval</string>
+    <string name="ask_err_off">Quick ask is not switched on on the server.</string>
+    <string name="ask_err_limit">You have used today\'s questions. Ask again tomorrow.</string>
+    <string name="ask_err_forbidden">Quick ask is for managers only.</string>
+    <string name="ask_err_busy">The AI is busy or took too long. Try again in a few minutes.</string>
+    <string name="ask_err_other">This question could not be answered. Try again later.</string>
 
     <!-- Login -->
     <string name="login_tagline">Manage your sales team</string>

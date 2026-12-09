@@ -1,6 +1,7 @@
 package com.tinhcd.myesalesmanager.data.di
 
 import com.tinhcd.myesalesmanager.data.repository.ApprovalRepositoryImpl
+import com.tinhcd.myesalesmanager.data.repository.AskRepositoryImpl
 import com.tinhcd.myesalesmanager.data.repository.AuthRepositoryImpl
 import com.tinhcd.myesalesmanager.data.repository.DashboardRepositoryImpl
 import com.tinhcd.myesalesmanager.data.repository.EdacRepositoryImpl
@@ -14,6 +15,7 @@ import com.tinhcd.myesalesmanager.data.repository.TargetRepositoryImpl
 import com.tinhcd.myesalesmanager.data.repository.WorkPlanRepositoryImpl
 import com.tinhcd.myesalesmanager.data.repository.WorkWithRepositoryImpl
 import com.tinhcd.myesalesmanager.domain.repository.ApprovalRepository
+import com.tinhcd.myesalesmanager.domain.repository.AskRepository
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.DashboardRepository
 import com.tinhcd.myesalesmanager.domain.repository.EdacRepository
@@ -71,6 +73,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindTargetRepository(impl: TargetRepositoryImpl): TargetRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAskRepository(impl: AskRepositoryImpl): AskRepository
 
     @Binds
     @Singleton

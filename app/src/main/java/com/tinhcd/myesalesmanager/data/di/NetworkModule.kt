@@ -8,6 +8,7 @@ import com.tinhcd.myesalesmanager.data.remote.http.SupabaseAuthInterceptor
 import com.tinhcd.myesalesmanager.data.remote.http.SupabaseSessionTokens
 import com.tinhcd.myesalesmanager.data.remote.http.SupabaseTokenAuthenticator
 import com.tinhcd.myesalesmanager.data.remote.service.ApprovalService
+import com.tinhcd.myesalesmanager.data.remote.service.AskService
 import com.tinhcd.myesalesmanager.data.remote.service.BootstrapService
 import com.tinhcd.myesalesmanager.data.remote.service.DashboardService
 import com.tinhcd.myesalesmanager.data.remote.service.DeviceTokenService
@@ -35,6 +36,9 @@ import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
+
+/** mgr-ask gives the model up to 25 s a turn, and a few turns; everything else has 30 s. */
+private const val ASK_READ_TIMEOUT_S = 90
 
 /**
  * Retrofit against the shared project's Edge Functions — the same stack as
@@ -91,6 +95,12 @@ object NetworkModule {
         }
         .connectTimeout(20, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
+        // A question to the model may take a few of its turns, each with figures to read.
+        .addInterceptor { chain ->
+            val slow = chain.request().url.encodedPath.endsWith("/" + AskService.PATH)
+            (if (slow) chain.withReadTimeout(ASK_READ_TIMEOUT_S, TimeUnit.SECONDS) else chain)
+                .proceed(chain.request())
+        }
         .writeTimeout(30, TimeUnit.SECONDS)
         .retryOnConnectionFailure(true)
         .build()
@@ -132,6 +142,11 @@ object NetworkModule {
     @Singleton
     fun provideTargetService(retrofit: Retrofit): TargetService =
         retrofit.create(TargetService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideAskService(retrofit: Retrofit): AskService =
+        retrofit.create(AskService::class.java)
 
     @Provides
     @Singleton

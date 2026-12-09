@@ -3,6 +3,27 @@
 
     <!-- Shared -->
     <string name="action_notifications">Thông báo</string>
+    <string name="ask_title">Hỏi nhanh</string>
+    <string name="ask_intro">Hỏi về doanh số, viếng thăm và phê duyệt của nhóm bạn. AI trả lời từ đúng những số liệu bạn được xem trong app.</string>
+    <string name="ask_caution">AI có thể nhầm: hãy đối chiếu với báo cáo trước khi quyết định. Mỗi ngày bạn có 30 câu hỏi.</string>
+    <string name="ask_suggest_sales">Doanh số nhóm hôm nay thế nào?</string>
+    <string name="ask_suggest_visits">Ai chưa ghé điểm nào hôm nay?</string>
+    <string name="ask_suggest_approvals">Có bao nhiêu yêu cầu đang chờ duyệt?</string>
+    <string name="ask_suggest_customers">Top 3 khách hàng tháng này?</string>
+    <string name="ask_placeholder">Hỏi về nhóm của bạn…</string>
+    <string name="ask_send">Gửi câu hỏi</string>
+    <string name="ask_thinking">Đang xem số liệu của nhóm…</string>
+    <string name="ask_retry">Hỏi lại</string>
+    <string name="ask_sources">Dựa trên: %1$s</string>
+    <string name="ask_source_overview">Tổng quan %1$s</string>
+    <string name="ask_source_visits">Viếng thăm %1$s</string>
+    <string name="ask_source_sales">Doanh số tháng %1$s</string>
+    <string name="ask_source_approvals">Yêu cầu chờ duyệt</string>
+    <string name="ask_err_off">Hỏi nhanh chưa được bật trên máy chủ.</string>
+    <string name="ask_err_limit">Bạn đã dùng hết câu hỏi của hôm nay. Mai hỏi tiếp nhé.</string>
+    <string name="ask_err_forbidden">Hỏi nhanh chỉ dành cho quản lý.</string>
+    <string name="ask_err_busy">AI đang bận hoặc trả lời quá lâu. Thử lại sau ít phút.</string>
+    <string name="ask_err_other">Chưa trả lời được câu này. Thử lại sau.</string>
 
     <!-- Login -->
     <string name="login_brand" translatable="false">eSales Manager</string>
