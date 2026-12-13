@@ -21,6 +21,12 @@ The app follows a sales hierarchy: **supervisor** → **area manager** → **reg
 | **More** | The manager's own working day (clock in/out), leave, work notes, notifications, settings (appearance, language, password) |
 
 <p>
+  <img src="docs/demo.gif" width="300" alt="A supervisor's minute in the app: Overview for a day in October, Hỏi nhanh asked for October's top three customers, then October's sales report">
+</p>
+
+*A real phone against the real backend: Overview for a day in October, **Hỏi nhanh** asked for October's top three customers, then October's sales report, where the same three head the list. Played by a read-only Maestro flow ([`.maestro/demo.yaml`](.maestro/demo.yaml)) and turned into this GIF by [`scripts/record-demo.sh`](scripts/record-demo.sh), which crops the phone's own bars away.*
+
+<p>
   <img src="app/src/screenshots/DashboardTab_Dashboard.png" width="200" alt="Overview">
   <img src="app/src/screenshots/TeamPlansScreen_TeamPlans_dark.png" width="200" alt="The team's work plans, dark theme">
   <img src="app/src/screenshots/ApprovalMenu_ApprovalMenu.png" width="200" alt="Approvals">

@@ -1,0 +1,93 @@
+# The README's demo: a supervisor's minute in the app, read only, paced for a
+# person to follow. Overview, a question to Hỏi nhanh, then a month's sales.
+# Nothing is written; the question does take one of the day's thirty.
+#
+# Recorded and turned into docs/demo.gif by scripts/record-demo.sh, on a phone
+# where the app is signed in as a supervisor. The demo data's busy months are
+# August to October 2026, so before recording starts Overview is stepped back
+# to a day in October, and the question and the report are about October.
+#
+# Each command takes the phone a second or two, which paces the flow; where a
+# screen should stay longer, a pause is a wait for a label that never appears,
+# marked optional so that running out of time is not a failure (Maestro has no
+# sleep).
+appId: com.tinhcd.myesalesmanager
+name: README demo (read only)
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible: "Tổng quan|Overview"
+    timeout: 20000
+
+# Back to Friday 30 October 2026, a day by day (Overview has no date picker).
+- evalScript: ${output.daysBack = Math.floor((Date.now() + 7 * 3600000 - Date.UTC(2026, 9, 30)) / 86400000)}
+- repeat:
+    times: ${output.daysBack}
+    commands:
+      - tapOn: "Ngày trước|Previous day"
+- extendedWaitUntil:
+    visible: ".*30/10/2026.*"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "__pause__"
+    timeout: 2500
+    optional: true
+
+- startRecording: demo
+- extendedWaitUntil:
+    visible: "__pause__"
+    timeout: 1000
+    optional: true
+- swipe:
+    start: 50%, 75%
+    end: 50%, 35%
+    duration: 900
+
+# Hỏi nhanh: a question in plain words, answered from the team's figures.
+- tapOn: "Hỏi nhanh|Quick ask"
+- tapOn: "Hỏi về nhóm của bạn…|Ask about your team…"
+- inputText: "Top 3 khách hàng tháng 10?"
+- tapOn: "Gửi câu hỏi|Send question"
+- hideKeyboard
+- extendedWaitUntil:
+    visible: "(Dựa trên|From):.*"
+    timeout: 45000
+- extendedWaitUntil:
+    visible: "__pause__"
+    timeout: 3000
+    optional: true
+- back
+
+# Reports: October's month-to-date sales, by rep, customer and product; the
+# answer above can be checked against it.
+- tapOn:
+    id: "tab_REPORTS"
+- tapOn: "Doanh số tháng \\(MTD\\)|Month-to-date sales"
+- tapOn: "Bộ lọc|Filter"
+- tapOn: "Th 10|Oct"
+- tapOn: "Áp dụng|Apply"
+- extendedWaitUntil:
+    visible: ".*(10/2026|October 2026).*"
+    timeout: 15000
+- swipe:
+    start: 50%, 80%
+    end: 50%, 35%
+    duration: 1200
+- swipe:
+    start: 50%, 80%
+    end: 50%, 35%
+    duration: 1200
+- extendedWaitUntil:
+    visible: "__pause__"
+    timeout: 1500
+    optional: true
+- stopRecording
+
+# Leave the app as it was found: Overview, today.
+- back
+- tapOn:
+    id: "tab_OVERVIEW"
+- tapOn:
+    text: "Hôm nay|Today"
+    optional: true
