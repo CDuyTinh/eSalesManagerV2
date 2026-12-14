@@ -213,11 +213,11 @@ private fun LeaveCard(l: MyLeave, onWithdraw: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(l.typeName, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                 val (label, color) = when (l.status) {
-                    "approved" -> stringResource(R.string.status_approved) to Kpi.Green.first()
-                    "rejected" -> stringResource(R.string.status_rejected) to Kpi.Orange.first()
-                    "cancelled" -> stringResource(R.string.mg_101) to Kpi.Slate.first()
-                    "pending" -> stringResource(R.string.status_pending) to Kpi.Blue.first()
-                    else -> l.status to Kpi.Slate.first()
+                    "approved" -> stringResource(R.string.status_approved) to Kpi.ink(Kpi.Green)
+                    "rejected" -> stringResource(R.string.status_rejected) to Kpi.ink(Kpi.Orange)
+                    "cancelled" -> stringResource(R.string.mg_101) to Kpi.ink(Kpi.Slate)
+                    "pending" -> stringResource(R.string.status_pending) to Kpi.ink(Kpi.Blue)
+                    else -> l.status to Kpi.ink(Kpi.Slate)
                 }
                 StatusPill(label, color)
             }

@@ -122,7 +122,11 @@ fun SalesFocusScreen(onBack: () -> Unit, viewModel: SalesFocusViewModel = hiltVi
                         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("${p.code} – ${p.name}", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                                StatusPill(if (p.kind == "display") stringResource(R.string.mg_160) else stringResource(R.string.mg_161), if (p.kind == "display") Kpi.Blue.first() else Kpi.Violet.first())
+                                if (p.kind == "display") {
+                                    StatusPill(stringResource(R.string.mg_160), Kpi.ink(Kpi.Blue))
+                                } else {
+                                    StatusPill(stringResource(R.string.mg_161), Kpi.ink(Kpi.Violet))
+                                }
                             }
                             Text(
                                 stringResource(R.string.mgt_35, formatIsoDate(p.fromDate), formatIsoDate(p.toDate), p.registered),
@@ -143,7 +147,7 @@ private fun FocusCard(p: FocusProduct) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("${p.productCode} – ${p.productName}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                percent(p.soldBaseQty, p.teamTarget)?.let { PercentPill(it, Kpi.Green.first()) }
+                percent(p.soldBaseQty, p.teamTarget)?.let { PercentPill(it, Kpi.ink(Kpi.Green)) }
             }
             Text(
                 "${formatIsoDate(p.fromDate)} – ${formatIsoDate(p.toDate)}" + (p.note?.let { " · $it" } ?: ""),
@@ -169,7 +173,11 @@ private fun FocusCard(p: FocusProduct) {
                             stringResource(R.string.mgt_23, r.outlets),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
-                        color = if (p.targetBaseQty != null && r.soldBaseQty < p.targetBaseQty) Kpi.Orange.first() else MaterialTheme.colorScheme.onSurface,
+                        color = if (p.targetBaseQty != null && r.soldBaseQty < p.targetBaseQty) {
+                            Kpi.ink(Kpi.Orange)
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
                     )
                 }
             }

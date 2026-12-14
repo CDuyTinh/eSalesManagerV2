@@ -253,18 +253,21 @@ private fun StopCard(stop: WorkWithStop, onClick: () -> Unit) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("${stop.code} – ${stop.name}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                if (!stop.planned) StatusPill(stringResource(R.string.mg_223), Kpi.Orange.first())
+                if (!stop.planned) StatusPill(stringResource(R.string.mg_223), Kpi.ink(Kpi.Orange))
             }
             stop.address?.let {
                 Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 val rep = stop.repStatus
-                StatusPill("NV: ${rep?.label() ?: stringResource(R.string.mg_387)}", if (rep == null) Kpi.Slate.first() else Kpi.Blue.first())
+                StatusPill(
+                    "NV: ${rep?.label() ?: stringResource(R.string.mg_387)}",
+                    if (rep == null) Kpi.ink(Kpi.Slate) else Kpi.ink(Kpi.Blue),
+                )
                 stop.myStatus?.let {
                     StatusPill(
                         if (it == VisitStatus.IN_PROGRESS) stringResource(R.string.mg_388) else stringResource(R.string.mg_389),
-                        if (it == VisitStatus.IN_PROGRESS) Kpi.Orange.first() else Kpi.Green.first(),
+                        if (it == VisitStatus.IN_PROGRESS) Kpi.ink(Kpi.Orange) else Kpi.ink(Kpi.Green),
                     )
                 }
             }

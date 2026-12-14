@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -25,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.tinhcd.myesalesmanager.R
+import com.tinhcd.myesalesmanager.core.ui.theme.status
 import java.util.Locale
 
 /**
@@ -39,15 +41,37 @@ object Kpi {
     /**
      * Fixed rather than theme-derived, and light text on all of them.
      *
+     * Each colour of each ramp carries white text at 4.5:1 or better; the first
+     * set, bright enough to wash white out, managed 2.3:1 on the green and
+     * orange tiles.
+     *
      * A row of tiles reads as one row, so they have to stay distinguishable from
      * each other rather than from the background — which is what would happen if
      * they tracked the colour scheme and dark mode pulled them together.
      */
-    val Blue = listOf(Color(0xFF2D2DFE), Color(0xFF5757FE))
-    val Green = listOf(Color(0xFF04A489), Color(0xFF36B6A0))
-    val Orange = listOf(Color(0xFFFF5A30), Color(0xFFFF7B59))
+    val Blue = listOf(Color(0xFF2D2DFE), Color(0xFF4646F0))
+    val Green = listOf(Color(0xFF0F6E56), Color(0xFF107A62))
+    val Orange = listOf(Color(0xFFC2410C), Color(0xFFCC4A12))
     val Violet = listOf(Color(0xFF5C00D4), Color(0xFF8B3FE8))
-    val Slate = listOf(Color(0xFF4A5568), Color(0xFF718096))
+    val Slate = listOf(Color(0xFF4A5568), Color(0xFF5F6B80))
+
+    /**
+     * The theme's status colour that goes with [ramp], for its figure written
+     * as words on the page, as a percentage pill does. The ramps themselves
+     * stay the same in both themes, which on the dark surface leaves them
+     * unreadable as text: the blue was 2.2:1 there.
+     */
+    @Composable
+    @ReadOnlyComposable
+    fun ink(ramp: List<Color>): Color = with(MaterialTheme.status) {
+        when (ramp) {
+            Green -> success
+            Blue -> info
+            Orange -> warning
+            Violet -> accent
+            else -> neutral
+        }
+    }
 }
 
 /** One headline figure on a coloured ground. */
@@ -69,8 +93,9 @@ fun StatTile(
         Text(
             text = label,
             style = MaterialTheme.typography.bodySmall,
-            color = Color.White.copy(alpha = 0.9f),
-            maxLines = 1,
+            color = Color.White,
+            // Two lines: one held a word and a half at 200% font ("Viếng…").
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
         )
@@ -86,8 +111,8 @@ fun StatTile(
             Text(
                 text = footer,
                 style = MaterialTheme.typography.labelSmall,
-                color = Color.White.copy(alpha = 0.85f),
-                maxLines = 1,
+                color = Color.White,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -117,7 +142,7 @@ fun KpiBar(progress: Float, ramp: List<Color>, modifier: Modifier = Modifier) {
 @Composable
 fun PercentPill(percent: Int, color: Color, modifier: Modifier = Modifier) {
     Surface(
-        color = color.copy(alpha = 0.14f),
+        color = color.copy(alpha = PILL_WASH),
         contentColor = color,
         shape = CircleShape,
         modifier = modifier,
@@ -141,7 +166,7 @@ fun PercentPill(percent: Int, color: Color, modifier: Modifier = Modifier) {
 fun StatusPill(text: String, color: Color, modifier: Modifier = Modifier) {
     Surface(
         shape = RoundedCornerShape(6.dp),
-        color = color.copy(alpha = 0.16f),
+        color = color.copy(alpha = PILL_WASH),
         contentColor = color,
         modifier = modifier,
     ) {
@@ -209,3 +234,9 @@ data class KpiThresholds(val green: Int = 100, val blue: Int = 70) {
         }
     }
 }
+
+/**
+ * How strongly a pill is washed with its own colour. The words on it are that
+ * colour at full strength, and a stronger wash would leave them under 4.5:1.
+ */
+private const val PILL_WASH = 0.12f

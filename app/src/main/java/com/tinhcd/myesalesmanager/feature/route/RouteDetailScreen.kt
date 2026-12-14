@@ -342,7 +342,7 @@ private fun RouteBody(
                             } ?: ""
                             ),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Kpi.Orange.first(),
+                        color = Kpi.ink(Kpi.Orange),
                         modifier = Modifier.padding(12.dp),
                     )
                 }

@@ -269,7 +269,7 @@ private fun HistoryCard(h: EdacHistoryItem, onClick: () -> Unit) {
 
 @Composable
 private fun ProgressPill(started: Boolean, completed: Boolean, currentStep: Int) = when {
-    completed -> StatusPill(stringResource(R.string.mg_74), Kpi.Green.first())
-    started -> StatusPill(stringResource(R.string.mgt_15, currentStep + 1, EdacStep.of(currentStep).title()), Kpi.Orange.first())
-    else -> StatusPill(stringResource(R.string.mg_75), Kpi.Slate.first())
+    completed -> StatusPill(stringResource(R.string.mg_74), Kpi.ink(Kpi.Green))
+    started -> StatusPill(stringResource(R.string.mgt_15, currentStep + 1, EdacStep.of(currentStep).title()), Kpi.ink(Kpi.Orange))
+    else -> StatusPill(stringResource(R.string.mg_75), Kpi.ink(Kpi.Slate))
 }

@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,12 +26,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.tinhcd.myesalesmanager.core.ui.theme.brand
+import kotlin.math.roundToInt
 
 /** One tile on a [MenuGrid]. A [badge] above zero is drawn in the tile's corner. */
 data class GridEntry(
@@ -97,7 +98,7 @@ private fun GridTile(entry: GridEntry, colour: Color, onClick: () -> Unit) {
         enabled = entry.enabled,
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(1.2f)
+            .atLeastAspect(TILE_RATIO)
             .alpha(if (entry.enabled) 1f else 0.5f),
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(
@@ -117,7 +118,7 @@ private fun GridTile(entry: GridEntry, colour: Color, onClick: () -> Unit) {
                     entry.title,
                     style = MaterialTheme.typography.bodyLarge,
                     textAlign = TextAlign.Center,
-                    maxLines = 2,
+                    maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 10.dp),
                 )
@@ -140,3 +141,16 @@ private fun GridTile(entry: GridEntry, colour: Color, onClick: () -> Unit) {
         }
     }
 }
+
+/**
+ * [ratio] times as wide as it is tall, or taller when its content needs it: at
+ * 200% font a tile held to its shape had room for one line of its title.
+ */
+private fun Modifier.atLeastAspect(ratio: Float) = layout { measurable, constraints ->
+    val shortest = (constraints.maxWidth / ratio).roundToInt().coerceAtMost(constraints.maxHeight)
+    val placeable = measurable.measure(constraints.copy(minHeight = shortest))
+    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+}
+
+/** Wide to tall, as SFA's report tiles are. */
+private const val TILE_RATIO = 1.2f

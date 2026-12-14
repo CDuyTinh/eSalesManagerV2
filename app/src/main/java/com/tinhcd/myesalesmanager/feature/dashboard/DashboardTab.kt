@@ -356,7 +356,7 @@ private fun KpiLine(label: String, value: String, target: String?, pct: Int?, kp
             )
             if (pct != null) {
                 Spacer(Modifier.width(8.dp))
-                PercentPill(pct, ramp.first())
+                PercentPill(pct, Kpi.ink(ramp))
             }
         }
         if (pct != null) {
@@ -397,7 +397,7 @@ private fun MemberRow(rank: Int, m: MemberFigures, kpi: KpiThresholds, onClick: 
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("$rank. ${m.name}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                if (pct != null) PercentPill(pct, ramp.first())
+                if (pct != null) PercentPill(pct, Kpi.ink(ramp))
             }
             Text(
                 stringResource(R.string.mgt_9, compactMoney(m.monthRevenue)) +

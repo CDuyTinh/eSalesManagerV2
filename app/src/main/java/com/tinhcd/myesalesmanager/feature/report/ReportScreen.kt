@@ -307,7 +307,7 @@ private fun LazyListScope.activities(d: ActivitiesReport, team: Boolean, onPhoto
             Block(onClick = { onPhotos(r.salesperson, r.customerCode) }) {
                 Row {
                     Text("${r.customerCode} – ${r.customerName}", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    if (!r.planned) StatusPill(stringResource(R.string.mg_223), Kpi.Orange.first())
+                    if (!r.planned) StatusPill(stringResource(R.string.mg_223), Kpi.ink(Kpi.Orange))
                 }
                 Faint(
                     listOfNotNull(
@@ -340,7 +340,7 @@ private fun LazyListScope.sales(d: SalesReport, team: Boolean) {
             if (pct != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.mgt_52, compactMoney(d.target!!)), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    PercentPill(pct, Kpi.Violet.first())
+                    PercentPill(pct, Kpi.ink(Kpi.Violet))
                 }
                 KpiBar(pct / 100f, Kpi.Violet)
             } else {
@@ -477,11 +477,11 @@ private fun LazyListScope.trade(d: TradeReport, team: Boolean) {
                     StatusPill(
                         approvalLabel(r.status),
                         if (r.status == "approved") {
-                            Kpi.Green.first()
+                            Kpi.ink(Kpi.Green)
                         } else if (r.status == "rejected") {
-                            Kpi.Orange.first()
+                            Kpi.ink(Kpi.Orange)
                         } else {
-                            Kpi.Slate.first()
+                            Kpi.ink(Kpi.Slate)
                         },
                     )
                 }
@@ -520,7 +520,7 @@ private fun LazyListScope.work(d: WorkReport, team: Boolean) {
                     Text(r.content, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                     StatusPill(
                         if (r.status == "completed") stringResource(R.string.mg_137) else stringResource(R.string.mg_220),
-                        if (r.status == "completed") Kpi.Green.first() else Kpi.Orange.first(),
+                        if (r.status == "completed") Kpi.ink(Kpi.Green) else Kpi.ink(Kpi.Orange),
                     )
                 }
                 Faint(listOfNotNull(r.categoryName, formatWindow(r.fromAt, r.toAt), if (team) who(r.salesperson) else null).joinToString(" · "))
@@ -569,9 +569,9 @@ private fun LazyListScope.training(d: TrainingReport, team: Boolean, onOpen: (St
                     Row {
                         Text(r.rep.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                         when (r.status) {
-                            "completed" -> StatusPill(stringResource(R.string.mg_196), Kpi.Green.first())
-                            "in_progress" -> StatusPill(stringResource(R.string.mgt_63, (r.currentStep ?: 0) + 1), Kpi.Orange.first())
-                            else -> StatusPill(stringResource(R.string.mg_238), Kpi.Slate.first())
+                            "completed" -> StatusPill(stringResource(R.string.mg_196), Kpi.ink(Kpi.Green))
+                            "in_progress" -> StatusPill(stringResource(R.string.mgt_63, (r.currentStep ?: 0) + 1), Kpi.ink(Kpi.Orange))
+                            else -> StatusPill(stringResource(R.string.mg_238), Kpi.ink(Kpi.Slate))
                         }
                     }
                     Faint(
@@ -608,10 +608,10 @@ private fun LazyListScope.tracking(d: TrackingReport, team: Boolean, onPhotos: (
                 Row {
                     Text(m.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
                     when {
-                        m.inVisit != null -> StatusPill(stringResource(R.string.mg_239), Kpi.Orange.first())
-                        m.clockOut != null -> StatusPill(stringResource(R.string.mg_240), Kpi.Slate.first())
-                        m.clockIn != null -> StatusPill(stringResource(R.string.mg_241), Kpi.Green.first())
-                        else -> StatusPill(stringResource(R.string.mg_242), Kpi.Slate.first())
+                        m.inVisit != null -> StatusPill(stringResource(R.string.mg_239), Kpi.ink(Kpi.Orange))
+                        m.clockOut != null -> StatusPill(stringResource(R.string.mg_240), Kpi.ink(Kpi.Slate))
+                        m.clockIn != null -> StatusPill(stringResource(R.string.mg_241), Kpi.ink(Kpi.Green))
+                        else -> StatusPill(stringResource(R.string.mg_242), Kpi.ink(Kpi.Slate))
                     }
                 }
                 m.inVisit?.let {

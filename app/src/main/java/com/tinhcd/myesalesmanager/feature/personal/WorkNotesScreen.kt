@@ -250,7 +250,7 @@ private fun NoteCard(n: WorkNote, onComplete: () -> Unit, onDelete: () -> Unit) 
                 n.body?.let { Text(it, style = MaterialTheme.typography.bodyLarge) }
                 n.dueOn?.let { due ->
                     val late = !n.done && LocalDate.parse(due).isBefore(todayVn())
-                    StatusPill(stringResource(R.string.mgt_31, formatIsoDate(due)), if (late) Kpi.Orange.first() else Kpi.Slate.first())
+                    StatusPill(stringResource(R.string.mgt_31, formatIsoDate(due)), if (late) Kpi.ink(Kpi.Orange) else Kpi.ink(Kpi.Slate))
                 }
                 if (n.done) {
                     Text(stringResource(R.string.mgt_32, n.result.orEmpty()), style = MaterialTheme.typography.labelSmall)
@@ -261,7 +261,7 @@ private fun NoteCard(n: WorkNote, onComplete: () -> Unit, onDelete: () -> Unit) 
             }
             if (!n.done) {
                 IconButton(onClick = onComplete) {
-                    Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.mg_137), tint = Kpi.Green.first())
+                    Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.mg_137), tint = Kpi.ink(Kpi.Green))
                 }
             }
             IconButton(onClick = onDelete) { Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.mg_139)) }

@@ -252,7 +252,7 @@ fun PosmCheckScreen(onBack: () -> Unit, viewModel: PosmCheckViewModel = hiltView
                             if (i.countedQty != null) {
                                 StatusPill(
                                     "${i.countedQty} · ${PosmCondition.entries.firstOrNull { it.code == i.condition }?.label() ?: i.condition}",
-                                    if (i.condition == "usable") Kpi.Green.first() else Kpi.Orange.first(),
+                                    if (i.condition == "usable") Kpi.ink(Kpi.Green) else Kpi.ink(Kpi.Orange),
                                 )
                             } else {
                                 TextButton(onClick = { viewModel.open(i) }) { Text(stringResource(R.string.mg_372)) }

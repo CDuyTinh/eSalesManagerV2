@@ -195,10 +195,10 @@ fun EdacCriteriaScreen(onBack: () -> Unit, viewModel: EdacCriteriaViewModel = hi
                             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(c.content, style = MaterialTheme.typography.bodyLarge)
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    StatusPill(c.kind.label(), Kpi.Blue.first())
-                                    if (c.required) StatusPill(stringResource(R.string.mg_50), Kpi.Orange.first())
-                                    if (!c.active) StatusPill(stringResource(R.string.mg_51), Kpi.Slate.first())
-                                    c.kpi?.let { StatusPill("KPI $it", Kpi.Violet.first()) }
+                                    StatusPill(c.kind.label(), Kpi.ink(Kpi.Blue))
+                                    if (c.required) StatusPill(stringResource(R.string.mg_50), Kpi.ink(Kpi.Orange))
+                                    if (!c.active) StatusPill(stringResource(R.string.mg_51), Kpi.ink(Kpi.Slate))
+                                    c.kpi?.let { StatusPill("KPI $it", Kpi.ink(Kpi.Violet)) }
                                 }
                                 if (c.kind == EdacKind.SCALE) {
                                     Text(

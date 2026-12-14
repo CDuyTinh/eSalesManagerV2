@@ -221,7 +221,7 @@ private fun RouteCard(route: SalesRoute, onClick: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                StatusPill(stringResource(R.string.mgt_82, route.customerCount), Kpi.Blue.first())
+                StatusPill(stringResource(R.string.mgt_82, route.customerCount), Kpi.ink(Kpi.Blue))
             }
             WeekStrip(route.perWeekday)
         }

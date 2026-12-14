@@ -349,7 +349,10 @@ private fun VisitInfo(v: WorkWithVisit) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("${v.customerCode} – ${v.customerName}", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                StatusPill(if (v.isOpen) stringResource(R.string.mg_239) else stringResource(R.string.mg_395), if (v.isOpen) Kpi.Orange.first() else Kpi.Green.first())
+                StatusPill(
+                    if (v.isOpen) stringResource(R.string.mg_239) else stringResource(R.string.mg_395),
+                    if (v.isOpen) Kpi.ink(Kpi.Orange) else Kpi.ink(Kpi.Green),
+                )
             }
             LabeledLine(stringResource(R.string.lbl_address), v.customerAddress)
             LabeledLine(stringResource(R.string.lbl_phone), v.customerPhone)
@@ -396,9 +399,9 @@ private fun ProgramCard(p: DisplayToScore, canScore: Boolean, onScore: () -> Uni
 private fun ScorePill(who: String, faces: Int?, achieved: Boolean?) {
     val text = if (faces == null) stringResource(R.string.mgt_115, who) else stringResource(R.string.mgt_116, who, faces, if (achieved == true) stringResource(R.string.mg_401) else stringResource(R.string.mg_402))
     val color = when (achieved) {
-        true -> Kpi.Green.first()
-        false -> Kpi.Orange.first()
-        null -> Kpi.Slate.first()
+        true -> Kpi.ink(Kpi.Green)
+        false -> Kpi.ink(Kpi.Orange)
+        null -> Kpi.ink(Kpi.Slate)
     }
     StatusPill(text, color)
 }
@@ -491,7 +494,15 @@ private fun InStoreSteps(t: VisitTasks, open: Boolean, onOpen: (InStoreStep) -> 
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.weight(1f)) {
                         Text(step.title(), style = MaterialTheme.typography.bodyLarge)
-                        Text(done ?: stringResource(R.string.mg_410), style = MaterialTheme.typography.labelSmall, color = if (done != null) Kpi.Green.first() else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            done ?: stringResource(R.string.mg_410),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (done != null) {
+                                Kpi.ink(Kpi.Green)
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                        )
                     }
                     // A closed call can still be looked at; nothing more is recorded on it.
                     TextButton(onClick = {

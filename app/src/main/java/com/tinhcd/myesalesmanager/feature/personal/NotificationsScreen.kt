@@ -147,7 +147,7 @@ fun NotificationsScreen(
                                 Modifier
                                     .padding(top = 6.dp)
                                     .size(8.dp)
-                                    .background(if (n.isRead) MaterialTheme.colorScheme.surface else Kpi.Orange.first(), CircleShape),
+                                    .background(if (n.isRead) MaterialTheme.colorScheme.surface else Kpi.ink(Kpi.Orange), CircleShape),
                             )
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {

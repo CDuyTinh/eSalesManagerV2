@@ -128,7 +128,7 @@ fun MarketInfoScreen(
                                     style = MaterialTheme.typography.labelSmall,
                                 )
                             }
-                            if (s.completed) StatusPill(stringResource(R.string.mg_362), Kpi.Green.first())
+                            if (s.completed) StatusPill(stringResource(R.string.mg_362), Kpi.ink(Kpi.Green))
                         }
                     }
                 }

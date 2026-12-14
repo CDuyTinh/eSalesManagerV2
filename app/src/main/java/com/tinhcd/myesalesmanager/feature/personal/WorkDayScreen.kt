@@ -143,7 +143,7 @@ fun WorkDayScreen(onBack: () -> Unit, viewModel: WorkDayViewModel = hiltViewMode
                         if (day.openVisits > 0) {
                             Text(
                                 stringResource(R.string.mgt_28, day.openVisits),
-                                color = Kpi.Orange.first(),
+                                color = Kpi.ink(Kpi.Orange),
                                 style = MaterialTheme.typography.labelSmall,
                             )
                         }
@@ -168,6 +168,10 @@ fun WorkDayScreen(onBack: () -> Unit, viewModel: WorkDayViewModel = hiltViewMode
 private fun PunchLine(label: String, at: String?) {
     Row {
         Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        if (at != null) StatusPill(formatDateTime(at), Kpi.Green.first()) else StatusPill(stringResource(R.string.mg_129), Kpi.Slate.first())
+        if (at != null) {
+            StatusPill(formatDateTime(at), Kpi.ink(Kpi.Green))
+        } else {
+            StatusPill(stringResource(R.string.mg_129), Kpi.ink(Kpi.Slate))
+        }
     }
 }

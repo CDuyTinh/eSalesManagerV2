@@ -279,7 +279,7 @@ private fun OutletList(
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("${o.code} – ${o.name}", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-                        if (step.index in o.doneSteps) StatusPill(stringResource(R.string.mg_82), Kpi.Green.first())
+                        if (step.index in o.doneSteps) StatusPill(stringResource(R.string.mg_82), Kpi.ink(Kpi.Green))
                     }
                     o.address?.let {
                         Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -327,7 +327,7 @@ private fun FormBody(
                                 Text(
                                     stringResource(R.string.mgt_22, o.yes, o.no),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = if (o.no > 0) Kpi.Orange.first() else MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = if (o.no > 0) Kpi.ink(Kpi.Orange) else MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                         }

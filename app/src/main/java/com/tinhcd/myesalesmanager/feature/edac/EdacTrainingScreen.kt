@@ -171,7 +171,7 @@ private fun StepCard(step: EdacStep, open: Boolean, done: Boolean, outlets: Int?
             Surface(
                 shape = CircleShape,
                 color = if (done) {
-                    Kpi.Green.first()
+                    Kpi.ink(Kpi.Green)
                 } else if (open) {
                     MaterialTheme.colorScheme.primary
                 } else {
@@ -193,7 +193,7 @@ private fun StepCard(step: EdacStep, open: Boolean, done: Boolean, outlets: Int?
                 )
             }
             when {
-                done -> Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.mg_90), tint = Kpi.Green.first())
+                done -> Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.mg_90), tint = Kpi.ink(Kpi.Green))
                 open -> Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
                 else -> Icon(Icons.Default.Lock, contentDescription = stringResource(R.string.mg_91), tint = MaterialTheme.colorScheme.outline)
             }
