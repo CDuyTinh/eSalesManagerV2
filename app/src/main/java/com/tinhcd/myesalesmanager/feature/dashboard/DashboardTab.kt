@@ -3,6 +3,7 @@ package com.tinhcd.myesalesmanager.feature.dashboard
 import androidx.activity.compose.ReportDrawnWhen
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -347,16 +348,21 @@ private fun TargetHeading(text: String) {
 private fun KpiLine(label: String, value: String, target: String?, pct: Int?, kpi: KpiThresholds) {
     val ramp = kpi.ramp(pct)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // A flow, so that when the figure and the label cannot share a line (200%
+        // font) the figure moves under it. In a row the label was squeezed to a few
+        // letters a line: "Doa / nh / số".
+        FlowRow(horizontalArrangement = Arrangement.End, itemVerticalAlignment = Alignment.CenterVertically) {
             Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            Text(
-                if (target != null) "$value / $target" else value,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.SemiBold,
-            )
-            if (pct != null) {
-                Spacer(Modifier.width(8.dp))
-                PercentPill(pct, Kpi.ink(ramp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    if (target != null) "$value / $target" else value,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                if (pct != null) {
+                    Spacer(Modifier.width(8.dp))
+                    PercentPill(pct, Kpi.ink(ramp))
+                }
             }
         }
         if (pct != null) {
