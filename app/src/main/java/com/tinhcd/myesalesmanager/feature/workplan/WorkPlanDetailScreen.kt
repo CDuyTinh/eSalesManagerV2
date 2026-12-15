@@ -35,12 +35,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import coil3.compose.AsyncImage
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
@@ -61,14 +59,15 @@ import com.tinhcd.myesalesmanager.feature.approval.LabeledLine
 import com.tinhcd.myesalesmanager.feature.approval.PendingDecision
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
 import com.tinhcd.myesalesmanager.feature.common.label
-import com.tinhcd.myesalesmanager.navigation.Destination
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** Which confirmation is open: a ruling on a submitted plan, or calling one off. */
 private const val CANCEL = "cancel"
@@ -89,15 +88,19 @@ data class PlanDetailState(
     val message: String? = null,
 )
 
-@HiltViewModel
-class WorkPlanDetailViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = WorkPlanDetailViewModel.Factory::class)
+class WorkPlanDetailViewModel @AssistedInject constructor(
     private val strings: AppStrings,
-    savedState: SavedStateHandle,
+    @Assisted private val id: String,
     private val repository: WorkPlanRepository,
     auth: AuthRepository,
 ) : ViewModel() {
 
-    private val id: String = savedState.toRoute<Destination.PlanDetail>().planId
+    /** Made with the id it shows: from its own destination, or from the pane it sits in beside the list. */
+    @AssistedFactory
+    interface Factory {
+        fun create(id: String): WorkPlanDetailViewModel
+    }
 
     private val _state = MutableStateFlow(PlanDetailState())
     val state: StateFlow<PlanDetailState> = _state.asStateFlow()
@@ -213,9 +216,13 @@ class WorkPlanDetailViewModel @Inject constructor(
 
 @Composable
 fun WorkPlanDetailScreen(
+    planId: String,
     onBack: () -> Unit,
     onEdit: (String) -> Unit = {},
-    viewModel: WorkPlanDetailViewModel = hiltViewModel(),
+    viewModel: WorkPlanDetailViewModel =
+        hiltViewModel<WorkPlanDetailViewModel, WorkPlanDetailViewModel.Factory>(key = planId) {
+            it.create(planId)
+        },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     // Back from the form, show what was changed.

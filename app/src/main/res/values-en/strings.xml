@@ -2,6 +2,7 @@
     <!-- Shared -->
     <string name="action_notifications">Notifications</string>
     <string name="ask_title">Quick ask</string>
+    <string name="list_detail_pick">Pick one from the list to see it here</string>
     <string name="ask_intro">Ask about your team\'s sales, visits and approvals. The AI answers from the same figures you can see in the app.</string>
     <string name="ask_caution">The AI can be wrong: check the reports before you act on an answer. You have 30 questions a day.</string>
     <string name="ask_suggest_sales">How are the team\'s sales today?</string>

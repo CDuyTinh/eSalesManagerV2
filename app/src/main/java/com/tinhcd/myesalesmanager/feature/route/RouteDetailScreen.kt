@@ -51,11 +51,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import androidx.navigation.toRoute
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.DatePickDialog
@@ -81,7 +79,9 @@ import com.tinhcd.myesalesmanager.domain.model.mclWeek
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.RouteRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
-import com.tinhcd.myesalesmanager.navigation.Destination
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -93,7 +93,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
-import javax.inject.Inject
 
 /** The outlet whose days are being set: one on the route, or a candidate to add. */
 data class ScheduleEdit(
@@ -121,15 +120,19 @@ data class RouteDetailState(
     val showMap: Boolean = false,
 )
 
-@HiltViewModel
-class RouteDetailViewModel @Inject constructor(
+@HiltViewModel(assistedFactory = RouteDetailViewModel.Factory::class)
+class RouteDetailViewModel @AssistedInject constructor(
     private val strings: AppStrings,
-    savedState: SavedStateHandle,
+    @Assisted private val routeId: String,
     private val repository: RouteRepository,
     auth: AuthRepository,
 ) : ViewModel() {
 
-    private val routeId: String = savedState.toRoute<Destination.RouteDetail>().routeId
+    /** Made with the id it shows: from its own destination, or from the pane it sits in beside the list. */
+    @AssistedFactory
+    interface Factory {
+        fun create(routeId: String): RouteDetailViewModel
+    }
 
     private val _state = MutableStateFlow(RouteDetailState())
     val state: StateFlow<RouteDetailState> = _state.asStateFlow()
@@ -270,8 +273,12 @@ class RouteDetailViewModel @Inject constructor(
 /** One route: its outlets and their days (MCP), who runs it, and what changed. */
 @Composable
 fun RouteDetailScreen(
+    routeId: String,
     onBack: () -> Unit,
-    viewModel: RouteDetailViewModel = hiltViewModel(),
+    viewModel: RouteDetailViewModel =
+        hiltViewModel<RouteDetailViewModel, RouteDetailViewModel.Factory>(key = routeId) {
+            it.create(routeId)
+        },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val team by viewModel.team.collectAsStateWithLifecycle()

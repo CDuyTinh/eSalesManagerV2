@@ -1,8 +1,5 @@
 package com.tinhcd.myesalesmanager.feature.workplan
 
-import android.app.Application
-import androidx.lifecycle.SavedStateHandle
-import androidx.navigation.testing.invoke
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.domain.AppError
 import com.tinhcd.myesalesmanager.domain.DataResult
@@ -16,7 +13,6 @@ import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.WorkPlanRepository
 import com.tinhcd.myesalesmanager.feature.echoStrings
 import com.tinhcd.myesalesmanager.feature.said
-import com.tinhcd.myesalesmanager.navigation.Destination
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -38,9 +34,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 
 /**
  * One work plan: ruling on a rep's, calling one off, and the manager's own
@@ -48,9 +41,6 @@ import org.robolectric.annotation.Config
  * it confirms depends on how it was opened.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-// Robolectric for the Bundle that toRoute() reads the destination's arguments through.
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = Application::class)
 class WorkPlanDetailViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
@@ -80,7 +70,7 @@ class WorkPlanDetailViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     private fun TestScope.open() =
-        WorkPlanDetailViewModel(echoStrings(), SavedStateHandle(route = Destination.PlanDetail("w1")), repository, auth)
+        WorkPlanDetailViewModel(echoStrings(), "w1", repository, auth)
             .also { advanceUntilIdle() }
 
     @Test

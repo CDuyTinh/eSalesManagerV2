@@ -4,6 +4,7 @@
     <!-- Shared -->
     <string name="action_notifications">Thông báo</string>
     <string name="ask_title">Hỏi nhanh</string>
+    <string name="list_detail_pick">Chọn một mục trong danh sách để xem ở đây</string>
     <string name="ask_intro">Hỏi về doanh số, viếng thăm và phê duyệt của nhóm bạn. AI trả lời từ đúng những số liệu bạn được xem trong app.</string>
     <string name="ask_caution">AI có thể nhầm: hãy đối chiếu với báo cáo trước khi quyết định. Mỗi ngày bạn có 30 câu hỏi.</string>
     <string name="ask_suggest_sales">Doanh số nhóm hôm nay thế nào?</string>

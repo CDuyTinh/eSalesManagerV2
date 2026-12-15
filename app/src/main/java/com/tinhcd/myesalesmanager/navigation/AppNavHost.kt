@@ -1,10 +1,12 @@
 package com.tinhcd.myesalesmanager.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.tinhcd.myesalesmanager.core.ui.ListDetail
 import com.tinhcd.myesalesmanager.domain.model.AppNotification
 import com.tinhcd.myesalesmanager.domain.model.EdacStep
 import com.tinhcd.myesalesmanager.domain.model.NotificationKind
@@ -14,6 +16,7 @@ import com.tinhcd.myesalesmanager.domain.model.WorkPlanStatus
 import com.tinhcd.myesalesmanager.feature.approval.ApprovalTarget
 import com.tinhcd.myesalesmanager.feature.approval.CustomerApprovalDetailScreen
 import com.tinhcd.myesalesmanager.feature.approval.CustomerApprovalScreen
+import com.tinhcd.myesalesmanager.feature.approval.CustomerApprovalViewModel
 import com.tinhcd.myesalesmanager.feature.approval.DisplayResultApprovalScreen
 import com.tinhcd.myesalesmanager.feature.approval.LeaveApprovalScreen
 import com.tinhcd.myesalesmanager.feature.approval.LeaveCalendarScreen
@@ -40,12 +43,14 @@ import com.tinhcd.myesalesmanager.feature.report.MapReportScreen
 import com.tinhcd.myesalesmanager.feature.report.ReportScreen
 import com.tinhcd.myesalesmanager.feature.route.RouteDetailScreen
 import com.tinhcd.myesalesmanager.feature.route.RoutesScreen
+import com.tinhcd.myesalesmanager.feature.route.RoutesViewModel
 import com.tinhcd.myesalesmanager.feature.settings.SettingsScreen
 import com.tinhcd.myesalesmanager.feature.shell.MainShell
 import com.tinhcd.myesalesmanager.feature.targets.TargetsScreen
 import com.tinhcd.myesalesmanager.feature.workplan.AssignWorkPlanScreen
 import com.tinhcd.myesalesmanager.feature.workplan.TaskTarget
 import com.tinhcd.myesalesmanager.feature.workplan.TeamPlansScreen
+import com.tinhcd.myesalesmanager.feature.workplan.TeamPlansViewModel
 import com.tinhcd.myesalesmanager.feature.workplan.WorkPlanDetailScreen
 import com.tinhcd.myesalesmanager.feature.workwith.CompetitorSurveyScreen
 import com.tinhcd.myesalesmanager.feature.workwith.CustomerFeedbackScreen
@@ -148,10 +153,21 @@ fun AppNavHost(startDestination: Destination) {
         composable<Destination.EdacFinish> { EdacFinishScreen(onBack = back, onDone = back) }
         composable<Destination.EdacResult> { EdacResultScreen(onBack = back) }
 
+        // On a wide screen the lists below open their items beside them (ListDetail);
+        // on a phone, as their own destinations. Closing a pane reloads the list, which
+        // on a phone happens by itself when the list resumes.
         composable<Destination.RouteList> {
-            RoutesScreen(onBack = back, onOpen = { nav.navigate(Destination.RouteDetail(it)) })
+            val routes: RoutesViewModel = hiltViewModel()
+            ListDetail(
+                list = { open -> RoutesScreen(onBack = back, onOpen = open, viewModel = routes) },
+                detail = { id, close -> RouteDetailScreen(routeId = id, onBack = close) },
+                openAlone = { nav.navigate(Destination.RouteDetail(it)) },
+                onClose = routes::refresh,
+            )
         }
-        composable<Destination.RouteDetail> { RouteDetailScreen(onBack = back) }
+        composable<Destination.RouteDetail> { entry ->
+            RouteDetailScreen(routeId = entry.toRoute<Destination.RouteDetail>().routeId, onBack = back)
+        }
 
         composable<Destination.Report> {
             ReportScreen(
@@ -166,15 +182,34 @@ fun AppNavHost(startDestination: Destination) {
         // board, opened with a different filter.
         composable<Destination.Plans> { entry ->
             val mine = entry.toRoute<Destination.Plans>().mine
-            TeamPlansScreen(
-                onBack = back,
-                onOpen = { nav.navigate(Destination.PlanDetail(it)) },
-                onAssign = { nav.navigate(Destination.AssignPlan(self = mine)) },
+            val plans: TeamPlansViewModel = hiltViewModel()
+            ListDetail(
+                list = { open ->
+                    TeamPlansScreen(
+                        onBack = back,
+                        onOpen = open,
+                        onAssign = { nav.navigate(Destination.AssignPlan(self = mine)) },
+                        viewModel = plans,
+                    )
+                },
+                detail = { id, close ->
+                    WorkPlanDetailScreen(
+                        planId = id,
+                        onBack = close,
+                        onEdit = { nav.navigate(Destination.AssignPlan(editId = it)) },
+                    )
+                },
+                openAlone = { nav.navigate(Destination.PlanDetail(it)) },
+                onClose = plans::refresh,
             )
         }
         composable<Destination.AssignPlan> { AssignWorkPlanScreen(onDone = back, onBack = back) }
-        composable<Destination.PlanDetail> {
-            WorkPlanDetailScreen(onBack = back, onEdit = { nav.navigate(Destination.AssignPlan(editId = it)) })
+        composable<Destination.PlanDetail> { entry ->
+            WorkPlanDetailScreen(
+                planId = entry.toRoute<Destination.PlanDetail>().planId,
+                onBack = back,
+                onEdit = { nav.navigate(Destination.AssignPlan(editId = it)) },
+            )
         }
 
         composable<Destination.LeaveApprovals> {
@@ -183,9 +218,20 @@ fun AppNavHost(startDestination: Destination) {
         composable<Destination.LeaveCalendar> { LeaveCalendarScreen(onBack = back) }
         composable<Destination.DisplayResultApprovals> { DisplayResultApprovalScreen(onBack = back) }
         composable<Destination.CustomerApprovals> {
-            CustomerApprovalScreen(onBack = back, onOpen = { nav.navigate(Destination.CustomerApproval(it)) })
+            val customers: CustomerApprovalViewModel = hiltViewModel()
+            ListDetail(
+                list = { open -> CustomerApprovalScreen(onBack = back, onOpen = open, viewModel = customers) },
+                // The detail closes itself once a ruling is made, so the list reloads then.
+                detail = { id, close ->
+                    CustomerApprovalDetailScreen(customerId = id, onBack = close)
+                },
+                openAlone = { nav.navigate(Destination.CustomerApproval(it)) },
+                onClose = customers::refresh,
+            )
         }
-        composable<Destination.CustomerApproval> { CustomerApprovalDetailScreen(onBack = back) }
+        composable<Destination.CustomerApproval> { entry ->
+            CustomerApprovalDetailScreen(customerId = entry.toRoute<Destination.CustomerApproval>().customerId, onBack = back)
+        }
         composable<Destination.TradeApprovals> { TradeApprovalScreen(onBack = back) }
     }
 }

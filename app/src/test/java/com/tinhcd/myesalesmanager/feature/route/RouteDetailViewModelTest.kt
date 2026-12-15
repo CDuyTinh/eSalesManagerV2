@@ -1,8 +1,5 @@
 package com.tinhcd.myesalesmanager.feature.route
 
-import android.app.Application
-import androidx.lifecycle.SavedStateHandle
-import androidx.navigation.testing.invoke
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.formatDay
 import com.tinhcd.myesalesmanager.core.ui.todayVn
@@ -15,7 +12,6 @@ import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.RouteRepository
 import com.tinhcd.myesalesmanager.feature.echoStrings
 import com.tinhcd.myesalesmanager.feature.said
-import com.tinhcd.myesalesmanager.navigation.Destination
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -38,18 +34,12 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 
 /**
  * One route: changing when an outlet is called on, adding and removing
  * outlets, arranging the call order, and handing the route to another rep.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
-// Robolectric for the Bundle that toRoute() reads the destination's arguments through.
-@RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = Application::class)
 class RouteDetailViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
@@ -78,7 +68,7 @@ class RouteDetailViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     private fun TestScope.open() =
-        RouteDetailViewModel(echoStrings(), SavedStateHandle(route = Destination.RouteDetail("r1")), repository, auth).also {
+        RouteDetailViewModel(echoStrings(), "r1", repository, auth).also {
             advanceUntilIdle()
         }
 

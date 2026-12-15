@@ -42,6 +42,7 @@ import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.ActionFab
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
+import com.tinhcd.myesalesmanager.core.ui.ListDetail
 import com.tinhcd.myesalesmanager.core.ui.MonthCalendar
 import com.tinhcd.myesalesmanager.core.ui.SkeletonList
 import com.tinhcd.myesalesmanager.core.ui.SubScreen
@@ -454,30 +455,49 @@ private fun PlanFilters(
     }
 }
 
+private val previewState: TeamPlansState
+    get() = TeamPlansState(
+        team = PreviewSamples.team,
+        counts = mapOf(WorkPlanStatus.SUBMITTED to 2, WorkPlanStatus.APPROVED to 1),
+        items = PreviewSamples.plans,
+        loading = false,
+        month = YearMonth.from(PreviewSamples.day),
+        day = PreviewSamples.day,
+    )
+
 @Preview
 @Composable
 private fun TeamPlansPreview() {
+    MyeSalesTheme { TeamPlansPreviewContent(onOpen = {}) }
+}
+
+/** A tablet in landscape: the list, and beside it the pane a plan opens in. */
+@Preview(widthDp = 1280, heightDp = 800)
+@Composable
+private fun TeamPlansWidePreview() {
     MyeSalesTheme {
-        TeamPlansContent(
-            state = TeamPlansState(
-                team = PreviewSamples.team,
-                counts = mapOf(WorkPlanStatus.SUBMITTED to 2, WorkPlanStatus.APPROVED to 1),
-                items = PreviewSamples.plans,
-                loading = false,
-                month = YearMonth.from(PreviewSamples.day),
-                day = PreviewSamples.day,
-            ),
-            snackbar = remember { SnackbarHostState() },
-            onBack = {},
-            onOpen = {},
-            onAssign = {},
-            onToggleCalendar = {},
-            onStatus = {},
-            onSalesperson = {},
-            onRetry = {},
-            onMonth = {},
-            onDay = {},
-            onAsk = {},
+        ListDetail(
+            list = { open -> TeamPlansPreviewContent(onOpen = open) },
+            detail = { _, _ -> },
+            openAlone = {},
         )
     }
+}
+
+@Composable
+private fun TeamPlansPreviewContent(onOpen: (String) -> Unit) {
+    TeamPlansContent(
+        state = previewState,
+        snackbar = remember { SnackbarHostState() },
+        onBack = {},
+        onOpen = onOpen,
+        onAssign = {},
+        onToggleCalendar = {},
+        onStatus = {},
+        onSalesperson = {},
+        onRetry = {},
+        onMonth = {},
+        onDay = {},
+        onAsk = {},
+    )
 }

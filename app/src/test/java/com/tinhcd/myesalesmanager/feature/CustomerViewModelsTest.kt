@@ -87,7 +87,7 @@ class CustomerViewModelsTest {
 
     private fun TestScope.approval(detail: CustomerApprovalDetail): CustomerApprovalDetailViewModel {
         coEvery { approvals.customerDetail("c9") } returns DataResult.Success(detail)
-        return CustomerApprovalDetailViewModel(echoStrings(), SavedStateHandle(route = Destination.CustomerApproval("c9")), approvals)
+        return CustomerApprovalDetailViewModel(echoStrings(), "c9", approvals)
             .also { advanceUntilIdle() }
     }
 
