@@ -196,6 +196,8 @@ dependencies {
     testImplementation(libs.androidx.junit)
     testImplementation(libs.turbine)
     testImplementation(libs.kotlinx.coroutines.test)
+    // SavedStateHandle(route) for ViewModels that read their destination with toRoute().
+    testImplementation(libs.androidx.navigation.testing)
     testImplementation(libs.mockk)
     testImplementation(libs.androidx.paging.testing)
     // Services and repositories against a stand-in for the Edge Functions.

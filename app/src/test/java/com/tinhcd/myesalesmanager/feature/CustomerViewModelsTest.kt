@@ -1,6 +1,8 @@
 package com.tinhcd.myesalesmanager.feature
 
+import android.app.Application
 import androidx.lifecycle.SavedStateHandle
+import androidx.navigation.testing.invoke
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.location.LocationProvider
 import com.tinhcd.myesalesmanager.domain.AppError
@@ -14,10 +16,9 @@ import com.tinhcd.myesalesmanager.domain.model.GeoPoint
 import com.tinhcd.myesalesmanager.domain.model.RouteOption
 import com.tinhcd.myesalesmanager.domain.repository.ApprovalRepository
 import com.tinhcd.myesalesmanager.domain.repository.PrepareRepository
-import com.tinhcd.myesalesmanager.feature.approval.ARG_CUSTOMER_ID
 import com.tinhcd.myesalesmanager.feature.approval.CustomerApprovalDetailViewModel
-import com.tinhcd.myesalesmanager.feature.prepare.ARG_CUSTOMER_EDIT_ID
 import com.tinhcd.myesalesmanager.feature.prepare.EditCustomerViewModel
+import com.tinhcd.myesalesmanager.navigation.Destination
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -37,12 +38,18 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * The two screens over one outlet's record: approving a new outlet a rep
  * opened (and the route it goes on), and correcting an existing outlet.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+// Robolectric for the Bundle that toRoute() reads the destination's arguments through.
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class CustomerViewModelsTest {
 
     private val dispatcher = StandardTestDispatcher()
@@ -80,12 +87,12 @@ class CustomerViewModelsTest {
 
     private fun TestScope.approval(detail: CustomerApprovalDetail): CustomerApprovalDetailViewModel {
         coEvery { approvals.customerDetail("c9") } returns DataResult.Success(detail)
-        return CustomerApprovalDetailViewModel(echoStrings(), SavedStateHandle(mapOf(ARG_CUSTOMER_ID to "c9")), approvals)
+        return CustomerApprovalDetailViewModel(echoStrings(), SavedStateHandle(route = Destination.CustomerApproval("c9")), approvals)
             .also { advanceUntilIdle() }
     }
 
     private fun TestScope.editor() =
-        EditCustomerViewModel(echoStrings(), SavedStateHandle(mapOf(ARG_CUSTOMER_EDIT_ID to "c1")), prepare, location)
+        EditCustomerViewModel(echoStrings(), SavedStateHandle(route = Destination.EditCustomer("c1")), prepare, location)
             .also { advanceUntilIdle() }
 
     // Approving a new outlet

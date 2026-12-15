@@ -1,6 +1,8 @@
 package com.tinhcd.myesalesmanager.feature.edac
 
+import android.app.Application
 import androidx.lifecycle.SavedStateHandle
+import androidx.navigation.testing.invoke
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.domain.AppError
 import com.tinhcd.myesalesmanager.domain.DataResult
@@ -14,6 +16,7 @@ import com.tinhcd.myesalesmanager.domain.model.EdacTraining
 import com.tinhcd.myesalesmanager.domain.repository.EdacRepository
 import com.tinhcd.myesalesmanager.feature.echoStrings
 import com.tinhcd.myesalesmanager.feature.said
+import com.tinhcd.myesalesmanager.navigation.Destination
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -33,12 +36,18 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * One step of a coaching day (EDAC): the outlet list of a per-outlet step,
  * or the form of criteria, which must have every required one answered.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+// Robolectric for the Bundle that toRoute() reads the destination's arguments through.
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class EdacStepViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
@@ -68,12 +77,8 @@ class EdacStepViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     private fun TestScope.open(step: EdacStep, customer: String? = "c1"): EdacStepViewModel {
-        val args = buildMap {
-            put(ARG_TRAINING_ID, "t1")
-            put(ARG_EDAC_STEP, step.index.toString())
-            customer?.let { put(ARG_EDAC_CUSTOMER, it) }
-        }
-        return EdacStepViewModel(echoStrings(), SavedStateHandle(args), repository).also {
+        val route = Destination.EdacTrainingStep(trainingId = "t1", step = step.index, customerId = customer)
+        return EdacStepViewModel(echoStrings(), SavedStateHandle(route = route), repository).also {
             it.refresh()
             advanceUntilIdle()
         }

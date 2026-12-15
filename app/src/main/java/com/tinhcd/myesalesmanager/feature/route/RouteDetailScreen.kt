@@ -55,6 +55,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.DatePickDialog
@@ -80,6 +81,7 @@ import com.tinhcd.myesalesmanager.domain.model.mclWeek
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.RouteRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -92,8 +94,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import javax.inject.Inject
-
-const val ARG_ROUTE_ID = "routeId"
 
 /** The outlet whose days are being set: one on the route, or a candidate to add. */
 data class ScheduleEdit(
@@ -129,7 +129,7 @@ class RouteDetailViewModel @Inject constructor(
     auth: AuthRepository,
 ) : ViewModel() {
 
-    private val routeId: String = checkNotNull(savedState[ARG_ROUTE_ID])
+    private val routeId: String = savedState.toRoute<Destination.RouteDetail>().routeId
 
     private val _state = MutableStateFlow(RouteDetailState())
     val state: StateFlow<RouteDetailState> = _state.asStateFlow()

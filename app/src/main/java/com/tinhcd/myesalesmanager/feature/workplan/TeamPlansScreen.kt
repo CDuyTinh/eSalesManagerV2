@@ -37,6 +37,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.ActionFab
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
@@ -65,6 +66,7 @@ import com.tinhcd.myesalesmanager.feature.approval.PendingDecision
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
 import com.tinhcd.myesalesmanager.feature.common.PreviewSamples
 import com.tinhcd.myesalesmanager.feature.common.label
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -76,12 +78,6 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
 import javax.inject.Inject
-
-/** Optional nav argument: open the list already filtered to one status. */
-const val ARG_PLAN_STATUS = "status"
-
-/** Optional nav argument: "1" lists the manager's own plans instead of the team's. */
-const val ARG_PLAN_MINE = "mine"
 
 data class TeamPlansState(
     /** The manager's own plans (Kế hoạch của tôi) rather than the team's. */
@@ -130,8 +126,8 @@ class TeamPlansViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(
         TeamPlansState(
-            mine = savedState.get<String>(ARG_PLAN_MINE) == "1",
-            status = savedState.get<String>(ARG_PLAN_STATUS)?.let { WorkPlanStatus.of(it) },
+            mine = savedState.toRoute<Destination.Plans>().mine,
+            status = savedState.toRoute<Destination.Plans>().status?.let { WorkPlanStatus.of(it) },
         ),
     )
     val state: StateFlow<TeamPlansState> = _state.asStateFlow()

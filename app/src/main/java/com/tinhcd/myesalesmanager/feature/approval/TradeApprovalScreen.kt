@@ -14,6 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.toRoute
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.formatIsoDate
@@ -24,11 +25,9 @@ import com.tinhcd.myesalesmanager.domain.model.Decision
 import com.tinhcd.myesalesmanager.domain.model.TradeApproval
 import com.tinhcd.myesalesmanager.domain.model.TradeKind
 import com.tinhcd.myesalesmanager.domain.repository.ApprovalRepository
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-
-/** Nav argument naming which family of sign-ups the screen shows. */
-const val ARG_TRADE_KIND = "kind"
 
 @HiltViewModel
 class TradeApprovalViewModel @Inject constructor(
@@ -37,7 +36,7 @@ class TradeApprovalViewModel @Inject constructor(
     private val repository: ApprovalRepository,
 ) : ApprovalListViewModel<TradeApproval>() {
 
-    val kind: TradeKind = TradeKind.of(savedState.get<String>(ARG_TRADE_KIND)) ?: TradeKind.DISPLAY
+    val kind: TradeKind = TradeKind.of(savedState.toRoute<Destination.TradeApprovals>().kind) ?: TradeKind.DISPLAY
 
     override suspend fun load(status: ApprovalStatus): DataResult<ApprovalPage<TradeApproval>> =
         repository.trades(kind, status)

@@ -35,6 +35,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
@@ -53,6 +54,7 @@ import com.tinhcd.myesalesmanager.domain.model.VisitProducts
 import com.tinhcd.myesalesmanager.domain.repository.InStoreRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
 import com.tinhcd.myesalesmanager.feature.common.title
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -60,8 +62,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-const val ARG_QTY_MODE = "mode"
 
 /** One screen for both product-by-product steps: they differ in what a quantity means. */
 enum class QtyMode(val code: String, val viTitle: String) {
@@ -97,8 +97,8 @@ class ProductQtyViewModel @Inject constructor(
     private val repository: InStoreRepository,
 ) : ViewModel() {
 
-    private val visitId: String = checkNotNull(savedState[ARG_VISIT_ID])
-    val mode: QtyMode = QtyMode.of(savedState[ARG_QTY_MODE])
+    private val visitId: String = savedState.toRoute<Destination.WorkWithQty>().visitId
+    val mode: QtyMode = QtyMode.of(savedState.toRoute<Destination.WorkWithQty>().mode)
 
     private val _state = MutableStateFlow(ProductQtyState())
     val state: StateFlow<ProductQtyState> = _state.asStateFlow()

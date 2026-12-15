@@ -38,6 +38,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
@@ -58,6 +59,7 @@ import com.tinhcd.myesalesmanager.domain.repository.EdacRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
 import com.tinhcd.myesalesmanager.feature.common.hint
 import com.tinhcd.myesalesmanager.feature.common.title
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -65,9 +67,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-const val ARG_EDAC_STEP = "step"
-const val ARG_EDAC_CUSTOMER = "customer"
 
 data class EdacStepState(
     /** Set on a per-outlet step before an outlet is picked. */
@@ -91,9 +90,9 @@ class EdacStepViewModel @Inject constructor(
     private val repository: EdacRepository,
 ) : ViewModel() {
 
-    val trainingId: String = checkNotNull(savedState[ARG_TRAINING_ID])
-    val step: EdacStep = EdacStep.of(checkNotNull(savedState.get<String>(ARG_EDAC_STEP)).toInt())
-    val customerId: String? = savedState[ARG_EDAC_CUSTOMER]
+    val trainingId: String = savedState.toRoute<Destination.EdacTrainingStep>().trainingId
+    val step: EdacStep = EdacStep.of(savedState.toRoute<Destination.EdacTrainingStep>().step)
+    val customerId: String? = savedState.toRoute<Destination.EdacTrainingStep>().customerId
 
     /** The outlet list of a per-outlet step, as opposed to one outlet's form. */
     val isOutletList: Boolean get() = step.perOutlet && customerId == null

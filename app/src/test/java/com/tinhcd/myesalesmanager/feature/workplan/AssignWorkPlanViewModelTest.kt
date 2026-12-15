@@ -1,6 +1,8 @@
 package com.tinhcd.myesalesmanager.feature.workplan
 
+import android.app.Application
 import androidx.lifecycle.SavedStateHandle
+import androidx.navigation.testing.invoke
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.domain.AppError
@@ -22,6 +24,7 @@ import com.tinhcd.myesalesmanager.domain.model.WorkPlanObject
 import com.tinhcd.myesalesmanager.domain.model.WorkPlanStatus
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.WorkPlanRepository
+import com.tinhcd.myesalesmanager.navigation.Destination
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -44,6 +47,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.time.LocalDate
 import java.time.LocalTime
 
@@ -53,6 +59,9 @@ import java.time.LocalTime
  * series), the manager's own plan sent up, or a change to one already given.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+// Robolectric for the Bundle that toRoute() reads the destination's arguments through.
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class AssignWorkPlanViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
@@ -91,11 +100,9 @@ class AssignWorkPlanViewModelTest {
         self: Boolean = false,
         editId: String? = null,
     ): AssignWorkPlanViewModel {
-        val args = buildMap {
-            if (self) put(ARG_ASSIGN_SELF, "1")
-            editId?.let { put(ARG_EDIT_PLAN, it) }
-        }
-        return AssignWorkPlanViewModel(strings, SavedStateHandle(args), repository, auth(team)).also { advanceUntilIdle() }
+        val route = Destination.AssignPlan(self = self, editId = editId)
+        return AssignWorkPlanViewModel(strings, SavedStateHandle(route = route), repository, auth(team))
+            .also { advanceUntilIdle() }
     }
 
     // --- The form on its own ------------------------------------------------------

@@ -40,6 +40,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import coil3.compose.AsyncImage
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
@@ -52,6 +53,7 @@ import com.tinhcd.myesalesmanager.domain.model.ApprovalStatus
 import com.tinhcd.myesalesmanager.domain.model.CustomerApprovalDetail
 import com.tinhcd.myesalesmanager.domain.model.Decision
 import com.tinhcd.myesalesmanager.domain.repository.ApprovalRepository
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -59,8 +61,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-const val ARG_CUSTOMER_ID = "customerId"
 
 data class CustomerDetailState(
     val loading: Boolean = true,
@@ -81,7 +81,7 @@ class CustomerApprovalDetailViewModel @Inject constructor(
     private val repository: ApprovalRepository,
 ) : ViewModel() {
 
-    private val id: String = checkNotNull(savedState[ARG_CUSTOMER_ID])
+    private val id: String = savedState.toRoute<Destination.CustomerApproval>().customerId
 
     private val _state = MutableStateFlow(CustomerDetailState())
     val state: StateFlow<CustomerDetailState> = _state.asStateFlow()

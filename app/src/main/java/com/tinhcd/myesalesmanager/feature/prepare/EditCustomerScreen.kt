@@ -39,6 +39,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.location.LocationProvider
 import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
@@ -54,6 +55,7 @@ import com.tinhcd.myesalesmanager.domain.model.CustomerEdit
 import com.tinhcd.myesalesmanager.domain.model.NamedOption
 import com.tinhcd.myesalesmanager.domain.repository.PrepareRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -62,8 +64,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.Locale
 import javax.inject.Inject
-
-const val ARG_CUSTOMER_EDIT_ID = "customerId"
 
 data class EditCustomerState(
     /** As loaded; what the draft is compared against when saving. */
@@ -83,7 +83,7 @@ class EditCustomerViewModel @Inject constructor(
     private val location: LocationProvider,
 ) : ViewModel() {
 
-    private val id: String = checkNotNull(savedState[ARG_CUSTOMER_EDIT_ID])
+    private val id: String = savedState.toRoute<Destination.EditCustomer>().customerId
 
     private val _state = MutableStateFlow(EditCustomerState())
     val state: StateFlow<EditCustomerState> = _state.asStateFlow()

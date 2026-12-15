@@ -48,6 +48,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.DatePickDialog
@@ -76,6 +77,7 @@ import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.WorkPlanRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
 import com.tinhcd.myesalesmanager.feature.common.label
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -93,12 +95,6 @@ import javax.inject.Inject
 /** Something a task can name, whatever its kind. */
 /** [titleRes], when set, words the option around [title] in the app's language. */
 data class ObjectOption(val id: String, val title: String, val subtitle: String?, @StringRes val titleRes: Int? = null)
-
-/** Optional nav argument: "1" writes the manager's own plan instead of assigning one. */
-const val ARG_ASSIGN_SELF = "self"
-
-/** Optional nav argument: the id of a task already assigned, to change it. */
-const val ARG_EDIT_PLAN = "edit"
 
 data class AssignState(
     /** The manager's own plan, sent to their boss, rather than work handed down. */
@@ -161,8 +157,8 @@ class AssignWorkPlanViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(
         AssignState(
-            self = savedState.get<String>(ARG_ASSIGN_SELF) == "1",
-            editId = savedState.get<String>(ARG_EDIT_PLAN),
+            self = savedState.toRoute<Destination.AssignPlan>().self,
+            editId = savedState.toRoute<Destination.AssignPlan>().editId,
         ),
     )
     val state: StateFlow<AssignState> = _state.asStateFlow()

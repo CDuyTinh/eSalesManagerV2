@@ -1,6 +1,8 @@
 package com.tinhcd.myesalesmanager.feature.workplan
 
+import android.app.Application
 import androidx.lifecycle.SavedStateHandle
+import androidx.navigation.testing.invoke
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.todayVn
 import com.tinhcd.myesalesmanager.domain.DataResult
@@ -14,6 +16,7 @@ import com.tinhcd.myesalesmanager.domain.repository.WorkPlanRepository
 import com.tinhcd.myesalesmanager.feature.approval.PendingDecision
 import com.tinhcd.myesalesmanager.feature.echoStrings
 import com.tinhcd.myesalesmanager.feature.said
+import com.tinhcd.myesalesmanager.navigation.Destination
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -33,6 +36,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.time.LocalDate
 import java.time.YearMonth
 
@@ -41,6 +47,9 @@ import java.time.YearMonth
  * side of today or as a month calendar, and ruled on from the list.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+// Robolectric for the Bundle that toRoute() reads the destination's arguments through.
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class TeamPlansViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
@@ -71,15 +80,15 @@ class TeamPlansViewModelTest {
     @After
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun TestScope.open(vararg args: Pair<String, String>) =
-        TeamPlansViewModel(echoStrings(), SavedStateHandle(mapOf(*args)), repository, auth).also {
+    private fun TestScope.open(route: Destination.Plans = Destination.Plans()) =
+        TeamPlansViewModel(echoStrings(), SavedStateHandle(route = route), repository, auth).also {
             it.refresh()
             advanceUntilIdle()
         }
 
     @Test
     fun `the list covers a month either side of today, with the status and owner the menu opened it with`() = runTest(dispatcher) {
-        val vm = open(ARG_PLAN_STATUS to "submitted", ARG_PLAN_MINE to "1")
+        val vm = open(Destination.Plans(status = WorkPlanStatus.SUBMITTED.code, mine = true))
         val today = todayVn()
 
         coVerify {

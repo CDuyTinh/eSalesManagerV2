@@ -44,7 +44,7 @@ import com.tinhcd.myesalesmanager.domain.model.SessionState
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.feature.approval.LocalRejectReasons
 import com.tinhcd.myesalesmanager.navigation.AppNavHost
-import com.tinhcd.myesalesmanager.navigation.Routes
+import com.tinhcd.myesalesmanager.navigation.Destination
 import com.tinhcd.myesalesmanager.push.PushRoute
 import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -183,16 +183,16 @@ class RootViewModel @Inject constructor(
     val rejectReasons: StateFlow<List<String>> =
         authRepository.rejectReasons.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
-    private val _startDestination = MutableStateFlow<String?>(null)
-    val startDestination: StateFlow<String?> = _startDestination.asStateFlow()
+    private val _startDestination = MutableStateFlow<Destination?>(null)
+    val startDestination: StateFlow<Destination?> = _startDestination.asStateFlow()
 
     init {
         viewModelScope.launch {
             // Keyed on whether a session exists, not on whether the profile arrived:
             // the shell says so and offers a retry when it did not.
             _startDestination.value = when (authRepository.sessionState.first()) {
-                is SessionState.SignedOut -> Routes.LOGIN
-                is SessionState.SignedIn -> Routes.SHELL
+                is SessionState.SignedOut -> Destination.Login
+                is SessionState.SignedIn -> Destination.Shell
             }
         }
     }

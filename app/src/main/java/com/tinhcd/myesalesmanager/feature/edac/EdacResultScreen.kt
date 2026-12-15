@@ -29,6 +29,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import coil3.compose.AsyncImage
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
@@ -44,6 +45,7 @@ import com.tinhcd.myesalesmanager.domain.model.EdacStep
 import com.tinhcd.myesalesmanager.domain.repository.EdacRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
 import com.tinhcd.myesalesmanager.feature.common.title
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -61,7 +63,7 @@ class EdacResultViewModel @Inject constructor(
     private val repository: EdacRepository,
 ) : ViewModel() {
 
-    private val trainingId: String = checkNotNull(savedState[ARG_TRAINING_ID])
+    private val trainingId: String = savedState.toRoute<Destination.EdacResult>().trainingId
 
     private val _state = MutableStateFlow(EdacResultState())
     val state: StateFlow<EdacResultState> = _state.asStateFlow()

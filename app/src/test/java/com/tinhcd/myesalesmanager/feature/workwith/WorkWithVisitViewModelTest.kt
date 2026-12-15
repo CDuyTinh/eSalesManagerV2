@@ -1,6 +1,8 @@
 package com.tinhcd.myesalesmanager.feature.workwith
 
+import android.app.Application
 import androidx.lifecycle.SavedStateHandle
+import androidx.navigation.testing.invoke
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.location.LocationProvider
 import com.tinhcd.myesalesmanager.core.photo.PhotoStore
@@ -13,6 +15,7 @@ import com.tinhcd.myesalesmanager.domain.model.WorkWithVisit
 import com.tinhcd.myesalesmanager.domain.repository.WorkWithRepository
 import com.tinhcd.myesalesmanager.feature.echoStrings
 import com.tinhcd.myesalesmanager.feature.said
+import com.tinhcd.myesalesmanager.navigation.Destination
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -36,12 +39,18 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * The supervisor's own call while working with a rep: scoring a display (the
  * count, the verdict, the photos) and checking out.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+// Robolectric for the Bundle that toRoute() reads the destination's arguments through.
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class WorkWithVisitViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
@@ -65,7 +74,7 @@ class WorkWithVisitViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     private fun TestScope.open() =
-        WorkWithVisitViewModel(echoStrings(), SavedStateHandle(mapOf(ARG_VISIT_ID to "v9")), repository, photos, location)
+        WorkWithVisitViewModel(echoStrings(), SavedStateHandle(route = Destination.WorkWithVisit("v9")), repository, photos, location)
             .also { advanceUntilIdle() }
 
     private fun WorkWithVisitViewModel.shoot(path: String, saved: Boolean = true) {

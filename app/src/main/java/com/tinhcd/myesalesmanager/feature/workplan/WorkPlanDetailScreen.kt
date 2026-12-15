@@ -40,6 +40,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import coil3.compose.AsyncImage
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
@@ -60,6 +61,7 @@ import com.tinhcd.myesalesmanager.feature.approval.LabeledLine
 import com.tinhcd.myesalesmanager.feature.approval.PendingDecision
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
 import com.tinhcd.myesalesmanager.feature.common.label
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -67,8 +69,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-const val ARG_PLAN_ID = "planId"
 
 /** Which confirmation is open: a ruling on a submitted plan, or calling one off. */
 private const val CANCEL = "cancel"
@@ -97,7 +97,7 @@ class WorkPlanDetailViewModel @Inject constructor(
     auth: AuthRepository,
 ) : ViewModel() {
 
-    private val id: String = checkNotNull(savedState[ARG_PLAN_ID])
+    private val id: String = savedState.toRoute<Destination.PlanDetail>().planId
 
     private val _state = MutableStateFlow(PlanDetailState())
     val state: StateFlow<PlanDetailState> = _state.asStateFlow()

@@ -43,6 +43,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import coil3.compose.AsyncImage
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.permission.rememberPermissionRequest
@@ -62,6 +63,7 @@ import com.tinhcd.myesalesmanager.domain.model.PosmPlaced
 import com.tinhcd.myesalesmanager.domain.repository.InStoreRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
 import com.tinhcd.myesalesmanager.feature.common.label
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -96,7 +98,7 @@ class PosmCheckViewModel @Inject constructor(
     private val photos: PhotoStore,
 ) : ViewModel() {
 
-    private val visitId: String = checkNotNull(savedState[ARG_VISIT_ID])
+    private val visitId: String = savedState.toRoute<Destination.WorkWithPosm>().visitId
 
     private val _state = MutableStateFlow(PosmCheckState())
     val state: StateFlow<PosmCheckState> = _state.asStateFlow()

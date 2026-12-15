@@ -33,6 +33,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
@@ -47,6 +48,7 @@ import com.tinhcd.myesalesmanager.domain.model.CompetitorSurvey
 import com.tinhcd.myesalesmanager.domain.model.MarketSurvey
 import com.tinhcd.myesalesmanager.domain.repository.InStoreRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -54,8 +56,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-const val ARG_SURVEY_ID = "surveyId"
 
 // --- the list --------------------------------------------------------------------
 
@@ -68,7 +68,7 @@ class MarketInfoViewModel @Inject constructor(
     private val repository: InStoreRepository,
 ) : ViewModel() {
 
-    val visitId: String = checkNotNull(savedState[ARG_VISIT_ID])
+    val visitId: String = savedState.toRoute<Destination.WorkWithMarket>().visitId
 
     private val _state = MutableStateFlow(MarketInfoState())
     val state: StateFlow<MarketInfoState> = _state.asStateFlow()
@@ -156,8 +156,8 @@ class CompetitorSurveyViewModel @Inject constructor(
     private val repository: InStoreRepository,
 ) : ViewModel() {
 
-    private val visitId: String = checkNotNull(savedState[ARG_VISIT_ID])
-    private val surveyId: String = checkNotNull(savedState[ARG_SURVEY_ID])
+    private val visitId: String = savedState.toRoute<Destination.WorkWithSurvey>().visitId
+    private val surveyId: String = savedState.toRoute<Destination.WorkWithSurvey>().surveyId
 
     private val _state = MutableStateFlow(CompetitorSurveyState())
     val state: StateFlow<CompetitorSurveyState> = _state.asStateFlow()

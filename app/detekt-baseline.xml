@@ -115,7 +115,7 @@
     <ID>MagicNumber:TrackingService.kt:TrackingService$100</ID>
     <ID>MagicNumber:WorkPlanRepositoryImpl.kt:WorkPlanRepositoryImpl$409</ID>
     <ID>MagicNumber:WorkWithRepositoryImpl.kt:WorkWithRepositoryImpl$409</ID>
-    <ID>MatchingDeclarationName:AppNavHost.kt:Routes</ID>
+    <ID>MatchingDeclarationName:TradeApprovalScreen.kt:TradeApprovalViewModel : ApprovalListViewModel</ID>
     <ID>MatchingDeclarationName:AppearanceCard.kt:AppearanceViewModel : ViewModel</ID>
     <ID>MatchingDeclarationName:CustomerApprovalScreen.kt:CustomerApprovalViewModel : ApprovalListViewModel</ID>
     <ID>MatchingDeclarationName:DisplayResultApprovalScreen.kt:DisplayResultApprovalViewModel : ApprovalListViewModel</ID>

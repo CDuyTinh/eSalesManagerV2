@@ -1,9 +1,11 @@
 package com.tinhcd.myesalesmanager.feature.workwith
 
+import android.app.Application
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
+import androidx.navigation.testing.invoke
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.photo.PhotoStore
 import com.tinhcd.myesalesmanager.core.photo.PhotoTarget
@@ -17,6 +19,7 @@ import com.tinhcd.myesalesmanager.domain.model.PosmPlaced
 import com.tinhcd.myesalesmanager.domain.repository.InStoreRepository
 import com.tinhcd.myesalesmanager.feature.echoStrings
 import com.tinhcd.myesalesmanager.feature.said
+import com.tinhcd.myesalesmanager.navigation.Destination
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -39,6 +42,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * Two forms of the supervisor's in-store call that check before they send:
@@ -46,12 +52,14 @@ import org.junit.Test
  * (the rules submit_feedback applies, said before the round trip).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+// Robolectric for the Bundle that toRoute() reads the destination's arguments through.
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class InStoreFormsViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
     private val repository = mockk<InStoreRepository>()
     private val photos = mockk<PhotoStore>().also { every { it.delete(any()) } just runs }
-    private val args = SavedStateHandle(mapOf(ARG_VISIT_ID to "v9"))
 
     private val poster = PosmPlaced(
         programId = "p1", programCode = "POSM26", itemId = "i1", itemCode = "KS01", itemName = "Kệ sắt", unitName = "Cái",
@@ -73,11 +81,17 @@ class InStoreFormsViewModelTest {
     @After
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun TestScope.posm() = PosmCheckViewModel(echoStrings(), args, repository, photos).also { advanceUntilIdle() }
+    private fun TestScope.posm() =
+        PosmCheckViewModel(echoStrings(), SavedStateHandle(route = Destination.WorkWithPosm("v9")), repository, photos)
+            .also { advanceUntilIdle() }
 
-    private fun TestScope.feedback() = CustomerFeedbackViewModel(echoStrings(), args, repository, photos).also {
-        advanceUntilIdle()
-    }
+    private fun TestScope.feedback() =
+        CustomerFeedbackViewModel(
+            echoStrings(),
+            SavedStateHandle(route = Destination.WorkWithFeedback("v9")),
+            repository,
+            photos,
+        ).also { advanceUntilIdle() }
 
     private fun shot(path: String) = every { photos.newTarget() } returns PhotoTarget(path, mockk())
 

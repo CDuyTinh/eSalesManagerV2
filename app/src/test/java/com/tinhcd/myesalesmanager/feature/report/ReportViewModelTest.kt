@@ -1,6 +1,8 @@
 package com.tinhcd.myesalesmanager.feature.report
 
+import android.app.Application
 import androidx.lifecycle.SavedStateHandle
+import androidx.navigation.testing.invoke
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.todayVn
@@ -20,6 +22,7 @@ import com.tinhcd.myesalesmanager.domain.model.StaffDayPhotos
 import com.tinhcd.myesalesmanager.domain.model.TeamMember
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.ReportRepository
+import com.tinhcd.myesalesmanager.navigation.Destination
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -39,12 +42,18 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * The reports screen: which period and people a report is asked for, how the
  * filters let go of one another, and getting every page of orders out.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+// Robolectric for the Bundle that toRoute() reads the destination's arguments through.
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class ReportViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
@@ -78,7 +87,7 @@ class ReportViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     private fun TestScope.open(kind: ReportKind): ReportViewModel =
-        ReportViewModel(strings, SavedStateHandle(mapOf(ARG_REPORT to kind.code)), repository, auth)
+        ReportViewModel(strings, SavedStateHandle(route = Destination.Report(kind)), repository, auth)
             .also { advanceUntilIdle() }
 
     @Test

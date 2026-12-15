@@ -50,6 +50,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import coil3.compose.AsyncImage
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.location.LocationProvider
@@ -74,6 +75,7 @@ import com.tinhcd.myesalesmanager.feature.approval.LabeledLine
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
 import com.tinhcd.myesalesmanager.feature.common.label
 import com.tinhcd.myesalesmanager.feature.common.title
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -82,8 +84,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
 import javax.inject.Inject
-
-const val ARG_VISIT_ID = "visitId"
 
 /** The score being filled in for one programme. */
 data class ScoreDraft(
@@ -115,7 +115,7 @@ class WorkWithVisitViewModel @Inject constructor(
     private val location: LocationProvider,
 ) : ViewModel() {
 
-    private val visitId: String = checkNotNull(savedState[ARG_VISIT_ID])
+    private val visitId: String = savedState.toRoute<Destination.WorkWithVisit>().visitId
 
     private val _state = MutableStateFlow(WorkWithVisitState())
     val state: StateFlow<WorkWithVisitState> = _state.asStateFlow()

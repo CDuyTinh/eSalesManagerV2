@@ -1,6 +1,8 @@
 package com.tinhcd.myesalesmanager.feature.edac
 
+import android.app.Application
 import androidx.lifecycle.SavedStateHandle
+import androidx.navigation.testing.invoke
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.photo.PhotoStore
 import com.tinhcd.myesalesmanager.core.photo.PhotoTarget
@@ -9,6 +11,7 @@ import com.tinhcd.myesalesmanager.domain.DataResult
 import com.tinhcd.myesalesmanager.domain.repository.EdacRepository
 import com.tinhcd.myesalesmanager.feature.echoStrings
 import com.tinhcd.myesalesmanager.feature.said
+import com.tinhcd.myesalesmanager.navigation.Destination
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -29,9 +32,15 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /** Hoàn tất: closing a coaching day needs what came of it and a photo of each person. */
 @OptIn(ExperimentalCoroutinesApi::class)
+// Robolectric for the Bundle that toRoute() reads the destination's arguments through.
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class EdacFinishViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
@@ -44,7 +53,7 @@ class EdacFinishViewModelTest {
     @After
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun open() = EdacFinishViewModel(echoStrings(), SavedStateHandle(mapOf(ARG_TRAINING_ID to "t1")), repository, photos)
+    private fun open() = EdacFinishViewModel(echoStrings(), SavedStateHandle(route = Destination.EdacFinish("t1")), repository, photos)
 
     private fun EdacFinishViewModel.shoot(path: String, supervisor: Boolean, saved: Boolean = true) {
         every { photos.newTarget() } returns PhotoTarget(path, mockk())

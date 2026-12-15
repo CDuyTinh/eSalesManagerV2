@@ -37,6 +37,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.core.ui.AppStrings
 import com.tinhcd.myesalesmanager.core.ui.ErrorBox
@@ -54,6 +55,7 @@ import com.tinhcd.myesalesmanager.domain.repository.EdacRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
 import com.tinhcd.myesalesmanager.feature.common.hint
 import com.tinhcd.myesalesmanager.feature.common.title
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -61,8 +63,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
-const val ARG_TRAINING_ID = "trainingId"
 
 data class EdacTrainingState(
     val training: EdacTraining? = null,
@@ -76,7 +76,7 @@ class EdacTrainingViewModel @Inject constructor(
     private val repository: EdacRepository,
 ) : ViewModel() {
 
-    val trainingId: String = checkNotNull(savedState[ARG_TRAINING_ID])
+    val trainingId: String = savedState.toRoute<Destination.EdacTraining>().trainingId
 
     private val _state = MutableStateFlow(EdacTrainingState())
     val state: StateFlow<EdacTrainingState> = _state.asStateFlow()

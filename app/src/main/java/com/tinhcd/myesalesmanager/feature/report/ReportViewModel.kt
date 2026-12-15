@@ -3,6 +3,7 @@ package com.tinhcd.myesalesmanager.feature.report
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.toRoute
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
@@ -25,6 +26,7 @@ import com.tinhcd.myesalesmanager.domain.model.branchIds
 import com.tinhcd.myesalesmanager.domain.repository.AuthRepository
 import com.tinhcd.myesalesmanager.domain.repository.ReportRepository
 import com.tinhcd.myesalesmanager.feature.approval.toMessage
+import com.tinhcd.myesalesmanager.navigation.Destination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -38,8 +40,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import javax.inject.Inject
-
-const val ARG_REPORT = "report"
 
 /** Ready-made windows for the range reports; the legacy screens offered the same few. */
 enum class RangePreset(val viLabel: String) {
@@ -104,7 +104,8 @@ class ReportViewModel @Inject constructor(
     auth: AuthRepository,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(ReportState(kind = ReportKind.of(savedState.get<String>(ARG_REPORT))))
+    private val _state =
+        MutableStateFlow(ReportState(kind = ReportKind.of(savedState.toRoute<Destination.Report>().kind)))
     val state: StateFlow<ReportState> = _state.asStateFlow()
 
     private var job: Job? = null

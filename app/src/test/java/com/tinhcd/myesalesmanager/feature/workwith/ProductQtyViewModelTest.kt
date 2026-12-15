@@ -1,6 +1,8 @@
 package com.tinhcd.myesalesmanager.feature.workwith
 
+import android.app.Application
 import androidx.lifecycle.SavedStateHandle
+import androidx.navigation.testing.invoke
 import com.tinhcd.myesalesmanager.R
 import com.tinhcd.myesalesmanager.domain.AppError
 import com.tinhcd.myesalesmanager.domain.DataResult
@@ -12,6 +14,7 @@ import com.tinhcd.myesalesmanager.domain.model.VisitProducts
 import com.tinhcd.myesalesmanager.domain.repository.InStoreRepository
 import com.tinhcd.myesalesmanager.feature.echoStrings
 import com.tinhcd.myesalesmanager.feature.said
+import com.tinhcd.myesalesmanager.navigation.Destination
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -30,6 +33,9 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * Kiểm tồn and Đặt hàng hộ: one screen, a quantity per product and unit. A
@@ -37,6 +43,9 @@ import org.junit.Test
  * server will price it.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+// Robolectric for the Bundle that toRoute() reads the destination's arguments through.
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], application = Application::class)
 class ProductQtyViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
@@ -64,7 +73,7 @@ class ProductQtyViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     private fun TestScope.open(mode: QtyMode) =
-        ProductQtyViewModel(echoStrings(), SavedStateHandle(mapOf(ARG_VISIT_ID to "v9", ARG_QTY_MODE to mode.code)), repository)
+        ProductQtyViewModel(echoStrings(), SavedStateHandle(route = Destination.WorkWithQty("v9", mode)), repository)
             .also { advanceUntilIdle() }
 
     @Test
