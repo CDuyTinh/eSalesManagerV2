@@ -154,4 +154,8 @@ data class DisplayResultDto(
     /** Null while undecided; confirmed or rejected after. */
     val decision: String? = null,
     @SerialName("decision_note") val decisionNote: String? = null,
+    /** Audits a model scored too, those where it disagreed with the rep, and its latest note. */
+    @SerialName("ai_checked") val aiChecked: Int = 0,
+    @SerialName("ai_disagreed") val aiDisagreed: Int = 0,
+    @SerialName("ai_last_summary") val aiLastSummary: String? = null,
 )

@@ -137,6 +137,10 @@
     <string name="lbl_level">Level</string>
     <string name="lbl_audit_result">Audit result</string>
     <string name="dr_achieved">met in %1$s of %2$s audits</string>
+    <string name="lbl_ai_check">AI check</string>
+    <string name="dr_ai_agreed">agreed with the rep in all %1$d</string>
+    <string name="dr_ai_disagreed">disagreed with the rep in %1$d of %2$d</string>
+    <string name="lbl_ai_note">The AI\'s note</string>
     <string name="lbl_last_audit">Last audit</string>
     <string name="lbl_reward">Reward</string>
     <string name="lbl_program_end">Programme ends</string>

@@ -167,4 +167,12 @@ data class DisplayResult(
     val lastAudit: String?,
     val status: ApprovalStatus,
     val decisionNote: String?,
+    /**
+     * How many of the audits a model also scored from the photos, and in how many
+     * it disagreed with the rep's verdict: the ones to look at twice before
+     * paying. The rep's verdict is still the one the result counts.
+     */
+    val aiChecked: Int = 0,
+    val aiDisagreed: Int = 0,
+    val aiLastSummary: String? = null,
 )

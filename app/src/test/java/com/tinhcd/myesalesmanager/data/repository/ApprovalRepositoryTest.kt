@@ -15,6 +15,7 @@ import com.tinhcd.myesalesmanager.domain.model.TradeKind
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -167,6 +168,25 @@ class ApprovalRepositoryTest {
 
         assertEquals(DisplayReward.Amount(300_000), items[0].reward)
         assertEquals(DisplayReward.Goods(2, "Nước ngọt Cola"), items[1].reward)
+    }
+
+    @Test
+    fun `what a model made of the audits comes with the result`() = runTest {
+        functions.reply(
+            """
+            [{"registration_id":"a","ai_checked":3,"ai_disagreed":1,"ai_last_summary":"Thiếu một mặt Cola"},
+             {"registration_id":"b","ai_last_summary":"  "}]
+            """,
+        )
+        functions.reply("[]")
+
+        val items = (repository.displayResults(ApprovalStatus.PENDING) as DataResult.Success).data.items
+
+        assertEquals(3, items[0].aiChecked)
+        assertEquals(1, items[0].aiDisagreed)
+        assertEquals("Thiếu một mặt Cola", items[0].aiLastSummary)
+        assertEquals(0, items[1].aiChecked)
+        assertNull(items[1].aiLastSummary)
     }
 
     @Test

@@ -207,4 +207,7 @@ private fun DisplayResultDto.toDomain() = DisplayResult(
         else -> ApprovalStatus.REJECTED
     },
     decisionNote = decisionNote,
+    aiChecked = aiChecked,
+    aiDisagreed = aiDisagreed,
+    aiLastSummary = aiLastSummary?.takeIf { it.isNotBlank() },
 )

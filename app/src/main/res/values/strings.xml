@@ -140,6 +140,10 @@
     <string name="lbl_level">Mức</string>
     <string name="lbl_audit_result">Kết quả chấm</string>
     <string name="dr_achieved">đạt %1$s/%2$s lần chấm</string>
+    <string name="lbl_ai_check">AI chấm</string>
+    <string name="dr_ai_agreed">đồng ý với nhân viên cả %1$d lần</string>
+    <string name="dr_ai_disagreed">không đồng ý với nhân viên %1$d/%2$d lần</string>
+    <string name="lbl_ai_note">Nhận xét của AI</string>
     <string name="lbl_last_audit">Lần chấm cuối</string>
     <string name="lbl_reward">Thưởng</string>
     <string name="lbl_program_end">Kết thúc CT</string>

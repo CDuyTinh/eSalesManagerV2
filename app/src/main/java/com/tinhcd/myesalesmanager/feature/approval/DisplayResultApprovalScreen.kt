@@ -66,26 +66,41 @@ fun DisplayResultApprovalScreen(
                 decisionNote = r.decisionNote,
                 onApprove = { viewModel.ask(PendingDecision(r.id, true, title)) },
                 onReject = { viewModel.ask(PendingDecision(r.id, false, title)) },
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                    Text(
-                        "${r.customerName} (${r.customerCode})",
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        modifier = Modifier.weight(1f),
-                    )
-                    StatusBadge(r.status)
-                }
-                LabeledLine(stringResource(R.string.lbl_program), "${r.programCode} – ${r.programName}")
-                LabeledLine(stringResource(R.string.lbl_level), r.levelName)
-                LabeledLine(stringResource(R.string.lbl_audit_result), stringResource(R.string.dr_achieved, r.achieved, r.audits))
-                LabeledLine(stringResource(R.string.lbl_last_audit), r.lastAudit?.let(::formatIsoDate))
-                LabeledLine(stringResource(R.string.lbl_reward), r.reward.text())
-                LabeledLine(stringResource(R.string.lbl_program_end), r.programTo?.let(::formatIsoDate))
-                LabeledLine(stringResource(R.string.lbl_staff), r.salesperson?.let { "${it.name} (${it.code})" })
-            }
+            ) { ResultLines(r) }
         }
     }
+}
+
+/** What a result says: the outlet, the programme, the audits behind it and what is at stake. */
+@Composable
+private fun ResultLines(r: DisplayResult) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Text(
+            "${r.customerName} (${r.customerCode})",
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.weight(1f),
+        )
+        StatusBadge(r.status)
+    }
+    LabeledLine(stringResource(R.string.lbl_program), "${r.programCode} – ${r.programName}")
+    LabeledLine(stringResource(R.string.lbl_level), r.levelName)
+    LabeledLine(stringResource(R.string.lbl_audit_result), stringResource(R.string.dr_achieved, r.achieved, r.audits))
+    LabeledLine(stringResource(R.string.lbl_last_audit), r.lastAudit?.let(::formatIsoDate))
+    if (r.aiChecked > 0) {
+        LabeledLine(
+            stringResource(R.string.lbl_ai_check),
+            if (r.aiDisagreed > 0) {
+                stringResource(R.string.dr_ai_disagreed, r.aiDisagreed, r.aiChecked)
+            } else {
+                stringResource(R.string.dr_ai_agreed, r.aiChecked)
+            },
+        )
+        if (r.aiDisagreed > 0) LabeledLine(stringResource(R.string.lbl_ai_note), r.aiLastSummary)
+    }
+    LabeledLine(stringResource(R.string.lbl_reward), r.reward.text())
+    LabeledLine(stringResource(R.string.lbl_program_end), r.programTo?.let(::formatIsoDate))
+    LabeledLine(stringResource(R.string.lbl_staff), r.salesperson?.let { "${it.name} (${it.code})" })
 }
 
 /** The reward in the app's language: "700.000 đ", "2,5% off the order", "2 × Nước ngọt". */
